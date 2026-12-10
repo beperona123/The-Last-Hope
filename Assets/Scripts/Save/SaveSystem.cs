@@ -1,100 +1,73 @@
-﻿
-using UnityEngine;
+﻿using UnityEngine;
 using System.IO;
-using System.Runtime.Serialization.Formatters.Binary;
 using TheLastHope.Player;
 
 namespace TheLastHope.Save
 {
 public static class SaveSystem 
 {
+	private static string SavePath
+	{
+		get { return Path.Combine(Application.persistentDataPath, "playerCheckpoints.save"); }
+	}
+
 	public static void SaveLastCheckpointData (CharacterControl characterControl)
 	{
-		BinaryFormatter formatter = new BinaryFormatter();
-		string path = Application.persistentDataPath + "playerCheckpoints.save";
-		FileStream stream = new FileStream(path,FileMode.Create);
 		PlayerData data = new PlayerData(characterControl);
-
-		formatter.Serialize(stream,data);
-		stream.Close();
+		File.WriteAllText(SavePath, JsonUtility.ToJson(data));
 	}
+
 	public static PlayerData LoadLastCheckpointData()
 	{
-		string path = Application.persistentDataPath + "playerCheckpoints.save";
-		if(File.Exists(path))
+		PlayerData data = ReadSave();
+		if (data == null)
 		{
-			BinaryFormatter formatter = new BinaryFormatter();
-			FileStream stream = new FileStream(path,FileMode.Open);
-
-			PlayerData data = formatter.Deserialize(stream) as PlayerData;
-			stream.Close();
-			return data;
+			Debug.LogError("Save file not found or invalid in " + SavePath);
 		}
-		else
-		{
-			Debug.LogError("Save file not found in " + path);
-			return null;
-		}
+		return data;
 	}
+
 	public static void ResetCheckpointData ()
 	{
-		string path = Application.persistentDataPath + "playerCheckpoints.save";
-		if(File.Exists(path))
+		if (File.Exists(SavePath))
 		{
-			FileStream stream = new FileStream(path,FileMode.Truncate,FileAccess.Write);
-			stream.Close();
+			File.WriteAllText(SavePath, string.Empty);
 		}
 	}
+
+	// True when there is no valid save, so the Continue button must be disabled.
 	public static bool CheckContinueDisabled ()
 	{
-		string path = Application.persistentDataPath + "playerCheckpoints.save";
-		if(File.Exists(path))
-		{
-			FileStream stream = new FileStream(path,FileMode.Open);
-			if(stream.Length != 0)
-			{
-				bool data = false;
-				stream.Close();
-				return data;
-				
-			}
-			else
-			{
-				bool data = true;
-				stream.Close();
-				return data;
-			}
-		}
-		else
-		{
-			bool data = true;
-			return data;
-		}
-	
+		return ReadSave() == null;
 	}
+
+	// Returns the saved data, or null when there is none.
 	public static PlayerData CheckChaptersDisabled()
 	{
-		string path = Application.persistentDataPath + "playerCheckpoints.save";
-		if(File.Exists(path))
-		{
-			BinaryFormatter formatter = new BinaryFormatter();
-			FileStream stream = new FileStream(path,FileMode.Open);
-			if(stream.Length != 0)
-			{
-				PlayerData data = formatter.Deserialize(stream) as PlayerData;
-				stream.Close();
-				return data;
-			}
-			else
-			{
-				stream.Close();
-				return null;
-			}
-		}
-		else
+		return ReadSave();
+	}
+
+	private static PlayerData ReadSave()
+	{
+		if (!File.Exists(SavePath))
 		{
 			return null;
 		}
-	}	
+		string json = File.ReadAllText(SavePath);
+		if (string.IsNullOrEmpty(json))
+		{
+			return null;
+		}
+		try
+		{
+			PlayerData data = JsonUtility.FromJson<PlayerData>(json);
+			return string.IsNullOrEmpty(data?.lastCheckpoint) ? null : data;
+		}
+		catch (System.ArgumentException)
+		{
+			// Old BinaryFormatter saves are not valid JSON; treat them as "no save".
+			return null;
+		}
+	}
 }
 }
