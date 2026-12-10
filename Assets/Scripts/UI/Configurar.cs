@@ -19,7 +19,7 @@ public class Configurar : MonoBehaviour
 
     public void Voltar()
     {
-        SceneManager.LoadScene("TelaInicio");
+        SceneManager.LoadScene("MainMenu");
     }
      public void ChangeToCredits()
     {

@@ -6,10 +6,10 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/TelaInicial.unity
+    path: Assets/Scenes/TitleScreen.unity
     guid: 6d04a9c157017bb448da61d3effe6c71
   - enabled: 1
-    path: Assets/Scenes/TelaInicio.unity
+    path: Assets/Scenes/MainMenu.unity
     guid: aa94659b19a1edb4f9c30f054e813a45
   - enabled: 1
     path: Assets/Scenes/Load.unity
