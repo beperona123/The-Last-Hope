@@ -76,3 +76,9 @@ crashlytics-build.properties
 CLAUDE.md
 .mcp.json
 .agents/
+
+# Runtime black box (agent tooling)
+/Assets/Editor/_DiagRuntime/
+/Assets/Editor/_DiagRuntime.meta
+/Assets/Editor.meta
+/Assets/Editor/
