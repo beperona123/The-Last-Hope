@@ -1,110 +1,104 @@
 # The Last Hope
 
+**Português** | [English](README.en.md)
+
 ![Unity](https://img.shields.io/badge/Unity-6000.7.0f1-black?logo=unity)
 ![C#](https://img.shields.io/badge/C%23-239120?logo=csharp&logoColor=white)
-![2D Platformer](https://img.shields.io/badge/genre-2D%20Platformer-8A2BE2)
-![Platform](https://img.shields.io/badge/platform-Windows%20PC-0078D6)
-![Team](https://img.shields.io/badge/team-4%20developers-orange)
+![2D Platformer](https://img.shields.io/badge/gênero-plataforma%202D-8A2BE2)
+![Plataforma](https://img.shields.io/badge/plataforma-Windows%20PC-0078D6)
+![Equipe](https://img.shields.io/badge/equipe-4%20pessoas-orange)
 
-**The Last Hope** is a 2D platform game for PC made with Unity and C#. It was my final project (TCC) in college, developed by a team of four developers. You play Cassius, a scientist who explores planet Domum looking for his ancestors, and runs into puzzles, traps and natural disasters while uncovering the planet's secret.
+**The Last Hope** é um jogo de plataforma 2D para PC, feito em Unity e C#. Foi o meu trabalho de conclusão de curso (TCC) na faculdade, desenvolvido por uma equipe de quatro pessoas. Você controla Cassius, um cientista que explora o planeta Domum em busca de seus ancestrais e enfrenta quebra-cabeças, armadilhas e desastres naturais para descobrir o segredo do planeta.
 
-![Gameplay: Cassius walks, jumps and levitates a log with the mouse](Documentations/media/gameplay-levitacao.gif)
+![Jogabilidade: Cassius anda, pula e move um tronco com levitação pelo mouse](Documentations/media/gameplay-levitacao.gif)
 
-> Cassius walking, jumping and moving a log with the levitation mechanic (mouse to grab, mouse wheel to rotate).
+> Cassius andando, pulando e movendo um tronco com a mecânica de levitação (mouse para pegar, roda do mouse para girar).
 
-| Main menu | Tutorial |
+| Menu principal | Tutorial |
 | :---: | :---: |
-| ![Main menu](Documentations/media/01-menu-principal.png) | ![Tutorial level](Documentations/media/02-tutorial.png) |
-| **Chapter 2 - Lava** | **Chapter 2 - Power Plant** |
-| ![Lava chapter](Documentations/media/03-capitulo2-lava.png) | ![Power plant chapter](Documentations/media/04-capitulo2-usina.png) |
+| ![Menu principal](Documentations/media/01-menu-principal.png) | ![Fase tutorial](Documentations/media/02-tutorial.png) |
+| **Capítulo 2 - Lava** | **Capítulo 2 - Usina** |
+| ![Capítulo da lava](Documentations/media/03-capitulo2-lava.png) | ![Capítulo da usina](Documentations/media/04-capitulo2-usina.png) |
 
-## Summary
+## Resumo
 
-The Last Hope explores the effects of human interaction on the environment. Set on the post-apocalyptic planet Domum, the game connects reckless resource exploitation to environmental disasters and highlights the importance of conservation and sustainable use of nature. The game is available in Portuguese and English.
+The Last Hope explora os efeitos da interação humana sobre o meio ambiente. Ambientado no planeta pós-apocalíptico Domum, o jogo liga a exploração irresponsável de recursos a desastres ambientais e destaca a importância da conservação e do uso sustentável da natureza. O jogo está disponível em português e em inglês.
 
-## My role in the team
+## Meu papel na equipe
 
-<!-- TODO(Bernardo): fill in this section. Do not publish it with invented content. Questions:
-  1. Which systems/scripts did you personally write (e.g. CharacterControl, levitation/MouseDrag, SaveSystem, puzzles, UI)?
-  2. What did the other 3 teammates do (programming, art, music, design)?
-  3. Which parts of the documents in Documentations/ (GDD, Test Plan, QGM Metrics) did you author? The Test Plan carries your name.
-  4. Which concrete difficulty did you solve and want to talk about in an interview (e.g. slope detection, checkpoint save, puzzle logic)?
-  5. How long did the project take and which tools did the team use (Git, Trello, etc.)?
--->
+Eu criei **todos os scripts e diálogos** e montei **todo o level design na Unity** (cenas, quebra-cabeças e layout das fases). O roteiro foi dividido na equipe: **Lucas** e **Alex** escreveram partes diferentes da história, e **Ehlmer** fez o **design de som e a música**. Também sou autor de **todos os documentos** da pasta `Documentations/` (GDD, Plano de Teste e Métricas QGM), que também listam as ferramentas usadas no projeto.
 
-_(Section to be completed by the author.)_
+## Principais sistemas
 
-## Main systems
+- **Movimento do personagem:** andar, pular e subir escadas, com detecção de chão e paredes via `Physics2D.BoxCast`, velocidade ajustada à inclinação (`maxSlopeAngle`) e morte por queda (`CharacterControl`).
+- **Levitação telecinética:** o jogador pega objetos com o mouse e os move/gira (roda do mouse) para resolver quebra-cabeças; o objeto segue o cursor por velocidade do `Rigidbody2D` (`MouseDrag`).
+- **Quebra-cabeças:** terminais de senha, perguntas sim/não, válvulas, portas de planta, portas emperradas, torres e caixas de metal móveis (`Puzzles`).
+- **Sistema de diálogo:** texto digitado com retrato do personagem, fila de falas e textos em PT/EN (`DialogueManager`, `Dialogue`).
+- **Inventário e itens:** coleta de itens, descrições e verificação de itens que liberam puzzles (`Inventory`, `Pickup`).
+- **Checkpoints e save/load:** o último checkpoint é gravado em disco e restaurado pelos botões Continuar/Carregar (`SaveSystem`, `PlayerData`, `CheckpointLoader`).
+- **UI e localização:** menu principal, pausa, opções (idioma e volume), créditos e tela "como jogar", com troca de texto por idioma (`Language`, `TextLanguageChanger`).
+- **Áudio:** trilhas por capítulo e controle de volume (`Level1Theme`, `MainTheme`, `VolumeController`).
+- **Perigos do cenário:** gêiseres temporizados, gotas de lava, lava que sobe e rochas de magma lançadas quando o jogador cruza um gatilho (`GeyserWater`, `LavaDrop`, `LavaClimb`, `MagmaRockTrigger`).
 
-- **Character movement:** walk, jump and ladder climbing with ground and wall detection via `Physics2D.BoxCast`, slope-aware speed (`maxSlopeAngle`) and fall-death handling (`CharacterControl`).
-- **Telekinetic levitation:** the player grabs objects with the mouse and moves/rotates them (mouse wheel) to solve puzzles; the object follows the cursor through `Rigidbody2D` velocity (`MouseDrag`).
-- **Puzzles:** password terminals, yes/no prompts, valves, plant doors, jammed doors, towers and movable metal boxes (`Puzzles`).
-- **Dialogue system:** typed dialogue with speaker portrait, queue of sentences and PT/EN text (`DialogueManager`, `Dialogue`).
-- **Inventory and items:** pickups, item descriptions and item checks that gate puzzles (`Inventory`, `Pickup`).
-- **Checkpoints and save/load:** the last checkpoint scene is persisted to disk and restored by the Continue/Load buttons (`SaveSystem`, `PlayerData`, `CheckpointLoader`).
-- **UI and localization:** main menu, pause, options (language and volume), credits and "how to play" screens, with text swapped by language (`Language`, `TextLanguageChanger`).
-- **Audio:** per-chapter themes and a volume controller (`Level1Theme`, `MainTheme`, `VolumeController`).
-- **World hazards:** timed geysers, falling lava drops, rising lava and magma rocks thrown when the player crosses a trigger (`GeyserWater`, `LavaDrop`, `LavaClimb`, `MagmaRockTrigger`).
+## Arquitetura
 
-## Architecture
+Todo o código de jogo fica em `Assets/Scripts/`, dividido por domínio em pastas e namespaces C# (`TheLastHope.<Domínio>`):
 
-All gameplay code lives in `Assets/Scripts/`, split by domain into folders and C# namespaces (`TheLastHope.<Domain>`):
-
-| Folder / namespace | Responsibility | Examples |
+| Pasta / namespace | Responsabilidade | Exemplos |
 | --- | --- | --- |
-| `Player` (`TheLastHope.Player`) | Character control, camera, ladders, kill zones | `CharacterControl`, `CameraFollow`, `LadderZone`, `Kill` |
-| `Puzzles` (`TheLastHope.Puzzles`) | Interactive puzzles and movable objects | `MouseDrag`, `PasswordManager`, `ValveController`, `YesOrNoManager` |
-| `Dialogues` (`TheLastHope.Dialogues`) | Dialogue data, triggers and presentation | `DialogueManager`, `DialogueTrigger`, `Dialogue` |
-| `Items` (`TheLastHope.Items`) | Inventory and item descriptions | `Inventory`, `ItemDescription` |
-| `World` (`TheLastHope.World`) | Environment, hazards, scene changes, chapters | `GeyserWater`, `LavaClimb`, `Pickup`, `SceneChange`, `TheEnd` |
-| `UI` (`TheLastHope.UI`) | Menus, pause, language, options | `MainMenuButtonController`, `Pause`, `Language`, `Configurar` |
-| `Audio` (`TheLastHope.Audio`) | Music and volume | `MainTheme`, `Level1Theme`, `VolumeController` |
-| `Save` (`TheLastHope.Save`) | Persistence | `SaveSystem`, `PlayerData` |
+| `Player` (`TheLastHope.Player`) | Controle do personagem, câmera, escadas, zonas de morte | `CharacterControl`, `CameraFollow`, `LadderZone`, `Kill` |
+| `Puzzles` (`TheLastHope.Puzzles`) | Quebra-cabeças e objetos móveis | `MouseDrag`, `PasswordManager`, `ValveController`, `YesOrNoManager` |
+| `Dialogues` (`TheLastHope.Dialogues`) | Dados, gatilhos e apresentação dos diálogos | `DialogueManager`, `DialogueTrigger`, `Dialogue` |
+| `Items` (`TheLastHope.Items`) | Inventário e descrição de itens | `Inventory`, `ItemDescription` |
+| `World` (`TheLastHope.World`) | Cenário, perigos, troca de cenas, capítulos | `GeyserWater`, `LavaClimb`, `Pickup`, `SceneChange`, `TheEnd` |
+| `UI` (`TheLastHope.UI`) | Menus, pausa, idioma, opções | `MainMenuButtonController`, `Pause`, `Language`, `Configurar` |
+| `Audio` (`TheLastHope.Audio`) | Música e volume | `MainTheme`, `Level1Theme`, `VolumeController` |
+| `Save` (`TheLastHope.Save`) | Persistência | `SaveSystem`, `PlayerData` |
 
-`Assets/` also holds the scenes (`Scenes/`: menus, tutorial, chapter 1 parts, chapter 2 - lava and power plant, credits), animations and animator controllers, prefabs, sprites, music and videos. Scripts find each other mostly through `FindObjectOfType`, and the scenes wire UI buttons to public methods through `UnityEvent`s.
+`Assets/` também guarda as cenas (`Scenes/`: menus, tutorial, partes do capítulo 1, capítulo 2 - lava e usina, créditos), animações e animators, prefabs, sprites, músicas e vídeos. Os scripts se encontram principalmente por `FindObjectOfType`, e as cenas ligam os botões de UI a métodos públicos por `UnityEvent`.
 
-### Technical decisions and post-TCC improvements
+### Decisões técnicas e melhorias pós-TCC
 
-- **Unity upgrade:** the project was delivered as a TCC on Unity `2018.4.5f1` and has since been upgraded to **Unity `6000.7.0f1`** (obsolete packages removed, compilation errors fixed, all 18 scenes re-checked). The original TCC state is preserved in the tag [`v1.0-tcc-2018.4.5f1`](https://github.com/beperona123/The-Last-Hope/tree/v1.0-tcc-2018.4.5f1).
-- **Code organization:** the scripts started flat in one folder; they now live in domain folders with `TheLastHope.*` namespaces. Files were moved together with their `.meta` files, so no GUID changed and no scene or prefab lost a script reference.
-- **Large assets:** audio, images and videos are tracked with Git LFS (see `.gitattributes`).
+- **Atualização da Unity:** o projeto foi entregue como TCC na Unity `2018.4.5f1` e depois atualizado para a **Unity `6000.7.0f1`** (pacotes obsoletos removidos, erros de compilação corrigidos e as 18 cenas revisadas). O estado original do TCC está preservado na tag [`v1.0-tcc-2018.4.5f1`](https://github.com/beperona123/The-Last-Hope/tree/v1.0-tcc-2018.4.5f1).
+- **Organização do código:** os scripts ficavam soltos em uma única pasta; agora estão em pastas por domínio com namespaces `TheLastHope.*`. Os arquivos foram movidos junto com seus `.meta`, então nenhum GUID mudou e nenhuma cena ou prefab perdeu referência de script.
+- **Assets grandes:** áudio, imagens e vídeos são versionados com Git LFS (veja `.gitattributes`).
 
-## Controls
+## Controles
 
-| Action | Input |
+| Ação | Entrada |
 | --- | --- |
-| Move | `A` / `D` or `Left` / `Right` arrows |
-| Climb ladder | `W` / `S` or `Up` / `Down` arrows |
-| Jump | `Space` |
-| Interact / pick up / read | `E` |
-| Advance dialogue | `Space` or `Enter` |
-| Grab and move an object (levitation) | Left mouse button, then move the mouse |
-| Rotate the levitated object | Mouse wheel |
-| Release the object | Left mouse button again |
-| Inventory | `I` |
-| Pause | `Esc` |
+| Mover | `A` / `D` ou setas `Esquerda` / `Direita` |
+| Subir escada | `W` / `S` ou setas `Cima` / `Baixo` |
+| Pular | `Espaço` |
+| Interagir / pegar / ler | `E` |
+| Avançar diálogo | `Espaço` ou `Enter` |
+| Pegar e mover objeto (levitação) | Botão esquerdo do mouse, depois mova o mouse |
+| Girar o objeto levitando | Roda do mouse |
+| Soltar o objeto | Botão esquerdo do mouse novamente |
+| Inventário | `I` |
+| Pausa | `Esc` |
 
-Cassius always faces the mouse cursor, so aim with the mouse while you walk.
+Cassius sempre olha na direção do cursor do mouse, então mire com o mouse enquanto anda.
 
-## Play
+## Jogar
 
-Download the latest build from the [**Releases**](https://github.com/beperona123/The-Last-Hope/releases) page and follow `HowToInstall.txt`. The current release (`v1.0.0-alpha`) is the original TCC build (Windows).
+Baixe a versão mais recente na página de [**Releases**](https://github.com/beperona123/The-Last-Hope/releases) e siga o `HowToInstall.txt`. A release atual (`v1.0.0-alpha`) é a build original do TCC (Windows).
 
-## Open the project in Unity
+## Abrir o projeto na Unity
 
-1. Install [Git LFS](https://git-lfs.com/) and run `git lfs install` once.
-2. Clone the repository (`git clone https://github.com/beperona123/The-Last-Hope.git`).
-3. Install **Unity `6000.7.0f1`** from Unity Hub and add the project folder.
-4. Open the scene `Assets/Scenes/MainMenu.unity` (or `FaseTutorial.unity` to start straight at the tutorial) and press **Play**.
+1. Instale o [Git LFS](https://git-lfs.com/) e rode `git lfs install` uma vez.
+2. Clone o repositório (`git clone https://github.com/beperona123/The-Last-Hope.git`).
+3. Instale a **Unity `6000.7.0f1`** pelo Unity Hub e adicione a pasta do projeto.
+4. Abra a cena `Assets/Scenes/MainMenu.unity` (ou `FaseTutorial.unity` para ir direto ao tutorial) e clique em **Play**.
 
-## Documentation
+## Documentação
 
-The documents below are in `Documentations/` and are written in Brazilian Portuguese:
+Os documentos abaixo estão em `Documentations/`, em português, e também listam as ferramentas usadas no projeto:
 
-| Document | Description |
+| Documento | Descrição |
 | --- | --- |
-| [GDD.pdf](Documentations/GDD.pdf) | Game Design Document: concept, mechanics, story, characters, levels and overall design. |
-| [Plano de Teste - The Last Hope - Bernardo Gara Perona.pdf](<Documentations/Plano de Teste - The Last Hope - Bernardo Gara Perona.pdf>) | Test Plan: testing procedures, strategies and expected outcomes. |
-| [Métricas de The Last Hope a partir da técnica QGM.pdf](<Documentations/Métricas de The Last Hope a partir da técnica QGM.pdf>) | Testing metrics defined with the QGM technique, used to assess performance, stability and user experience. |
+| [GDD.pdf](Documentations/GDD.pdf) | Game Design Document: conceito, mecânicas, história, personagens, fases e design geral. |
+| [Plano de Teste - The Last Hope - Bernardo Gara Perona.pdf](<Documentations/Plano de Teste - The Last Hope - Bernardo Gara Perona.pdf>) | Plano de Teste: procedimentos, estratégias e resultados esperados dos testes. |
+| [Métricas de The Last Hope a partir da técnica QGM.pdf](<Documentations/Métricas de The Last Hope a partir da técnica QGM.pdf>) | Métricas de teste definidas com a técnica QGM, usadas para avaliar desempenho, estabilidade e experiência do usuário. |
 
-Screenshots and the GIF in this README are in `Documentations/media/`.
+Os screenshots e o GIF deste README estão em `Documentations/media/`.
