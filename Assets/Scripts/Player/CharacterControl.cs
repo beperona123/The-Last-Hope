@@ -54,6 +54,12 @@ public class CharacterControl : MonoBehaviour
     public float verticalBoxThickness = 0.01f;
     public float horizontalBoxThickness = 0.01f;
     public float jumpForce = 350;
+    [Tooltip("Seconds without ground before jump/fall animations start (avoids false falls when leaving ramps).")]
+    public float groundGraceTime = 0.35f;
+    [Tooltip("Downward speed required for the fall animation after the grace time.")]
+    public float fallAnimSpeed = 3f;
+    private float airTime;
+    private bool jumpStarted;
     public float climbMaxSpeed;
     private float climbVelocity;
     [HideInInspector]
@@ -163,7 +169,21 @@ public class CharacterControl : MonoBehaviour
             playerAnim.SetBool("jumping", false);
             playerAnim.SetBool("falling", false);
         }
-        if(!inFloor)
+        if (inFloor)
+        {
+            airTime = 0f;
+            jumpStarted = false;
+        }
+        else
+        {
+            airTime += Time.fixedDeltaTime;
+            // Leaving a ramp crest: do not let the slope velocity launch the character into the air.
+            if (!jumpStarted && airTime <= groundGraceTime && playerRb2d.velocity.y > 0 && playerRb2d.velocity.y <= maxSpeed * 0.5f)
+            {
+                playerRb2d.velocity = new Vector2(playerRb2d.velocity.x, 0f);
+            }
+        }
+        if (!inFloor && (jumpStarted || airTime > groundGraceTime))
         {
             if(playerRb2d.velocity.y > 0)
             {
@@ -172,7 +192,7 @@ public class CharacterControl : MonoBehaviour
             }
             else
             {
-                if(playerRb2d.velocity.y < 0)
+                if(playerRb2d.velocity.y < -fallAnimSpeed)
                 {
                     playerAnim.SetBool("jumping", false);
                     playerAnim.SetBool("falling", true);
@@ -638,6 +658,7 @@ public class CharacterControl : MonoBehaviour
     {
         transform.position = new Vector3(transform.position.x, transform.position.y + 0.1f, transform.position.z);
         inFloor = false;
+        jumpStarted = true;
         playerRb2d.AddForce(new Vector2(0, jumpForce));
     }
 
