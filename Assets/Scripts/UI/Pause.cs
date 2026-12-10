@@ -63,7 +63,7 @@ public class Pause : MonoBehaviour
 
     public void VoltarMenu()
     {
-        SceneManager.LoadScene("TelaInicio");
+        SceneManager.LoadScene("MainMenu");
     }
 }
 }
