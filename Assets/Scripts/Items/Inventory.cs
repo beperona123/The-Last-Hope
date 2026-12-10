@@ -37,16 +37,23 @@ public class Inventory : MonoBehaviour
             CloseInventory();
          }
       }
-        foreach (GameObject slot in slots)
+   }
+
+   private void RefreshSlots()
+   {
+      foreach (GameObject slot in slots)
       {
+         Button button = slot.GetComponent<Button>();
+         button.onClick.RemoveAllListeners();
          if(slot.transform.childCount > 0)
          {
-            slot.GetComponent<Button>().interactable = true;
-            slot.GetComponent<Button>().onClick.AddListener(() => TriggerDes(slot.transform.GetChild(0).gameObject));
+            button.interactable = true;
+            GameObject item = slot.transform.GetChild(0).gameObject;
+            button.onClick.AddListener(() => TriggerDes(item));
          }
          else
          {
-            slot.GetComponent<Button>().interactable = false;
+            button.interactable = false;
          }
       }
    }
@@ -59,6 +66,7 @@ public class Inventory : MonoBehaviour
    {
       inventoryUI.SetActive(true);
       inGameUI.SetActive(false);
+      RefreshSlots();
       inventoryOpen = true;
       FindObjectOfType<CharacterControl>().talking = true;
    }

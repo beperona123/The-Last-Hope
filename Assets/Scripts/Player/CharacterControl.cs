@@ -57,6 +57,7 @@ public class CharacterControl : MonoBehaviour
     [Tooltip("Extra distance below the feet that still counts as ground. Keeps the character grounded on ramp crests and downhill slopes.")]
     public float groundCheckDistance = 0.12f;
     private bool jumpStarted;
+    private bool deathStarted;
     public float climbMaxSpeed;
     private float climbVelocity;
     [HideInInspector]
@@ -143,10 +144,15 @@ public class CharacterControl : MonoBehaviour
         if(dying)
         {
             playerAnim.SetBool("dying", true);
-            StartCoroutine(Death());
+            if (!deathStarted)
+            {
+                deathStarted = true;
+                StartCoroutine(Death());
+            }
         }
         else
         {
+            deathStarted = false;
             deathScreen.SetActive(false);
             playerAnim.SetBool("dying", false);
         }

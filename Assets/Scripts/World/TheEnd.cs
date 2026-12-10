@@ -22,6 +22,7 @@ public class TheEnd : MonoBehaviour {
 	private bool isInside;
 	private bool isInFirst;
 	private bool isInSecond;
+	private bool videoStarted;
 		void Start()
 	{
 		videoCanvas =  GameObject.Find("Video UI");
@@ -53,8 +54,9 @@ public class TheEnd : MonoBehaviour {
 	void Update () 
 	{
 		endVideo.SetDirectAudioVolume(0,PlayerPrefs.GetFloat("sTVolume",1));
-		if(isInFirst && !FindObjectOfType<DialogueManager>().dialoguing)
+		if(isInFirst && !videoStarted && !FindObjectOfType<DialogueManager>().dialoguing)
 		{
+			videoStarted = true;
 			StartCoroutine(TriggerVideo());
 		}
 		if(videoPlayed == true)
