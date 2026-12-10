@@ -1,23 +1,51 @@
 fileFormatVersion: 2
 guid: bb47d314f7e0f724796336ac9ce97dda
 TextureImporter:
-  fileIDToRecycleName:
-    21300000: Objetos coletaveis primeira fase_0
-    21300002: Objetos coletaveis primeira fase_1
-    21300004: Objetos coletaveis primeira fase_2
-    21300006: Objetos coletaveis primeira fase_3
-    21300008: Objetos coletaveis primeira fase_4
-    21300010: Objetos coletaveis primeira fase_5
-    21300012: Objetos coletaveis primeira fase_6
-    21300014: Objetos coletaveis primeira fase_7
-    21300016: Objetos coletaveis primeira fase_8
-    21300018: Objetos coletaveis primeira fase_9
-    21300020: Objetos coletaveis primeira fase_10
-    21300022: Objetos coletaveis primeira fase_11
-    21300024: Objetos coletaveis primeira fase_12
-    21300026: Objetos coletaveis primeira fase_13
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: Objetos coletaveis primeira fase_0
+  - first:
+      213: 21300002
+    second: Objetos coletaveis primeira fase_1
+  - first:
+      213: 21300004
+    second: Objetos coletaveis primeira fase_2
+  - first:
+      213: 21300006
+    second: Objetos coletaveis primeira fase_3
+  - first:
+      213: 21300008
+    second: Objetos coletaveis primeira fase_4
+  - first:
+      213: 21300010
+    second: Objetos coletaveis primeira fase_5
+  - first:
+      213: 21300012
+    second: Objetos coletaveis primeira fase_6
+  - first:
+      213: 21300014
+    second: Objetos coletaveis primeira fase_7
+  - first:
+      213: 21300016
+    second: Objetos coletaveis primeira fase_8
+  - first:
+      213: 21300018
+    second: Objetos coletaveis primeira fase_9
+  - first:
+      213: 21300020
+    second: Objetos coletaveis primeira fase_10
+  - first:
+      213: 21300022
+    second: Objetos coletaveis primeira fase_11
+  - first:
+      213: 21300024
+    second: Objetos coletaveis primeira fase_12
+  - first:
+      213: 21300026
+    second: Objetos coletaveis primeira fase_13
   externalObjects: {}
-  serializedVersion: 7
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -34,9 +62,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -46,8 +77,8 @@ TextureImporter:
   textureSettings:
     serializedVersion: 2
     filterMode: 0
-    aniso: -1
-    mipBias: -100
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -64,15 +95,23 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
   platformSettings:
-  - serializedVersion: 2
+  - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -82,8 +121,10 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
     buildTarget: Standalone
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -93,7 +134,22 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -108,11 +164,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: e8e756c79f4b0274b8a6b4e939cbb37b
+      internalID: 21300000
       vertices: []
       indices: 
       edges: []
@@ -128,11 +186,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 519cca4c5b6169345bc32ea0490e12a8
+      internalID: 21300002
       vertices: []
       indices: 
       edges: []
@@ -148,11 +208,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 0901a8b0ceacc784e8bebb463a766bf4
+      internalID: 21300004
       vertices: []
       indices: 
       edges: []
@@ -168,11 +230,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: a154975852c874144ad28d1507d4a067
+      internalID: 21300006
       vertices: []
       indices: 
       edges: []
@@ -188,11 +252,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 3a6c4a30b63f1a24f9ce38d1a52f1561
+      internalID: 21300008
       vertices: []
       indices: 
       edges: []
@@ -208,11 +274,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: a96b850ec6018ee45a9110e767f76bb5
+      internalID: 21300010
       vertices: []
       indices: 
       edges: []
@@ -228,11 +296,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: acef1ccb711b94e48ad30830de66fde0
+      internalID: 21300012
       vertices: []
       indices: 
       edges: []
@@ -248,11 +318,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 42d1e94255539ad49999d1eae1294bb5
+      internalID: 21300014
       vertices: []
       indices: 
       edges: []
@@ -268,11 +340,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: e908a20599953ac41810be3b5e681639
+      internalID: 21300016
       vertices: []
       indices: 
       edges: []
@@ -288,11 +362,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: cba66a22315089547b0753d577713a9f
+      internalID: 21300018
       vertices: []
       indices: 
       edges: []
@@ -308,11 +384,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: a015dcaf166a082479241cabe454fa86
+      internalID: 21300020
       vertices: []
       indices: 
       edges: []
@@ -328,11 +406,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 201bd39c1acfe784d90e862aaef3407a
+      internalID: 21300022
       vertices: []
       indices: 
       edges: []
@@ -348,11 +428,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 919532c4eae57c44e8a93a09a104a21c
+      internalID: 21300024
       vertices: []
       indices: 
       edges: []
@@ -368,26 +450,48 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: b9f4b7e2eb9710744a53801fb3b08395
+      internalID: 21300026
       vertices: []
       indices: 
       edges: []
       weights: []
     outline: []
+    customData: 
     physicsShape: []
     bones: []
     spriteID: f0a8322fe762a8941a4b3e204cdd8968
+    internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
-  spritePackingTag: 
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Objetos coletaveis primeira fase_0: 21300000
+      Objetos coletaveis primeira fase_1: 21300002
+      Objetos coletaveis primeira fase_10: 21300020
+      Objetos coletaveis primeira fase_11: 21300022
+      Objetos coletaveis primeira fase_12: 21300024
+      Objetos coletaveis primeira fase_13: 21300026
+      Objetos coletaveis primeira fase_2: 21300004
+      Objetos coletaveis primeira fase_3: 21300006
+      Objetos coletaveis primeira fase_4: 21300008
+      Objetos coletaveis primeira fase_5: 21300010
+      Objetos coletaveis primeira fase_6: 21300012
+      Objetos coletaveis primeira fase_7: 21300014
+      Objetos coletaveis primeira fase_8: 21300016
+      Objetos coletaveis primeira fase_9: 21300018
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

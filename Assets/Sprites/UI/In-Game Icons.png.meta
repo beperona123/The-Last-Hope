@@ -1,34 +1,84 @@
 fileFormatVersion: 2
 guid: 5da5d3bdf385b9044abc45fdb98ed2e1
 TextureImporter:
-  fileIDToRecycleName:
-    21300000: Icones in game_0
-    21300002: Icones in game_1
-    21300004: Icones in game_2
-    21300006: Icones in game_3
-    21300008: Icones in game_4
-    21300010: Icones in game_5
-    21300012: Icones in game_6
-    21300014: Icones in game_7
-    21300016: Icones in game_8
-    21300018: Icones in game_9
-    21300020: Icones in game_10
-    21300022: Icones in game_11
-    21300024: Icones in game_12
-    21300026: Icones in game_13
-    21300028: Icones in game_14
-    21300030: Icones in game_15
-    21300032: Icones in game_16
-    21300034: Icones in game_17
-    21300036: Icones in game_18
-    21300038: Icones in game_19
-    21300040: Icones in game_20
-    21300042: Icones in game_21
-    21300044: Icones in game_22
-    21300046: Icones in game_23
-    21300048: Icones in game_24
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: Icones in game_0
+  - first:
+      213: 21300002
+    second: Icones in game_1
+  - first:
+      213: 21300004
+    second: Icones in game_2
+  - first:
+      213: 21300006
+    second: Icones in game_3
+  - first:
+      213: 21300008
+    second: Icones in game_4
+  - first:
+      213: 21300010
+    second: Icones in game_5
+  - first:
+      213: 21300012
+    second: Icones in game_6
+  - first:
+      213: 21300014
+    second: Icones in game_7
+  - first:
+      213: 21300016
+    second: Icones in game_8
+  - first:
+      213: 21300018
+    second: Icones in game_9
+  - first:
+      213: 21300020
+    second: Icones in game_10
+  - first:
+      213: 21300022
+    second: Icones in game_11
+  - first:
+      213: 21300024
+    second: Icones in game_12
+  - first:
+      213: 21300026
+    second: Icones in game_13
+  - first:
+      213: 21300028
+    second: Icones in game_14
+  - first:
+      213: 21300030
+    second: Icones in game_15
+  - first:
+      213: 21300032
+    second: Icones in game_16
+  - first:
+      213: 21300034
+    second: Icones in game_17
+  - first:
+      213: 21300036
+    second: Icones in game_18
+  - first:
+      213: 21300038
+    second: Icones in game_19
+  - first:
+      213: 21300040
+    second: Icones in game_20
+  - first:
+      213: 21300042
+    second: Icones in game_21
+  - first:
+      213: 21300044
+    second: Icones in game_22
+  - first:
+      213: 21300046
+    second: Icones in game_23
+  - first:
+      213: 21300048
+    second: Icones in game_24
   externalObjects: {}
-  serializedVersion: 7
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -45,9 +95,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -57,8 +110,8 @@ TextureImporter:
   textureSettings:
     serializedVersion: 2
     filterMode: 0
-    aniso: -1
-    mipBias: -100
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -75,15 +128,23 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
   platformSettings:
-  - serializedVersion: 2
+  - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -93,8 +154,10 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
     buildTarget: Standalone
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -104,7 +167,22 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -119,11 +197,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: e45ddd39c57e3814e965c0ad3a5bd425
+      internalID: 21300000
       vertices: []
       indices: 
       edges: []
@@ -139,11 +219,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 3bf789975b162e548a841e9a64feacba
+      internalID: 21300002
       vertices: []
       indices: 
       edges: []
@@ -159,11 +241,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 97ce374d738a8e041b5718f4ebb68b68
+      internalID: 21300004
       vertices: []
       indices: 
       edges: []
@@ -179,11 +263,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: bccebdb78c40cb14084b4d2ce3f9d975
+      internalID: 21300006
       vertices: []
       indices: 
       edges: []
@@ -199,11 +285,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: f822f68becb8a4149b4595a194549843
+      internalID: 21300008
       vertices: []
       indices: 
       edges: []
@@ -219,11 +307,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 28bb36624860ab447a2574da4865a4d1
+      internalID: 21300010
       vertices: []
       indices: 
       edges: []
@@ -239,11 +329,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: a346d5894365fb944b06a702367dd473
+      internalID: 21300012
       vertices: []
       indices: 
       edges: []
@@ -259,11 +351,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: a692c2eed75baeb40b9fabbd3670b6cb
+      internalID: 21300022
       vertices: []
       indices: 
       edges: []
@@ -279,11 +373,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 906662a9f9e614e4389ec67988a8e6f8
+      internalID: 21300030
       vertices: []
       indices: 
       edges: []
@@ -299,11 +395,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: cb8da6b95cc8ec148b99933e2fc52a69
+      internalID: 21300034
       vertices: []
       indices: 
       edges: []
@@ -319,11 +417,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: e8e15dedac65c23479c2714954f4444c
+      internalID: 21300044
       vertices: []
       indices: 
       edges: []
@@ -339,26 +439,46 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 98ce8591d36736f4b86b7492610c8a3e
+      internalID: 21300048
       vertices: []
       indices: 
       edges: []
       weights: []
     outline: []
+    customData: 
     physicsShape: []
     bones: []
     spriteID: d186f59f42f3ed0458f1c64d3b82313e
+    internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
-  spritePackingTag: 
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Icones in game_0: 21300000
+      Icones in game_1: 21300002
+      Icones in game_11: 21300022
+      Icones in game_15: 21300030
+      Icones in game_17: 21300034
+      Icones in game_2: 21300004
+      Icones in game_22: 21300044
+      Icones in game_24: 21300048
+      Icones in game_3: 21300006
+      Icones in game_4: 21300008
+      Icones in game_5: 21300010
+      Icones in game_6: 21300012
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

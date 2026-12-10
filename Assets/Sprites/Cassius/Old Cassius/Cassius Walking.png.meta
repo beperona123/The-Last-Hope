@@ -1,21 +1,45 @@
 fileFormatVersion: 2
 guid: 5c992462314c1cc409a8b9ca1f0b7519
 TextureImporter:
-  fileIDToRecycleName:
-    21300000: Cassius Walking_0
-    21300002: Cassius Walking_1
-    21300004: Cassius Walking_2
-    21300006: Cassius Walking_3
-    21300008: Cassius Walking_4
-    21300010: Cassius Walking_5
-    21300012: Cassius Walking_6
-    21300014: Cassius Walking_7
-    21300016: Cassius Walking_8
-    21300018: Cassius Walking_9
-    21300020: Cassius Walking_10
-    21300022: Cassius Walking_11
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: Cassius Walking_0
+  - first:
+      213: 21300002
+    second: Cassius Walking_1
+  - first:
+      213: 21300004
+    second: Cassius Walking_2
+  - first:
+      213: 21300006
+    second: Cassius Walking_3
+  - first:
+      213: 21300008
+    second: Cassius Walking_4
+  - first:
+      213: 21300010
+    second: Cassius Walking_5
+  - first:
+      213: 21300012
+    second: Cassius Walking_6
+  - first:
+      213: 21300014
+    second: Cassius Walking_7
+  - first:
+      213: 21300016
+    second: Cassius Walking_8
+  - first:
+      213: 21300018
+    second: Cassius Walking_9
+  - first:
+      213: 21300020
+    second: Cassius Walking_10
+  - first:
+      213: 21300022
+    second: Cassius Walking_11
   externalObjects: {}
-  serializedVersion: 7
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -32,9 +56,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -43,9 +70,9 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: -1
-    aniso: -1
-    mipBias: -100
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -62,15 +89,23 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
   platformSettings:
-  - serializedVersion: 2
+  - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -80,8 +115,10 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
     buildTarget: Standalone
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -91,7 +128,22 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -106,11 +158,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: cf75560c2d755b64fa4a8b1c73672217
+      internalID: 21300000
       vertices: []
       indices: 
       edges: []
@@ -126,11 +180,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 18c4a49a4aaf8fc4a93a31967093a0e8
+      internalID: 21300002
       vertices: []
       indices: 
       edges: []
@@ -146,11 +202,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 848f8b83661631f468c5d63adf980c99
+      internalID: 21300004
       vertices: []
       indices: 
       edges: []
@@ -166,11 +224,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: a486528fd20be544399902be31d49752
+      internalID: 21300006
       vertices: []
       indices: 
       edges: []
@@ -186,11 +246,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 40a7b5e3e51833340a5ed487e29a4ec8
+      internalID: 21300008
       vertices: []
       indices: 
       edges: []
@@ -206,11 +268,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: ad5336ea5483b5a47b3ecc2fdb866de7
+      internalID: 21300010
       vertices: []
       indices: 
       edges: []
@@ -226,11 +290,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 5d636cad460303f4881a887461d9dc6e
+      internalID: 21300012
       vertices: []
       indices: 
       edges: []
@@ -246,11 +312,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 48ddffb651ea12c42bd9a688cdb38304
+      internalID: 21300014
       vertices: []
       indices: 
       edges: []
@@ -266,11 +334,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: b0732e065a57f504ab8eb8539a2a5057
+      internalID: 21300016
       vertices: []
       indices: 
       edges: []
@@ -286,11 +356,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: c8807f7a4354b4b4db2b93490ed5573d
+      internalID: 21300018
       vertices: []
       indices: 
       edges: []
@@ -306,11 +378,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: fde57381192845f42b417227c681e34b
+      internalID: 21300020
       vertices: []
       indices: 
       edges: []
@@ -326,26 +400,46 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 9bb9301d8726eab4d9b5dc0a6ef6bf0a
+      internalID: 21300022
       vertices: []
       indices: 
       edges: []
       weights: []
     outline: []
+    customData: 
     physicsShape: []
     bones: []
     spriteID: fc5d3e9f7349e9341945502b687577bc
+    internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
-  spritePackingTag: 
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Cassius Walking_0: 21300000
+      Cassius Walking_1: 21300002
+      Cassius Walking_10: 21300020
+      Cassius Walking_11: 21300022
+      Cassius Walking_2: 21300004
+      Cassius Walking_3: 21300006
+      Cassius Walking_4: 21300008
+      Cassius Walking_5: 21300010
+      Cassius Walking_6: 21300012
+      Cassius Walking_7: 21300014
+      Cassius Walking_8: 21300016
+      Cassius Walking_9: 21300018
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

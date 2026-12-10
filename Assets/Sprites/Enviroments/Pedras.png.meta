@@ -1,18 +1,36 @@
 fileFormatVersion: 2
 guid: 389dd2725a70f1a4c9d7603c9d291d0e
 TextureImporter:
-  fileIDToRecycleName:
-    21300000: Pedras_0
-    21300002: Pedras_1
-    21300004: Pedras_2
-    21300006: Pedras_3
-    21300008: Pedras_4
-    21300010: Pedras_5
-    21300012: Pedras_6
-    21300014: Pedras_7
-    21300016: Pedras_8
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: Pedras_0
+  - first:
+      213: 21300002
+    second: Pedras_1
+  - first:
+      213: 21300004
+    second: Pedras_2
+  - first:
+      213: 21300006
+    second: Pedras_3
+  - first:
+      213: 21300008
+    second: Pedras_4
+  - first:
+      213: 21300010
+    second: Pedras_5
+  - first:
+      213: 21300012
+    second: Pedras_6
+  - first:
+      213: 21300014
+    second: Pedras_7
+  - first:
+      213: 21300016
+    second: Pedras_8
   externalObjects: {}
-  serializedVersion: 7
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -29,9 +47,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -41,8 +62,8 @@ TextureImporter:
   textureSettings:
     serializedVersion: 2
     filterMode: 0
-    aniso: -1
-    mipBias: -100
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -59,15 +80,23 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
   platformSettings:
-  - serializedVersion: 2
+  - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -77,8 +106,10 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
     buildTarget: Standalone
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -88,7 +119,22 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -103,11 +149,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 9909a9a8a04d04e4fa403453c1aed445
+      internalID: 21300000
       vertices: []
       indices: 
       edges: []
@@ -123,11 +171,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 58540e0d8db03324d92d5424138f72d2
+      internalID: 21300002
       vertices: []
       indices: 
       edges: []
@@ -143,11 +193,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 02d535a45c9000649b792193e56c485c
+      internalID: 21300004
       vertices: []
       indices: 
       edges: []
@@ -163,11 +215,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 9353bec942f78e848ab9592ab13f0d03
+      internalID: 21300006
       vertices: []
       indices: 
       edges: []
@@ -183,11 +237,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 71edab0d660e14f4cb731a481b8a3391
+      internalID: 21300008
       vertices: []
       indices: 
       edges: []
@@ -203,11 +259,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 9388f0f0c08b47f48af2b8efc64a1301
+      internalID: 21300010
       vertices: []
       indices: 
       edges: []
@@ -223,11 +281,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 9790594546dd0f14cb73d7daaea90fb4
+      internalID: 21300012
       vertices: []
       indices: 
       edges: []
@@ -243,11 +303,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 91b83f4825f2e2d4a9a8f40f3b5f8463
+      internalID: 21300014
       vertices: []
       indices: 
       edges: []
@@ -263,26 +325,43 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 96964ce3d9ab13c4b93cb05a98a58e22
+      internalID: 21300016
       vertices: []
       indices: 
       edges: []
       weights: []
     outline: []
+    customData: 
     physicsShape: []
     bones: []
     spriteID: 91c89b43edf9cb943a9e9613c227184f
+    internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
-  spritePackingTag: 
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Pedras_0: 21300000
+      Pedras_1: 21300002
+      Pedras_2: 21300004
+      Pedras_3: 21300006
+      Pedras_4: 21300008
+      Pedras_5: 21300010
+      Pedras_6: 21300012
+      Pedras_7: 21300014
+      Pedras_8: 21300016
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
