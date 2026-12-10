@@ -12,7 +12,6 @@ public class CheckpointLoader : MonoBehaviour
 	public void CheckpointLoad()
 	{
 		PlayerData data = SaveSystem.LoadLastCheckpointData();
-		Debug.Log(data.lastCheckpoint);
 		SceneManager.LoadScene(data.lastCheckpoint);
 	}
 
