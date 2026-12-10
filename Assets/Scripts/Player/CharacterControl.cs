@@ -54,11 +54,8 @@ public class CharacterControl : MonoBehaviour
     public float verticalBoxThickness = 0.01f;
     public float horizontalBoxThickness = 0.01f;
     public float jumpForce = 350;
-    [Tooltip("Seconds without ground before jump/fall animations start (avoids false falls when leaving ramps).")]
-    public float groundGraceTime = 0.35f;
-    [Tooltip("Downward speed required for the fall animation after the grace time.")]
-    public float fallAnimSpeed = 3f;
-    private float airTime;
+    [Tooltip("Extra distance below the feet that still counts as ground. Keeps the character grounded on ramp crests and downhill slopes.")]
+    public float groundCheckDistance = 0.12f;
     private bool jumpStarted;
     public float climbMaxSpeed;
     private float climbVelocity;
@@ -110,7 +107,7 @@ public class CharacterControl : MonoBehaviour
     }
     void Update()
     {  
-        if (Mathf.Abs(playerRb2d.velocity.y) >= fallDeathLimit)
+        if (Mathf.Abs(playerRb2d.linearVelocity.y) >= fallDeathLimit)
         {
             fallDeath = true;
         }
@@ -159,40 +156,26 @@ public class CharacterControl : MonoBehaviour
         }
         if (dying || talking)
         {
-            playerRb2d.velocity = new Vector2(0,playerRb2d.velocity.y);
+            playerRb2d.linearVelocity = new Vector2(0,playerRb2d.linearVelocity.y);
             playerAnim.SetBool("walkingFront", false);
             playerAnim.SetBool("walkingBack", false);
             playerCanLevitate = false;
         }
-        if(playerRb2d.velocity.y == 0 || inFloor)
+        if(playerRb2d.linearVelocity.y == 0 || inFloor)
         {
             playerAnim.SetBool("jumping", false);
             playerAnim.SetBool("falling", false);
         }
-        if (inFloor)
+        if(!inFloor)
         {
-            airTime = 0f;
-            jumpStarted = false;
-        }
-        else
-        {
-            airTime += Time.fixedDeltaTime;
-            // Leaving a ramp crest: do not let the slope velocity launch the character into the air.
-            if (!jumpStarted && airTime <= groundGraceTime && playerRb2d.velocity.y > 0 && playerRb2d.velocity.y <= maxSpeed * 0.5f)
-            {
-                playerRb2d.velocity = new Vector2(playerRb2d.velocity.x, 0f);
-            }
-        }
-        if (!inFloor && (jumpStarted || airTime > groundGraceTime))
-        {
-            if(playerRb2d.velocity.y > 0)
+            if(playerRb2d.linearVelocity.y > 0)
             {
             playerAnim.SetBool("jumping", true);
             playerAnim.SetBool("falling", false);
             }
             else
             {
-                if(playerRb2d.velocity.y < -fallAnimSpeed)
+                if(playerRb2d.linearVelocity.y < 0)
                 {
                     playerAnim.SetBool("jumping", false);
                     playerAnim.SetBool("falling", true);
@@ -227,7 +210,11 @@ public class CharacterControl : MonoBehaviour
         leftBound = new Vector2(transform.position.x + angleOffsetLeft.x, transform.position.y + angleOffsetLeft.y);
         hitLeft = Physics2D.BoxCast(leftBound, verticalBoxCastSize, boxCastAngleL, Vector2.left, 0f, mask);
         hitRight = Physics2D.BoxCast(rightBound, verticalBoxCastSize, boxCastAngleR, Vector2.right, 0f, mask);
-        hitDown = Physics2D.BoxCast(feet, horizontalBoxCastSize, boxCastAngleD, Vector2.down, 0f, mask);
+        hitDown = Physics2D.BoxCast(feet, horizontalBoxCastSize, boxCastAngleD, Vector2.down, jumpStarted ? 0f : groundCheckDistance, mask);
+        if (hitDown && playerRb2d.linearVelocity.y <= 0f)
+        {
+            jumpStarted = false;
+        }
         angleOffsetRight = new Vector2(Mathf.Sin(Mathf.Deg2Rad * (transform.localEulerAngles.z + 90)) * xHalfColSize, -(Mathf.Cos(Mathf.Deg2Rad * (transform.localEulerAngles.z + 90)) * xHalfColSize));
         angleOffsetLeft = new Vector2(-(Mathf.Sin(Mathf.Deg2Rad * (transform.localEulerAngles.z + 90)) * xHalfColSize), Mathf.Cos(Mathf.Deg2Rad * (transform.localEulerAngles.z + 90)) * xHalfColSize);
         angleOffsetDown = new Vector2(-(Mathf.Cos(Mathf.Deg2Rad * (transform.localEulerAngles.z + 90)) * yHalfColSize), -(Mathf.Sin(Mathf.Deg2Rad * (transform.localEulerAngles.z + 90)) * yHalfColSize));
@@ -485,7 +472,7 @@ public class CharacterControl : MonoBehaviour
             canJump = false;
             verticalAxis = Input.GetAxisRaw("Vertical");
             climbVelocity = climbMaxSpeed * verticalAxis;
-            playerRb2d.velocity = new Vector2(playerRb2d.velocity.x,climbVelocity);
+            playerRb2d.linearVelocity = new Vector2(playerRb2d.linearVelocity.x,climbVelocity);
 
         }
         else
@@ -558,7 +545,7 @@ public class CharacterControl : MonoBehaviour
                 if(hitRight)
                 {
                     speedDirection = new Vector2(horizontalAxis, (Mathf.Tan(Mathf.Deg2Rad * speedAngleNormalizedSide) * horizontalAxis));
-                    playerRb2d.velocity = speedDirection.normalized * maxSpeed;
+                    playerRb2d.linearVelocity = speedDirection.normalized * maxSpeed;
                     
                 }
                 else
@@ -566,14 +553,25 @@ public class CharacterControl : MonoBehaviour
                     if(hitLeft)
                     {
                         speedDirection = new Vector2(horizontalAxis, (Mathf.Tan(Mathf.Deg2Rad * -speedAngleNormalizedSide) * horizontalAxis));
-                        playerRb2d.velocity = speedDirection.normalized * maxSpeed;
+                        playerRb2d.linearVelocity = speedDirection.normalized * maxSpeed;
                     }
                     else
                     {
                         if(!hitLeft && !hitRight)
                         {  
-                            speedDirection = new Vector2(horizontalAxis * maxSpeed, playerRb2d.velocity.y);
-                            playerRb2d.velocity = speedDirection;
+                            speedDirection = new Vector2(horizontalAxis * maxSpeed, playerRb2d.linearVelocity.y);
+                            float groundAngle = hitDown ? Vector2.Angle(hitDown.normal, Vector2.up) : 0f;
+                            if (hitDown && !jumpStarted && horizontalAxis != 0 && groundAngle > 1f && groundAngle <= maxSlopeAngle)
+                            {
+                                // Follow the ground (ramp crest / downhill) instead of free-falling off it.
+                                speedDirection = new Vector2(horizontalAxis, -hitDown.normal.x / hitDown.normal.y * horizontalAxis).normalized * maxSpeed;
+                            }
+                            else if (hitDown && !jumpStarted && speedDirection.y > 0f)
+                            {
+                                // Flat ground reached (ramp crest): drop leftover upward slope velocity so the character is not launched.
+                                speedDirection.y = 0f;
+                            }
+                            playerRb2d.linearVelocity = speedDirection;
                         }
                     }
                     
@@ -581,8 +579,8 @@ public class CharacterControl : MonoBehaviour
             }
             else
             {
-                speedDirection = new Vector2(horizontalAxis * maxSpeed, playerRb2d.velocity.y);
-                playerRb2d.velocity = speedDirection;
+                speedDirection = new Vector2(horizontalAxis * maxSpeed, playerRb2d.linearVelocity.y);
+                playerRb2d.linearVelocity = speedDirection;
             }
 
         }
@@ -593,8 +591,8 @@ public class CharacterControl : MonoBehaviour
                 
                 if (horizontalAxis > 0)
                 {
-                    speedDirection = new Vector2(horizontalAxis * maxSpeed, playerRb2d.velocity.y);
-                    playerRb2d.velocity = speedDirection;
+                    speedDirection = new Vector2(horizontalAxis * maxSpeed, playerRb2d.linearVelocity.y);
+                    playerRb2d.linearVelocity = speedDirection;
                     if (Camera.main.ScreenToWorldPoint(Input.mousePosition).x > transform.position.x)
                     {
                         playerAnim.SetBool("walkingFront", true);
@@ -610,10 +608,10 @@ public class CharacterControl : MonoBehaviour
                 {
                     if (horizontalAxis <= 0)
                     {
-                        speedDirection = new Vector2(playerRb2d.velocity.x, playerRb2d.velocity.y);
+                        speedDirection = new Vector2(playerRb2d.linearVelocity.x, playerRb2d.linearVelocity.y);
                         playerAnim.SetBool("walkingFront", false);
                         playerAnim.SetBool("walkingBack", false);
-                        playerRb2d.velocity = speedDirection;
+                        playerRb2d.linearVelocity = speedDirection;
                     }
                 }
             }
@@ -624,8 +622,8 @@ public class CharacterControl : MonoBehaviour
                     
                     if (horizontalAxis < 0)
                     {
-                        speedDirection = new Vector2(horizontalAxis * maxSpeed, playerRb2d.velocity.y);
-                        playerRb2d.velocity = speedDirection;
+                        speedDirection = new Vector2(horizontalAxis * maxSpeed, playerRb2d.linearVelocity.y);
+                        playerRb2d.linearVelocity = speedDirection;
                         if (Camera.main.ScreenToWorldPoint(Input.mousePosition).x > transform.position.x)
                         {
                             playerAnim.SetBool("walkingFront", false);
@@ -642,10 +640,10 @@ public class CharacterControl : MonoBehaviour
 
                         if (horizontalAxis >= 0)
                         {
-                            speedDirection = new Vector2(playerRb2d.velocity.x, playerRb2d.velocity.y);
+                            speedDirection = new Vector2(playerRb2d.linearVelocity.x, playerRb2d.linearVelocity.y);
                             playerAnim.SetBool("walkingFront", false);
                             playerAnim.SetBool("walkingBack", false);
-                            playerRb2d.velocity = speedDirection;
+                            playerRb2d.linearVelocity = speedDirection;
                         }
 
                     }
