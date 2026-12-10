@@ -1,45 +1,117 @@
 fileFormatVersion: 2
 guid: e0d3146523872aa4c9f946c5b65d157b
 TextureImporter:
-  fileIDToRecycleName:
-    21300000: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_0"
-    21300002: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_1"
-    21300004: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_2"
-    21300006: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_3"
-    21300008: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_4"
-    21300010: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_5"
-    21300012: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_6"
-    21300014: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_7"
-    21300016: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_8"
-    21300018: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_9"
-    21300020: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_10"
-    21300022: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_11"
-    21300024: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_12"
-    21300026: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_13"
-    21300028: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_14"
-    21300030: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_15"
-    21300032: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_16"
-    21300034: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_17"
-    21300036: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_18"
-    21300038: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_19"
-    21300040: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_20"
-    21300042: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_21"
-    21300044: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_22"
-    21300046: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_23"
-    21300048: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_24"
-    21300050: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_25"
-    21300052: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_26"
-    21300054: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_27"
-    21300056: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_28"
-    21300058: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_29"
-    21300060: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_30"
-    21300062: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_31"
-    21300064: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_32"
-    21300066: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_33"
-    21300068: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_34"
-    21300070: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_35"
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_0"
+  - first:
+      213: 21300002
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_1"
+  - first:
+      213: 21300004
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_2"
+  - first:
+      213: 21300006
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_3"
+  - first:
+      213: 21300008
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_4"
+  - first:
+      213: 21300010
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_5"
+  - first:
+      213: 21300012
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_6"
+  - first:
+      213: 21300014
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_7"
+  - first:
+      213: 21300016
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_8"
+  - first:
+      213: 21300018
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_9"
+  - first:
+      213: 21300020
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_10"
+  - first:
+      213: 21300022
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_11"
+  - first:
+      213: 21300024
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_12"
+  - first:
+      213: 21300026
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_13"
+  - first:
+      213: 21300028
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_14"
+  - first:
+      213: 21300030
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_15"
+  - first:
+      213: 21300032
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_16"
+  - first:
+      213: 21300034
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_17"
+  - first:
+      213: 21300036
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_18"
+  - first:
+      213: 21300038
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_19"
+  - first:
+      213: 21300040
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_20"
+  - first:
+      213: 21300042
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_21"
+  - first:
+      213: 21300044
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_22"
+  - first:
+      213: 21300046
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_23"
+  - first:
+      213: 21300048
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_24"
+  - first:
+      213: 21300050
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_25"
+  - first:
+      213: 21300052
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_26"
+  - first:
+      213: 21300054
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_27"
+  - first:
+      213: 21300056
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_28"
+  - first:
+      213: 21300058
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_29"
+  - first:
+      213: 21300060
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_30"
+  - first:
+      213: 21300062
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_31"
+  - first:
+      213: 21300064
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_32"
+  - first:
+      213: 21300066
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_33"
+  - first:
+      213: 21300068
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_34"
+  - first:
+      213: 21300070
+    second: "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_35"
   externalObjects: {}
-  serializedVersion: 9
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -56,9 +128,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -67,9 +142,9 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: -1
-    aniso: -1
-    mipBias: -100
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -86,15 +161,23 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
   platformSettings:
-  - serializedVersion: 2
+  - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -104,8 +187,10 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
     buildTarget: Standalone
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -115,8 +200,10 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
     buildTarget: Android
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -126,8 +213,10 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
     buildTarget: WebGL
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -137,7 +226,9 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -152,11 +243,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 1232ac51b6512254cbbd7848038bbc07
+      internalID: 21300000
       vertices: []
       indices: 
       edges: []
@@ -172,11 +265,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: b33889cd06607a94fb11cd73562503a1
+      internalID: 21300002
       vertices: []
       indices: 
       edges: []
@@ -192,11 +287,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 3ab0e71b7e1805947bf184279c76901b
+      internalID: 21300004
       vertices: []
       indices: 
       edges: []
@@ -212,11 +309,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 2346678bc7b53c749912ad24338f1ff9
+      internalID: 21300006
       vertices: []
       indices: 
       edges: []
@@ -232,11 +331,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 65775afb750840a49b7cd6b8e73f15ef
+      internalID: 21300008
       vertices: []
       indices: 
       edges: []
@@ -252,11 +353,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 7c6bd1d8ca263534086e27a96810608d
+      internalID: 21300010
       vertices: []
       indices: 
       edges: []
@@ -272,11 +375,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: def332d57ab11c3499283559942dc6ca
+      internalID: 21300012
       vertices: []
       indices: 
       edges: []
@@ -292,11 +397,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 8260f459d60547e4cadbac7e505a030f
+      internalID: 21300014
       vertices: []
       indices: 
       edges: []
@@ -312,11 +419,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: e90ca5aa27ff3794bb74baf673e21604
+      internalID: 21300016
       vertices: []
       indices: 
       edges: []
@@ -332,11 +441,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 93c6822789c8152468e163585dcca1a7
+      internalID: 21300018
       vertices: []
       indices: 
       edges: []
@@ -352,11 +463,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 6d2d793cefcf8d042ad8d70356688a4a
+      internalID: 21300020
       vertices: []
       indices: 
       edges: []
@@ -372,11 +485,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 75aba69c542203942bcf45bc86306d70
+      internalID: 21300022
       vertices: []
       indices: 
       edges: []
@@ -392,11 +507,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 74e3fcc6dbd23734bb6b36b2046c9725
+      internalID: 21300024
       vertices: []
       indices: 
       edges: []
@@ -412,11 +529,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 5482b05d5e70f6f44960e008ef4e9844
+      internalID: 21300026
       vertices: []
       indices: 
       edges: []
@@ -432,11 +551,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: f6ac9a97ab1358a459ffea1b87b78484
+      internalID: 21300028
       vertices: []
       indices: 
       edges: []
@@ -452,11 +573,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 55d1a9947613f51489a663db83d2d7a5
+      internalID: 21300030
       vertices: []
       indices: 
       edges: []
@@ -472,11 +595,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 133d3dfae3577014e976bd5e0bf8c2ce
+      internalID: 21300032
       vertices: []
       indices: 
       edges: []
@@ -492,11 +617,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 5d09ccba4e4ea8248bd1f7404bc7442d
+      internalID: 21300034
       vertices: []
       indices: 
       edges: []
@@ -512,11 +639,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 4b400eac460b25e4b8c05a4275cce852
+      internalID: 21300036
       vertices: []
       indices: 
       edges: []
@@ -532,11 +661,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 6198183078200f24ea1bb88eed3af069
+      internalID: 21300038
       vertices: []
       indices: 
       edges: []
@@ -552,11 +683,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: a7efae933bf088b4e970050e70da34a8
+      internalID: 21300040
       vertices: []
       indices: 
       edges: []
@@ -572,11 +705,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 096c18eb911174c408b363bb961ce6ed
+      internalID: 21300042
       vertices: []
       indices: 
       edges: []
@@ -592,11 +727,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 2ebafe73c88052b4b847a1fff3467866
+      internalID: 21300044
       vertices: []
       indices: 
       edges: []
@@ -612,11 +749,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 6d2e0a8ed7557af469ae66bfdaa8ff33
+      internalID: 21300046
       vertices: []
       indices: 
       edges: []
@@ -632,11 +771,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 3dc6491ab694eb640995059da4483d56
+      internalID: 21300048
       vertices: []
       indices: 
       edges: []
@@ -652,11 +793,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: e38182becee590044a2ad312d314feae
+      internalID: 21300050
       vertices: []
       indices: 
       edges: []
@@ -672,11 +815,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 9a0ea0c474b26204ca7c8e9be9f5cd7f
+      internalID: 21300052
       vertices: []
       indices: 
       edges: []
@@ -692,11 +837,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: e73014f0ff5c35146bb6b4fc36573e36
+      internalID: 21300054
       vertices: []
       indices: 
       edges: []
@@ -712,11 +859,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: c7a32efa0fefaf848ad0535ec14b8a7b
+      internalID: 21300056
       vertices: []
       indices: 
       edges: []
@@ -732,11 +881,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 727ecd7c885a44a479cb4962d563e64f
+      internalID: 21300058
       vertices: []
       indices: 
       edges: []
@@ -752,11 +903,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: f110d10db54100e48af707d9a453f21f
+      internalID: 21300060
       vertices: []
       indices: 
       edges: []
@@ -772,11 +925,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: a2c333ffbc95ba744a2869762968b794
+      internalID: 21300062
       vertices: []
       indices: 
       edges: []
@@ -792,11 +947,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: df5586380bee52f4eb0b350eae58944d
+      internalID: 21300064
       vertices: []
       indices: 
       edges: []
@@ -812,11 +969,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 92374ec9eab6f3b438c2cd9880e76aed
+      internalID: 21300066
       vertices: []
       indices: 
       edges: []
@@ -832,11 +991,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: a12508c21b21ce245bbe4d0e3c1f3a02
+      internalID: 21300068
       vertices: []
       indices: 
       edges: []
@@ -852,26 +1013,70 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: cba5a0bb68c20c74bbf5ce6ab4b740d1
+      internalID: 21300070
       vertices: []
       indices: 
       edges: []
       weights: []
     outline: []
+    customData: 
     physicsShape: []
     bones: []
     spriteID: b01f9dee5a2a3394caa1bae6c9a221d2
+    internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
-  spritePackingTag: 
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_0": 21300000
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_1": 21300002
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_10": 21300020
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_11": 21300022
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_12": 21300024
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_13": 21300026
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_14": 21300028
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_15": 21300030
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_16": 21300032
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_17": 21300034
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_18": 21300036
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_19": 21300038
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_2": 21300004
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_20": 21300040
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_21": 21300042
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_22": 21300044
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_23": 21300046
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_24": 21300048
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_25": 21300050
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_26": 21300052
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_27": 21300054
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_28": 21300056
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_29": 21300058
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_3": 21300006
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_30": 21300060
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_31": 21300062
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_32": 21300064
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_33": 21300066
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_34": 21300068
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_35": 21300070
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_4": 21300008
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_5": 21300010
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_6": 21300012
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_7": 21300014
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_8": 21300016
+      "Bot\xF5es menu principal normal, selecionado e clicado em Ingles_9": 21300018
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

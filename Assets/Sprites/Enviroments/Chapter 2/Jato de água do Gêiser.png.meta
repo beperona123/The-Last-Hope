@@ -1,18 +1,36 @@
 fileFormatVersion: 2
 guid: 5e5477aa487492749b37204068b9d96a
 TextureImporter:
-  fileIDToRecycleName:
-    21300000: "Jato de \xE1gua do G\xEAiser_0"
-    21300002: "Jato de \xE1gua do G\xEAiser_1"
-    21300004: "Jato de \xE1gua do G\xEAiser_2"
-    21300006: "Jato de \xE1gua do G\xEAiser_3"
-    21300008: "Jato de \xE1gua do G\xEAiser_4"
-    21300010: "Jato de \xE1gua do G\xEAiser_6"
-    21300012: "Jato de \xE1gua do G\xEAiser_12"
-    21300014: "Jato de \xE1gua do G\xEAiser_14"
-    21300016: "Jato de \xE1gua do G\xEAiser_16"
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: "Jato de \xE1gua do G\xEAiser_0"
+  - first:
+      213: 21300002
+    second: "Jato de \xE1gua do G\xEAiser_1"
+  - first:
+      213: 21300004
+    second: "Jato de \xE1gua do G\xEAiser_2"
+  - first:
+      213: 21300006
+    second: "Jato de \xE1gua do G\xEAiser_3"
+  - first:
+      213: 21300008
+    second: "Jato de \xE1gua do G\xEAiser_4"
+  - first:
+      213: 21300010
+    second: "Jato de \xE1gua do G\xEAiser_6"
+  - first:
+      213: 21300012
+    second: "Jato de \xE1gua do G\xEAiser_12"
+  - first:
+      213: 21300014
+    second: "Jato de \xE1gua do G\xEAiser_14"
+  - first:
+      213: 21300016
+    second: "Jato de \xE1gua do G\xEAiser_16"
   externalObjects: {}
-  serializedVersion: 7
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -29,9 +47,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -41,8 +62,8 @@ TextureImporter:
   textureSettings:
     serializedVersion: 2
     filterMode: 0
-    aniso: -1
-    mipBias: -100
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -59,15 +80,23 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
   platformSettings:
-  - serializedVersion: 2
+  - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -77,8 +106,10 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
     buildTarget: Standalone
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -88,7 +119,22 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -103,11 +149,13 @@ TextureImporter:
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: dfa85595242ec7c4c9e24f8ba802792d
+      internalID: 21300000
       vertices: []
       indices: 
       edges: []
@@ -123,11 +171,13 @@ TextureImporter:
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 9227ca8148e9da24e9944efb681c44e0
+      internalID: 21300002
       vertices: []
       indices: 
       edges: []
@@ -143,11 +193,13 @@ TextureImporter:
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 13d83b49c09a72c4884322338f768f0d
+      internalID: 21300004
       vertices: []
       indices: 
       edges: []
@@ -163,11 +215,13 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.48809522, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 58c69e43d95327440929a3e0abf70377
+      internalID: 21300006
       vertices: []
       indices: 
       edges: []
@@ -183,11 +237,13 @@ TextureImporter:
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: f79f9bb3dbd1840408e7e6bfac2b5455
+      internalID: 21300008
       vertices: []
       indices: 
       edges: []
@@ -203,11 +259,13 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.49462366, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: cc812b02fc64de5499bc0a0ce09c7ba3
+      internalID: 21300010
       vertices: []
       indices: 
       edges: []
@@ -223,11 +281,13 @@ TextureImporter:
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: bb2fe1fe8dde5fa44ba7ed83109c659b
+      internalID: 21300012
       vertices: []
       indices: 
       edges: []
@@ -243,11 +303,13 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.49462366, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: d4c8dbd824bc7474da095e1dfbfbb6d1
+      internalID: 21300014
       vertices: []
       indices: 
       edges: []
@@ -263,26 +325,43 @@ TextureImporter:
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 8606bc8d6f7cf0e4484d47c7024fc2e8
+      internalID: 21300016
       vertices: []
       indices: 
       edges: []
       weights: []
     outline: []
+    customData: 
     physicsShape: []
     bones: []
     spriteID: a42e756724e38894f80331bde1bce128
+    internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
-  spritePackingTag: 
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "Jato de \xE1gua do G\xEAiser_0": 21300000
+      "Jato de \xE1gua do G\xEAiser_1": 21300002
+      "Jato de \xE1gua do G\xEAiser_12": 21300012
+      "Jato de \xE1gua do G\xEAiser_14": 21300014
+      "Jato de \xE1gua do G\xEAiser_16": 21300016
+      "Jato de \xE1gua do G\xEAiser_2": 21300004
+      "Jato de \xE1gua do G\xEAiser_3": 21300006
+      "Jato de \xE1gua do G\xEAiser_4": 21300008
+      "Jato de \xE1gua do G\xEAiser_6": 21300010
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

@@ -1,19 +1,39 @@
 fileFormatVersion: 2
 guid: e4a4fdd623f387446bf1385b14433749
 TextureImporter:
-  fileIDToRecycleName:
-    21300000: Tilesets primeira parte primeira fase_0
-    21300002: Tilesets primeira parte primeira fase_1
-    21300004: Tilesets primeira parte primeira fase_2
-    21300006: Tilesets primeira parte primeira fase_3
-    21300008: Tilesets primeira parte primeira fase_4
-    21300010: Tilesets primeira parte primeira fase_5
-    21300012: Tilesets primeira parte primeira fase_6
-    21300014: Tilesets primeira parte primeira fase_7
-    21300016: Tilesets primeira parte primeira fase_8
-    21300018: Tilesets primeira parte primeira fase_9
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: Tilesets primeira parte primeira fase_0
+  - first:
+      213: 21300002
+    second: Tilesets primeira parte primeira fase_1
+  - first:
+      213: 21300004
+    second: Tilesets primeira parte primeira fase_2
+  - first:
+      213: 21300006
+    second: Tilesets primeira parte primeira fase_3
+  - first:
+      213: 21300008
+    second: Tilesets primeira parte primeira fase_4
+  - first:
+      213: 21300010
+    second: Tilesets primeira parte primeira fase_5
+  - first:
+      213: 21300012
+    second: Tilesets primeira parte primeira fase_6
+  - first:
+      213: 21300014
+    second: Tilesets primeira parte primeira fase_7
+  - first:
+      213: 21300016
+    second: Tilesets primeira parte primeira fase_8
+  - first:
+      213: 21300018
+    second: Tilesets primeira parte primeira fase_9
   externalObjects: {}
-  serializedVersion: 9
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -30,9 +50,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -41,9 +64,9 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: -1
-    aniso: -1
-    mipBias: -100
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -60,15 +83,23 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
   platformSettings:
-  - serializedVersion: 2
+  - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -78,8 +109,10 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
     buildTarget: Standalone
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -89,8 +122,10 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
     buildTarget: Android
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -100,8 +135,10 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
     buildTarget: WebGL
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -111,7 +148,9 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -126,11 +165,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 62eabf4e58f22b64381071d9ba0ab88c
+      internalID: 21300000
       vertices: []
       indices: 
       edges: []
@@ -146,11 +187,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 1b2d390735a097f48a0c0f2cf5fdee12
+      internalID: 21300002
       vertices: []
       indices: 
       edges: []
@@ -166,11 +209,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 8cdf2eab078502943bfb15f9dd993f11
+      internalID: 21300004
       vertices: []
       indices: 
       edges: []
@@ -186,11 +231,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 79fb308c40f9aa644b6beebedcf043ca
+      internalID: 21300006
       vertices: []
       indices: 
       edges: []
@@ -206,11 +253,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 59dadccd144744f41b0ea0b39ba1c636
+      internalID: 21300008
       vertices: []
       indices: 
       edges: []
@@ -226,11 +275,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 4c8f33e2ea9393242b11b44ad9dfda06
+      internalID: 21300010
       vertices: []
       indices: 
       edges: []
@@ -246,11 +297,13 @@ TextureImporter:
       alignment: 1
       pivot: {x: 0, y: 1}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: c616cf535ce1222449e69d52bcaceef3
+      internalID: 21300012
       vertices: []
       indices: 
       edges: []
@@ -266,11 +319,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 313275db92059c949b33471636b93fd9
+      internalID: 21300014
       vertices: []
       indices: 
       edges: []
@@ -286,11 +341,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 49ca8b37503811a42b88e37af61ef878
+      internalID: 21300016
       vertices: []
       indices: 
       edges: []
@@ -306,26 +363,44 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: aa15a8fd4ff4c0f44823388dc6974a26
+      internalID: 21300018
       vertices: []
       indices: 
       edges: []
       weights: []
     outline: []
+    customData: 
     physicsShape: []
     bones: []
     spriteID: bb2249c0b835f6346bc343c5c3f018c3
+    internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
-  spritePackingTag: 
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Tilesets primeira parte primeira fase_0: 21300000
+      Tilesets primeira parte primeira fase_1: 21300002
+      Tilesets primeira parte primeira fase_2: 21300004
+      Tilesets primeira parte primeira fase_3: 21300006
+      Tilesets primeira parte primeira fase_4: 21300008
+      Tilesets primeira parte primeira fase_5: 21300010
+      Tilesets primeira parte primeira fase_6: 21300012
+      Tilesets primeira parte primeira fase_7: 21300014
+      Tilesets primeira parte primeira fase_8: 21300016
+      Tilesets primeira parte primeira fase_9: 21300018
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

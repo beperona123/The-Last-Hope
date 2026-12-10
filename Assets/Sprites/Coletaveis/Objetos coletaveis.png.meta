@@ -1,23 +1,51 @@
 fileFormatVersion: 2
 guid: a4849fc2ed824e945a07ffbada51c857
 TextureImporter:
-  fileIDToRecycleName:
-    21300000: Objetos coletaveis_0
-    21300002: Objetos coletaveis_1
-    21300004: Objetos coletaveis_2
-    21300006: Objetos coletaveis_3
-    21300008: Objetos coletaveis_4
-    21300010: Objetos coletaveis_5
-    21300012: Objetos coletaveis_6
-    21300014: Objetos coletaveis_7
-    21300016: Objetos coletaveis_8
-    21300018: Objetos coletaveis_9
-    21300020: Objetos coletaveis_10
-    21300022: Objetos coletaveis_11
-    21300024: Objetos coletaveis_12
-    21300026: Objetos coletaveis_13
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: Objetos coletaveis_0
+  - first:
+      213: 21300002
+    second: Objetos coletaveis_1
+  - first:
+      213: 21300004
+    second: Objetos coletaveis_2
+  - first:
+      213: 21300006
+    second: Objetos coletaveis_3
+  - first:
+      213: 21300008
+    second: Objetos coletaveis_4
+  - first:
+      213: 21300010
+    second: Objetos coletaveis_5
+  - first:
+      213: 21300012
+    second: Objetos coletaveis_6
+  - first:
+      213: 21300014
+    second: Objetos coletaveis_7
+  - first:
+      213: 21300016
+    second: Objetos coletaveis_8
+  - first:
+      213: 21300018
+    second: Objetos coletaveis_9
+  - first:
+      213: 21300020
+    second: Objetos coletaveis_10
+  - first:
+      213: 21300022
+    second: Objetos coletaveis_11
+  - first:
+      213: 21300024
+    second: Objetos coletaveis_12
+  - first:
+      213: 21300026
+    second: Objetos coletaveis_13
   externalObjects: {}
-  serializedVersion: 9
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -34,9 +62,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -45,9 +76,9 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: -1
-    aniso: -1
-    mipBias: -100
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -64,15 +95,23 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
   platformSettings:
-  - serializedVersion: 2
+  - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 128
     resizeAlgorithm: 0
@@ -82,8 +121,10 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
     buildTarget: Standalone
     maxTextureSize: 128
     resizeAlgorithm: 0
@@ -93,8 +134,10 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
     buildTarget: Android
     maxTextureSize: 128
     resizeAlgorithm: 0
@@ -104,8 +147,10 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 4
     buildTarget: WebGL
     maxTextureSize: 128
     resizeAlgorithm: 0
@@ -115,7 +160,9 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -130,11 +177,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 41701d7793362724f896410a40ccaa91
+      internalID: 21300000
       vertices: []
       indices: 
       edges: []
@@ -150,11 +199,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 0c1bff1e437a50a4ea563dadae333e4d
+      internalID: 21300002
       vertices: []
       indices: 
       edges: []
@@ -170,11 +221,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: aefeb45f847f63546b0f84d384713b5e
+      internalID: 21300004
       vertices: []
       indices: 
       edges: []
@@ -190,11 +243,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 59f01d94e17228a49b0f6eb2787d7e93
+      internalID: 21300006
       vertices: []
       indices: 
       edges: []
@@ -210,11 +265,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 88a07965a9606564ab30287d28fcb7a6
+      internalID: 21300008
       vertices: []
       indices: 
       edges: []
@@ -230,11 +287,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 83ac8020d414d9a498998e36350365b2
+      internalID: 21300010
       vertices: []
       indices: 
       edges: []
@@ -250,11 +309,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 8c8da76796dd29e46a15b97325db48de
+      internalID: 21300012
       vertices: []
       indices: 
       edges: []
@@ -270,11 +331,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: cb66046b6c9f39e4b9f2c92e8d2a4df2
+      internalID: 21300014
       vertices: []
       indices: 
       edges: []
@@ -290,11 +353,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: b2a8b306e160c10439a632bec8baf6b9
+      internalID: 21300016
       vertices: []
       indices: 
       edges: []
@@ -310,11 +375,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 6b8010e6758a0b6438486a17acd60138
+      internalID: 21300018
       vertices: []
       indices: 
       edges: []
@@ -330,11 +397,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: a8016a87c67679e40816783c9cdf3a0d
+      internalID: 21300020
       vertices: []
       indices: 
       edges: []
@@ -350,11 +419,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 7d450aa6f274bad41817f587bb3d15da
+      internalID: 21300022
       vertices: []
       indices: 
       edges: []
@@ -370,11 +441,13 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 31d4c71b1acab304eb8a661115dfaaac
+      internalID: 21300024
       vertices: []
       indices: 
       edges: []
@@ -390,26 +463,48 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: 463b6ac1386241a448b1ea3c2fcf85ee
+      internalID: 21300026
       vertices: []
       indices: 
       edges: []
       weights: []
     outline: []
+    customData: 
     physicsShape: []
     bones: []
     spriteID: eb6d3bcb35704c249b7bbf847327b088
+    internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
-  spritePackingTag: 
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Objetos coletaveis_0: 21300000
+      Objetos coletaveis_1: 21300002
+      Objetos coletaveis_10: 21300020
+      Objetos coletaveis_11: 21300022
+      Objetos coletaveis_12: 21300024
+      Objetos coletaveis_13: 21300026
+      Objetos coletaveis_2: 21300004
+      Objetos coletaveis_3: 21300006
+      Objetos coletaveis_4: 21300008
+      Objetos coletaveis_5: 21300010
+      Objetos coletaveis_6: 21300012
+      Objetos coletaveis_7: 21300014
+      Objetos coletaveis_8: 21300016
+      Objetos coletaveis_9: 21300018
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
