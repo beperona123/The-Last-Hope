@@ -60,7 +60,7 @@ public class TheEnd : MonoBehaviour {
 		if(videoPlayed == true)
 		{
 
-			SceneManager.LoadScene("TelaInicio");
+			SceneManager.LoadScene("MainMenu");
 		}
 		if(isInside)
 		{
