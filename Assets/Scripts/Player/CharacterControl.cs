@@ -677,7 +677,6 @@ public class CharacterControl : MonoBehaviour
         {
            dying = true;
         }
-        Debug.Log(col.gameObject.name);
     }
 
     public void OnTriggerEnter2D(Collider2D other)
