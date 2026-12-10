@@ -15,7 +15,6 @@ public class TheEnd : MonoBehaviour {
 	public Dialogue dialogueBefore;
 	private GameObject eIcon;
 	private Animator videoAnim;
-	private AudioSource audioSource;
 	private VideoPlayer endVideo;
 	private GameObject videoCanvas;
 	private Animator eIconAnim;
@@ -28,7 +27,6 @@ public class TheEnd : MonoBehaviour {
 		videoCanvas =  GameObject.Find("Video UI");
 		videoAnim = videoCanvas.transform.GetChild(0).GetComponent<Animator>();
 		endVideo = videoCanvas.transform.GetChild(0).GetChild(0).GetComponent<VideoPlayer>();
-		audioSource = videoCanvas.transform.GetChild(0).GetChild(0).GetComponent<AudioSource>();
 		eIcon = GameObject.Find("Player").transform.GetChild(1).gameObject;
 		eIconAnim = eIcon.GetComponent<Animator>();
 	}
@@ -38,8 +36,11 @@ public class TheEnd : MonoBehaviour {
 	}
 	public IEnumerator TriggerVideo()
 	{
-		audioSource.Play();
-		FindObjectOfType<Level1Theme>().audioSource.Stop();
+		Level1Theme theme = FindObjectOfType<Level1Theme>();
+		if (theme != null)
+		{
+			theme.audioSource.Stop();
+		}
 		FindObjectOfType<CharacterControl>().talking = true;
 		videoAnim.SetBool("videoUp", true);
 		endVideo.Play();
@@ -51,10 +52,6 @@ public class TheEnd : MonoBehaviour {
 	}
 	void Update () 
 	{
-		if(audioSource.isPlaying)
-		{
-			Debug.Log("tocando");
-		}
 		endVideo.SetDirectAudioVolume(0,PlayerPrefs.GetFloat("sTVolume",1));
 		if(isInFirst && !FindObjectOfType<DialogueManager>().dialoguing)
 		{
