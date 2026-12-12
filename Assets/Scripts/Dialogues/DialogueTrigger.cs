@@ -14,7 +14,7 @@ public class DialogueTrigger : MonoBehaviour {
 
 	public void TriggerDialogue ()
 	{
-		FindObjectOfType<DialogueManager>().StartDialogue(dialogue);
+		FindAnyObjectByType<DialogueManager>().StartDialogue(dialogue);
 	}
 	void Start()
 	{
@@ -26,9 +26,9 @@ public class DialogueTrigger : MonoBehaviour {
 		if(isInsideTextItem)
 		{
 			eIcon.SetActive(true);
-			if(Input.GetKeyDown(KeyCode.E) && !FindObjectOfType<CharacterControl>().talking)
+			if(Input.GetKeyDown(KeyCode.E) && !FindAnyObjectByType<CharacterControl>().talking)
 			{
-				if(!FindObjectOfType<CharacterControl>().talking)
+				if(!FindAnyObjectByType<CharacterControl>().talking)
 				eIconAnim.SetTrigger("triggered");
 				TriggerDialogue();
 			}

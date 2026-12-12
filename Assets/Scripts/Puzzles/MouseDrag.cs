@@ -8,7 +8,6 @@ namespace TheLastHope.Puzzles
 [RequireComponent(typeof(Rigidbody2D))]
 public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
 {
-    private Vector3 initialPos;
     private Vector3 finalPos;
     private Vector3 directionToFinalPos;
     private Vector3 directionTowardsPlayer;
@@ -58,10 +57,11 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
     private CircleCollider2D objCircleCol;
     private SpriteRenderer objRenderer;
     private Rigidbody2D objRb2d;
+    private Rigidbody2D playerRb2d;
     [HideInInspector]
     public CharacterControl playerScript;
     private LayerMask mask;
-    public Color levitatingColor = new Color(101,150,191,255);
+    public Color levitatingColor = new Color(101 / 255f, 150 / 255f, 191 / 255f);
     private Color originalColor;
 
     void Start()
@@ -84,19 +84,19 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
         objRenderer = GetComponent<SpriteRenderer>();
         originalColor = objRenderer.color;
         objName = this.name;
-        objRb2d.velocity = Vector3.zero;
+        objRb2d.linearVelocity = Vector3.zero;
         movementSpeed = 2;
-        if(objRb2d.mass >= GameObject.Find("Player").GetComponent<Rigidbody2D>().mass)
+        GameObject player = GameObject.Find("Player");
+        playerRb2d = player.GetComponent<Rigidbody2D>();
+        playerScript = player.GetComponent<CharacterControl>();
+        if(objRb2d.mass >= playerRb2d.mass)
         {
-            //movementSpeed = GameObject.Find("Player").GetComponent<Rigidbody2D>().mass/objRb2d.mass;
-            deathSpeed = objRb2d.mass * GameObject.Find("Player").GetComponent<Rigidbody2D>().mass;
+            deathSpeed = objRb2d.mass * playerRb2d.mass;
         }
         else
         {
-            //movementSpeed = objRb2d.mass/GameObject.Find("Player").GetComponent<Rigidbody2D>().mass;
-            deathSpeed = GameObject.Find("Player").GetComponent<Rigidbody2D>().mass/objRb2d.mass;
+            deathSpeed = playerRb2d.mass / objRb2d.mass;
         }
-        playerScript = GameObject.Find("Player").GetComponent<CharacterControl>();
 
     }
 
@@ -134,7 +134,7 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
         objRb2d.constraints= RigidbodyConstraints2D.FreezeRotation;
         finalPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         directionToFinalPos = finalPos - transform.position;
-        objRb2d.velocity = directionToFinalPos * movementSpeed;
+        objRb2d.linearVelocity = directionToFinalPos * movementSpeed;
         
     }
     void Rotating()
@@ -157,15 +157,14 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
         isBeingLevitaded = false;
         Cursor.visible = true;
         objRb2d.constraints= RigidbodyConstraints2D.None;
-        objRb2d.velocity = Vector3.zero;
+        objRb2d.linearVelocity = Vector3.zero;
         objRenderer.color = originalColor;
     }
 
     public void ObjToPlayer()
     {
-        Rigidbody2D playerRB2D = GameObject.Find("Player").GetComponent<Rigidbody2D>();
-        directionTowardsPlayer = playerRB2D.position - objRb2d.position;
-        objectSpeed = objRb2d.velocity;
+        directionTowardsPlayer = playerRb2d.position - objRb2d.position;
+        objectSpeed = objRb2d.linearVelocity;
         speedTowardsPlayer = Vector3.Dot(directionTowardsPlayer,objectSpeed);
     }
     void FixedUpdate()
@@ -176,39 +175,12 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
 
     public void CheckRays()
     {
-          foreach(RaycastHit2D hit in upHits)
-        {
-            if(hit.collider.CompareTag(Tags.ObjMover))
-            {
-                if(hit.collider.gameObject.GetComponent<MouseDrag>().levitable == false )
-                {
-                   levitable = false;
-                }
-                else
-                {
-                    levitable = true;
-                }
-            }
-        }
-
-        foreach(RaycastHit2D hit in otherUpHits)
-        {
-            if(hit.collider.CompareTag(Tags.ObjMover))
-            {
-                if(hit.collider.gameObject.GetComponent<MouseDrag>().levitable == false )
-                {
-                   levitable = false;
-                }
-                else
-                {
-                    levitable = true;
-                }
-            }
-        }
+        UpdateLevitableFromObjectsAbove(upHits);
+        UpdateLevitableFromObjectsAbove(otherUpHits);
 
         foreach(RaycastHit2D hit in sideRightHits)
         {
-           if(hit.collider.CompareTag(Tags.Floor) || (hit.collider.CompareTag(Tags.ObjMover) && hit.collider.gameObject.GetComponent<MouseDrag>().cantPushRight))
+           if(hit.collider.CompareTag(Tags.Floor) || (hit.collider.CompareTag(Tags.ObjMover) && hit.collider.GetComponent<MouseDrag>().cantPushRight))
            {
                cantPushRight = true;
            }
@@ -234,7 +206,7 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
 
          foreach(RaycastHit2D hit in sideLeftHits)
         {
-           if(hit.collider.CompareTag(Tags.Floor) || (hit.collider.CompareTag(Tags.ObjMover) && hit.collider.gameObject.GetComponent<MouseDrag>().cantPushLeft))
+           if(hit.collider.CompareTag(Tags.Floor) || (hit.collider.CompareTag(Tags.ObjMover) && hit.collider.GetComponent<MouseDrag>().cantPushLeft))
            {
                cantPushLeft = true;
            }
@@ -264,71 +236,60 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
             levitable = true;
             walkingOnTop = false;
         }
-        
-        if (upHits.Count > 0)
-        {
-            if(upHits.TrueForAll(isHittingPlayer))
-            {
-                levitable = false;
-                walkingOnTop = true;
-            }
-            else
-            {
-                if(upHits.TrueForAll(isHittingObj))
-                {
-                    walkingOnTop = false;
-                }
-                else
-                {
-                    levitable = false;
-                    walkingOnTop = true;
-                }
-            }
 
-        }
-        if (otherUpHits.Count> 0)
-        {
-            if(otherUpHits.TrueForAll(isHittingPlayer))
-            {
-                levitable = false;
-                walkingOnTop = true;
-            }
-            else
-            {
-                if(otherUpHits.TrueForAll(isHittingObj))
-                {
-       
-                    walkingOnTop = false;
-                }
-                else
-                {
-                    levitable = false;
-                    walkingOnTop = true;
-                }
-            }
-        }
+        UpdateWalkingOnTop(upHits);
+        UpdateWalkingOnTop(otherUpHits);
         if (sideRightHits.Count> 0)
         {
-            if(sideRightHits.TrueForAll(isNotHittingFloor) && sideRightHits.TrueForAll(isnotHittingObjMoverWithcantPushRight))
+            if(sideRightHits.TrueForAll(IsNotHittingFloor) && sideRightHits.TrueForAll(IsHittingPushableObjMoverRight))
             {
                cantPushRight = false;
             }
         }
-        if (sideRightHits.Count == 0 || sideRightHits.TrueForAll(isnotHittingObjMoverWithcantPushRight))
+        if (sideRightHits.Count == 0 || sideRightHits.TrueForAll(IsHittingPushableObjMoverRight))
         {
             cantPushRight = false;
         }
 
          if (sideLeftHits.Count> 0)
         {
-            if(sideLeftHits.TrueForAll(isNotHittingFloor) && sideLeftHits.TrueForAll(isnotHittingObjMoverWithcantPushLeft))
+            if(sideLeftHits.TrueForAll(IsNotHittingFloor) && sideLeftHits.TrueForAll(IsHittingPushableObjMoverLeft))
             {
                cantPushLeft = false;
             }
         }
-        if (sideLeftHits.Count == 0 || sideLeftHits.TrueForAll(isnotHittingObjMoverWithcantPushLeft))
+        if (sideLeftHits.Count == 0 || sideLeftHits.TrueForAll(IsHittingPushableObjMoverLeft))
         {
             cantPushLeft = false;
+        }
+    }
+
+    // An object resting on this one is levitable only if the one underneath is.
+    private void UpdateLevitableFromObjectsAbove(List<RaycastHit2D> hitsAbove)
+    {
+        foreach(RaycastHit2D hit in hitsAbove)
+        {
+            if(hit.collider.CompareTag(Tags.ObjMover))
+            {
+                levitable = hit.collider.GetComponent<MouseDrag>().levitable;
+            }
+        }
+    }
+
+    private void UpdateWalkingOnTop(List<RaycastHit2D> hitsAbove)
+    {
+        if(hitsAbove.Count == 0)
+        {
+            return;
+        }
+        if(hitsAbove.TrueForAll(IsHittingPlayer) || !hitsAbove.TrueForAll(IsHittingObj))
+        {
+            levitable = false;
+            walkingOnTop = true;
+        }
+        else
+        {
+            walkingOnTop = false;
         }
     }
     void OnMouseOver()
@@ -368,54 +329,61 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
          if(other.gameObject.CompareTag(Tags.Lava))
         {
             objRb2d.constraints= RigidbodyConstraints2D.None;
-            objRb2d.velocity = Vector3.zero;
+            objRb2d.linearVelocity = Vector3.zero;
              Destroy(this.gameObject);
         }
 
     }
 
-     private bool isNotHittingObjOrPlayer(RaycastHit2D hit) 
+     private bool IsNotHittingObjOrPlayer(RaycastHit2D hit) 
     { 
         return hit && !hit.collider.CompareTag(Tags.ObjMover) && hit.collider.gameObject.layer != LayerMask.NameToLayer("ObjMover") && hit.collider.gameObject.layer != LayerMask.NameToLayer("Player"); 
     }
 
-     private bool isNotHittingFloor(RaycastHit2D hit) 
+     private bool IsNotHittingFloor(RaycastHit2D hit) 
     { 
         return hit && !hit.collider.CompareTag(Tags.Floor) && hit.collider.gameObject.layer != LayerMask.NameToLayer("Floor"); 
     }
-    private bool isHittingPlayer(RaycastHit2D hit) 
+    private bool IsHittingPlayer(RaycastHit2D hit) 
     { 
         return hit && hit.collider.gameObject.layer == LayerMask.NameToLayer("Player"); 
     } 
-    private bool isHittingObj(RaycastHit2D hit) 
+    private bool IsHittingObj(RaycastHit2D hit) 
     { 
         return hit &&  hit.collider.gameObject.layer == LayerMask.NameToLayer("ObjMover"); 
     } 
-    private bool isNotHitting(RaycastHit2D hit) 
+    private bool IsNotHitting(RaycastHit2D hit) 
     { 
         return !hit;
     }
 
-    private bool isHittingitself(RaycastHit2D hit) 
+    private bool IsHittingItself(RaycastHit2D hit) 
     { 
         return hit && hit.collider.name == objName ; 
     }
-    private bool isnotHittingObjMoverWithcantPushRight(RaycastHit2D hit) 
+    private bool IsHittingPushableObjMoverRight(RaycastHit2D hit) 
     { 
         return hit && hit.collider.CompareTag(Tags.ObjMover) && !hit.collider.gameObject.GetComponent<MouseDrag>().cantPushRight ; 
     } 
-    private bool isnotHittingObjMoverWithcantPushLeft(RaycastHit2D hit) 
+    private bool IsHittingPushableObjMoverLeft(RaycastHit2D hit) 
     { 
         return hit && hit.collider.CompareTag(Tags.ObjMover) && !hit.collider.gameObject.GetComponent<MouseDrag>().cantPushLeft ; 
     } 
 
-     public void Rays()
+    public void Rays()
     {
         upHits.Clear();
         otherUpHits.Clear();
         sideRightHits.Clear();
         sideLeftHits.Clear();
-        if(GetComponent<BoxCollider2D>() != null)
+        UpdateRayGeometry();
+        CastRays();
+        FilterHits();
+    }
+
+    private void UpdateRayGeometry()
+    {
+        if(objBoxCol != null)
         {
             angleDownOffsetStart = new Vector2 ((Mathf.Cos(Mathf.Deg2Rad * transform.localEulerAngles.z) * xHalfColSize) - (Mathf.Sin(Mathf.Deg2Rad * transform.localEulerAngles.z) * yHalfColSize), (Mathf.Cos(Mathf.Deg2Rad * transform.localEulerAngles.z) * yHalfColSize) + (Mathf.Sin(Mathf.Deg2Rad * transform.localEulerAngles.z) * xHalfColSize));
             angleDownOffsetEnd = new Vector2 (Mathf.Cos(Mathf.Deg2Rad * transform.localEulerAngles.z) * (objBoxCol.size.x * transform.localScale.x),Mathf.Sin(Mathf.Deg2Rad * transform.localEulerAngles.z) * (objBoxCol.size.x * transform.localScale.x));
@@ -453,7 +421,10 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
             xVerticalDistanceOffset = distanceVertical.x/(numberOfRays-1);
             yVerticalDistanceOffset = distanceVertical.y/(numberOfRays-1);
         }
+    }
 
+    private void CastRays()
+    {
         for(int i = 0 ; i < numberOfRays; i++ )
         {
            
@@ -547,18 +518,20 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
                     
             }
         }
+    }
 
-        upHits.RemoveAll(isNotHitting);
-        upHits.RemoveAll(isNotHittingObjOrPlayer);
-        upHits.RemoveAll(isHittingitself);
-        otherUpHits.RemoveAll(isNotHitting);
-        otherUpHits.RemoveAll(isNotHittingObjOrPlayer);
-        otherUpHits.RemoveAll(isHittingitself);
-        sideRightHits.RemoveAll(isNotHitting);
-        sideRightHits.RemoveAll(isHittingitself);
-        sideLeftHits.RemoveAll(isNotHitting);
-        sideLeftHits.RemoveAll(isHittingitself);
-      
+    private void FilterHits()
+    {
+        upHits.RemoveAll(IsNotHitting);
+        upHits.RemoveAll(IsNotHittingObjOrPlayer);
+        upHits.RemoveAll(IsHittingItself);
+        otherUpHits.RemoveAll(IsNotHitting);
+        otherUpHits.RemoveAll(IsNotHittingObjOrPlayer);
+        otherUpHits.RemoveAll(IsHittingItself);
+        sideRightHits.RemoveAll(IsNotHitting);
+        sideRightHits.RemoveAll(IsHittingItself);
+        sideLeftHits.RemoveAll(IsNotHitting);
+        sideLeftHits.RemoveAll(IsHittingItself);
     }
 }
 }

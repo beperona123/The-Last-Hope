@@ -198,7 +198,7 @@ public class CharacterControl : MonoBehaviour
      public void RemoveItem(string nomeItem)
     {
         itemDeInventario.Remove(nomeItem);
-        FindObjectOfType<Inventory>().RemoveItem(nomeItem);
+        FindAnyObjectByType<Inventory>().RemoveItem(nomeItem);
     }
 
     public bool HasItem(string nomeItem)
@@ -268,7 +268,8 @@ public class CharacterControl : MonoBehaviour
         if (hitRight && !hitLeft)
 
         { 
-           if ((hitRight.collider.CompareTag(Tags.ObjMover) && !hitRight.collider.GetComponent<MouseDrag>().cantPushRight && !hitRight.collider.GetComponent<MouseDrag>().walkingOnTop))
+           MouseDrag draggableRight = hitRight.collider.CompareTag(Tags.ObjMover) ? hitRight.collider.GetComponent<MouseDrag>() : null;
+           if (draggableRight != null && !draggableRight.cantPushRight && !draggableRight.walkingOnTop)
             {
                 speedAngleNormalizedSide = 0;
             }
@@ -306,7 +307,8 @@ public class CharacterControl : MonoBehaviour
         if (hitLeft && !hitRight)
         {
             
-            if ((hitLeft.collider.CompareTag(Tags.ObjMover) && !hitLeft.collider.GetComponent<MouseDrag>().cantPushLeft && !hitLeft.collider.GetComponent<MouseDrag>().walkingOnTop))
+            MouseDrag draggableLeft = hitLeft.collider.CompareTag(Tags.ObjMover) ? hitLeft.collider.GetComponent<MouseDrag>() : null;
+            if (draggableLeft != null && !draggableLeft.cantPushLeft && !draggableLeft.walkingOnTop)
             {
                 speedAngleNormalizedSide = 0;
                 

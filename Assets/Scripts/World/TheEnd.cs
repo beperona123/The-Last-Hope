@@ -19,7 +19,6 @@ public class TheEnd : MonoBehaviour {
 	public bool videoPlayed;
 	private bool isInside;
 	private bool isInFirst;
-	private bool isInSecond;
 	private bool videoStarted;
 		void Start()
 	{
@@ -31,28 +30,28 @@ public class TheEnd : MonoBehaviour {
 	}
 	public void TriggerDialogueBefore ()
 	{
-		FindObjectOfType<DialogueManager>().StartDialogue(dialogueBefore);
+		FindAnyObjectByType<DialogueManager>().StartDialogue(dialogueBefore);
 	}
 	public IEnumerator TriggerVideo()
 	{
-		Level1Theme theme = FindObjectOfType<Level1Theme>();
+		Level1Theme theme = FindAnyObjectByType<Level1Theme>();
 		if (theme != null)
 		{
 			theme.audioSource.Stop();
 		}
-		FindObjectOfType<CharacterControl>().talking = true;
+		FindAnyObjectByType<CharacterControl>().talking = true;
 		videoAnim.SetBool("videoUp", true);
 		endVideo.Play();
 		yield return new WaitForSeconds((float)endVideo.clip.length);
 		endVideo.Stop();
 		videoAnim.SetBool("videoUp", false);
-		FindObjectOfType<CharacterControl>().talking = false;
+		FindAnyObjectByType<CharacterControl>().talking = false;
 		videoPlayed = true;
 	}
 	void Update () 
 	{
 		endVideo.SetDirectAudioVolume(0,PlayerPrefs.GetFloat(PrefsKeys.SoundtrackVolume,1));
-		if(isInFirst && !videoStarted && !FindObjectOfType<DialogueManager>().dialoguing)
+		if(isInFirst && !videoStarted && !FindAnyObjectByType<DialogueManager>().dialoguing)
 		{
 			videoStarted = true;
 			StartCoroutine(TriggerVideo());

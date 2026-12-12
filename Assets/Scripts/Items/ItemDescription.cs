@@ -9,7 +9,7 @@ public class ItemDescription : MonoBehaviour {
 	public Dialogue description;
 	public void TriggerDescription()
 	{
-		FindObjectOfType<DialogueManager>().StartDialogue(description);
+		FindAnyObjectByType<DialogueManager>().StartDialogue(description);
 	}
 }
 }
