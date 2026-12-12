@@ -51,7 +51,7 @@ public class PasswordManager : MonoBehaviour {
 		sentencesBefore.Clear();
 		sentencesAfterRight.Clear();
 		sentencesAfterWrong.Clear();
-			if(PlayerPrefs.GetString("language", "Portuguese") == "Portuguese")
+			if(PlayerPrefs.GetString(PrefsKeys.Language, Languages.Portuguese) == Languages.Portuguese)
 		{
 			initialAfterRightCount = password.portugueseSentencesAfterRight.Length;
 			initialAfterWrongCount = password.portugueseSentencesAfterWrong.Length;

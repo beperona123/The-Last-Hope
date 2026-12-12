@@ -17,7 +17,7 @@ public class LanguageVerifier : MonoBehaviour
 		englishText = this.gameObject.transform.GetChild(0).GetChild(1).GetComponent<Text>();
 		portugueseToogle = this.gameObject.transform.GetChild(1).GetComponent<Toggle>();
 		portugueseText = this.gameObject.transform.GetChild(1).GetChild(1).GetComponent<Text>();
-		if(PlayerPrefs.GetString("language", "Portuguese") == "English")
+		if(PlayerPrefs.GetString(PrefsKeys.Language, Languages.Portuguese) == Languages.English)
 		{
 			englishToogle.isOn = true;
 		}
@@ -29,7 +29,7 @@ public class LanguageVerifier : MonoBehaviour
 	}
 	void Update () 
 	{
-		if(PlayerPrefs.GetString("language", "Portuguese") == "English")
+		if(PlayerPrefs.GetString(PrefsKeys.Language, Languages.Portuguese) == Languages.English)
 		{
 			englishText.text = "English";
 			portugueseText.text = "Portuguese";

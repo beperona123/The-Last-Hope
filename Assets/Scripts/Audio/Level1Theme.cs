@@ -16,7 +16,7 @@ public class Level1Theme : MonoBehaviour
     void Awake ()
     {
         level1s.Clear();
-        GameObject[] objs = GameObject.FindGameObjectsWithTag("Music");
+        GameObject[] objs = GameObject.FindGameObjectsWithTag(Tags.Music);
         foreach(GameObject obj in objs)
             {
                 if(obj.name == "Level1Theme")
@@ -36,7 +36,7 @@ public class Level1Theme : MonoBehaviour
     }
     void Update()
     {
-        audioSource.volume = PlayerPrefs.GetFloat("sTVolume", 1);
+        audioSource.volume = PlayerPrefs.GetFloat(PrefsKeys.SoundtrackVolume, 1);
 
     }
 }

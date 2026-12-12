@@ -15,14 +15,14 @@ public class TowerTrigger : MonoBehaviour {
 	
 	void OnTriggerEnter2D(Collider2D other)
 	{
-		if(other.gameObject.tag == "Player" || other.gameObject.layer == LayerMask.NameToLayer("Player"))
+		if(other.gameObject.CompareTag(Tags.Player) || other.gameObject.layer == LayerMask.NameToLayer("Player"))
 		{
 			towerAnim.SetBool("visible", false);
 		}
 	}
 	void OnTriggerExit2D(Collider2D other)
 	{
-		if(other.gameObject.tag == "Player" || other.gameObject.layer == LayerMask.NameToLayer("Player"))
+		if(other.gameObject.CompareTag(Tags.Player) || other.gameObject.layer == LayerMask.NameToLayer("Player"))
 		{
 			
 			towerAnim.SetBool("visible", true);

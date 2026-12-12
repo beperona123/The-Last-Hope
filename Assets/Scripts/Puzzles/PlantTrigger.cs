@@ -15,14 +15,14 @@ public class PlantTrigger : MonoBehaviour
 	
 	void OnTriggerEnter2D(Collider2D other)
 	{
-		if(other.gameObject.tag == "Player"|| other.gameObject.layer == LayerMask.NameToLayer("Player"))
+		if(other.gameObject.CompareTag(Tags.Player)|| other.gameObject.layer == LayerMask.NameToLayer("Player"))
 		{
 			plantAnim.SetBool("visible", false);
 		}
 	}
 	void OnTriggerExit2D(Collider2D other)
 	{
-		if(other.gameObject.tag == "Player"|| other.gameObject.layer == LayerMask.NameToLayer("Player"))
+		if(other.gameObject.CompareTag(Tags.Player)|| other.gameObject.layer == LayerMask.NameToLayer("Player"))
 		{
 			
 			plantAnim.SetBool("visible", true);

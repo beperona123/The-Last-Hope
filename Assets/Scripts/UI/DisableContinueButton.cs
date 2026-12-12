@@ -1,30 +1,16 @@
-﻿using System.Collections;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using TheLastHope.Save;
 
 namespace TheLastHope.UI
 {
-public class DisableContinueButton : MonoBehaviour 
-{
-	private Button thisButton;
-	void Start()
-	{
-		thisButton = GetComponent<Button>();
-	}
-
-	void update()
-	{
-		if(SaveSystem.CheckContinueDisabled())
-		{
-			thisButton.interactable = false;
-		}
-		else
-		{
-			thisButton.interactable = true;
-		}
-
-	}
-	
-}
+    [RequireComponent(typeof(Button))]
+    public class DisableContinueButton : MonoBehaviour
+    {
+        // The save only changes when a scene loads, so checking once per enable is enough.
+        private void OnEnable()
+        {
+            GetComponent<Button>().interactable = !SaveSystem.CheckContinueDisabled();
+        }
+    }
 }

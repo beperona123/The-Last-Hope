@@ -45,7 +45,7 @@ public class DialogueManager : MonoBehaviour
 		animator.SetBool("isOpen",true);
 		names.Clear();
 		sentences.Clear();
-		if(PlayerPrefs.GetString("language", "Portuguese") == "Portuguese")
+		if(PlayerPrefs.GetString(PrefsKeys.Language, Languages.Portuguese) == Languages.Portuguese)
 		{
 			foreach(string sentence in dialogue.portugueseSentences)
 			{

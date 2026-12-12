@@ -17,16 +17,16 @@ public class CheckpointLoader : MonoBehaviour
 	public void Chapter1Load()
 	{
 		SaveSystem.ResetCheckpointData();
-		SceneManager.LoadScene("FaseTutorial");
+		SceneManager.LoadScene(Scenes.Tutorial);
 	}
 	public void Chapter2Load()
 	{
 		SaveSystem.ResetCheckpointData();
-		SceneManager.LoadScene("Chapter 2 - Lava");
+		SceneManager.LoadScene(Scenes.Chapter2Lava);
 	}
 	public void NewGame()
 	{
-		SceneManager.LoadScene("FaseTutorial");
+		SceneManager.LoadScene(Scenes.Tutorial);
 		SaveSystem.ResetCheckpointData();
 	}
 }

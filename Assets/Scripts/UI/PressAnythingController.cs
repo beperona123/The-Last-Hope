@@ -10,7 +10,7 @@ public class PressAnythingController : MonoBehaviour
 	{
 		if(Input.anyKey)
 		{
-			SceneManager.LoadScene("MainMenu");
+			SceneManager.LoadScene(Scenes.MainMenu);
 		}
 	}
 }

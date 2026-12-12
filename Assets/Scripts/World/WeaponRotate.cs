@@ -89,7 +89,7 @@ public class WeaponRotate : MonoBehaviour
                 }
                 else
                 {
-                   if(boxHit.collider.tag != "ObjMover" )
+                   if(!boxHit.collider.CompareTag(Tags.ObjMover) )
                    {
                         playerScript.canMoveRight = false;
                         playerScript.canMoveLeft = true;
@@ -116,7 +116,7 @@ public class WeaponRotate : MonoBehaviour
                 }
                 else
                 {
-                   if(boxHit.collider.tag != "ObjMover" )
+                   if(!boxHit.collider.CompareTag(Tags.ObjMover) )
                    {
                         playerScript.canMoveRight = true;
                         playerScript.canMoveLeft = false;

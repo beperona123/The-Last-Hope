@@ -51,7 +51,7 @@ public class TheEnd : MonoBehaviour {
 	}
 	void Update () 
 	{
-		endVideo.SetDirectAudioVolume(0,PlayerPrefs.GetFloat("sTVolume",1));
+		endVideo.SetDirectAudioVolume(0,PlayerPrefs.GetFloat(PrefsKeys.SoundtrackVolume,1));
 		if(isInFirst && !videoStarted && !FindObjectOfType<DialogueManager>().dialoguing)
 		{
 			videoStarted = true;
@@ -60,7 +60,7 @@ public class TheEnd : MonoBehaviour {
 		if(videoPlayed == true)
 		{
 
-			SceneManager.LoadScene("MainMenu");
+			SceneManager.LoadScene(Scenes.MainMenu);
 		}
 		if(isInside)
 		{
@@ -76,14 +76,14 @@ public class TheEnd : MonoBehaviour {
 	}
 	void OnTriggerEnter2D(Collider2D other)
 	{
-		 if(other.gameObject.tag =="Player")
+		 if(other.gameObject.CompareTag(Tags.Player))
         {
             isInside = true;
         }
 	}
 	void OnTriggerExit2D(Collider2D other)
 	{
-		if (other.gameObject.tag =="Player")
+		if (other.gameObject.CompareTag(Tags.Player))
 		{
 			isInside = false;
 			eIcon.SetActive(false);

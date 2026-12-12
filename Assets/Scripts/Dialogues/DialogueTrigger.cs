@@ -37,14 +37,14 @@ public class DialogueTrigger : MonoBehaviour {
 
 	void OnTriggerEnter2D(Collider2D other)
 	{
-		 if(other.gameObject.tag =="Player" && !alreadyShowed && this.gameObject.tag != "Text Item")
+		 if(other.gameObject.CompareTag(Tags.Player) && !alreadyShowed && !this.gameObject.CompareTag(Tags.TextItem))
         {
             TriggerDialogue();
 			alreadyShowed = true;
         }
 		else
 		{
-			if(other.gameObject.tag =="Player" && this.gameObject.tag == "Text Item")
+			if(other.gameObject.CompareTag(Tags.Player) && this.gameObject.CompareTag(Tags.TextItem))
 			{
 				isInsideTextItem = true;
 			}
@@ -52,7 +52,7 @@ public class DialogueTrigger : MonoBehaviour {
 	}
 	void OnTriggerExit2D(Collider2D other)
 	{
-		if (other.gameObject.tag =="Player" && this.gameObject.tag == "Text Item")
+		if (other.gameObject.CompareTag(Tags.Player) && this.gameObject.CompareTag(Tags.TextItem))
 		{
 			isInsideTextItem = false;
 			eIcon.SetActive(false);

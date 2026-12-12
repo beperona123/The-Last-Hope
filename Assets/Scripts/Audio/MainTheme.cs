@@ -17,7 +17,7 @@ public class MainTheme : MonoBehaviour
     void Awake ()
     {
         titles.Clear();
-         GameObject[] objs = GameObject.FindGameObjectsWithTag("Music");
+         GameObject[] objs = GameObject.FindGameObjectsWithTag(Tags.Music);
          foreach(GameObject obj in objs)
          {
              if(obj.name == "Main Theme")
@@ -39,7 +39,7 @@ public class MainTheme : MonoBehaviour
     void Update()
     {
        
-        audioSource.volume = PlayerPrefs.GetFloat("sTVolume", 1);
+        audioSource.volume = PlayerPrefs.GetFloat(PrefsKeys.SoundtrackVolume, 1);
     }
 }
 }

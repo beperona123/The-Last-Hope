@@ -54,7 +54,7 @@ public class Pickup : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if(other.CompareTag("Player"))
+        if(other.CompareTag(Tags.Player))
         {
             eIcon.SetActive(true);
             inItem = true;
@@ -62,7 +62,7 @@ public class Pickup : MonoBehaviour
     }
     void OnTriggerExit2D(Collider2D other)
     {
-        if(other.CompareTag("Player"))
+        if(other.CompareTag(Tags.Player))
         {
            eIcon.SetActive(false);
             inItem = false;

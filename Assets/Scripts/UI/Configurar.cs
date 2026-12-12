@@ -8,30 +8,30 @@ public class Configurar : MonoBehaviour
 {
     public void SobreOJogo()
     {
-        SceneManager.LoadScene("Sobreojogo");
+        SceneManager.LoadScene(Scenes.AboutGame);
     }
 
     public void ComoJogar()
     {
-        SceneManager.LoadScene("Comojogar");
+        SceneManager.LoadScene(Scenes.HowToPlay);
     }
 
     public void Voltar()
     {
-        SceneManager.LoadScene("MainMenu");
+        SceneManager.LoadScene(Scenes.MainMenu);
     }
      public void ChangeToCredits()
     {
-        SceneManager.LoadScene("Credits");
+        SceneManager.LoadScene(Scenes.Credits);
     }
 
     public void VoltarOptions()
     {
-        SceneManager.LoadScene("Opcoes");
+        SceneManager.LoadScene(Scenes.Options);
     }
     public void ChangeToConfigurations()
     {
-        SceneManager.LoadScene("Configurations");
+        SceneManager.LoadScene(Scenes.Settings);
     }
 }
 }

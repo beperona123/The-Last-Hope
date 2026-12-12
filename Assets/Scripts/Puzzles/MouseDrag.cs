@@ -178,7 +178,7 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
     {
           foreach(RaycastHit2D hit in upHits)
         {
-            if(hit.collider.tag == "ObjMover")
+            if(hit.collider.CompareTag(Tags.ObjMover))
             {
                 if(hit.collider.gameObject.GetComponent<MouseDrag>().levitable == false )
                 {
@@ -193,7 +193,7 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
 
         foreach(RaycastHit2D hit in otherUpHits)
         {
-            if(hit.collider.tag == "ObjMover")
+            if(hit.collider.CompareTag(Tags.ObjMover))
             {
                 if(hit.collider.gameObject.GetComponent<MouseDrag>().levitable == false )
                 {
@@ -208,11 +208,11 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
 
         foreach(RaycastHit2D hit in sideRightHits)
         {
-           if(hit.collider.tag == "Floor" || (hit.collider.tag == "ObjMover" && hit.collider.gameObject.GetComponent<MouseDrag>().cantPushRight))
+           if(hit.collider.CompareTag(Tags.Floor) || (hit.collider.CompareTag(Tags.ObjMover) && hit.collider.gameObject.GetComponent<MouseDrag>().cantPushRight))
            {
                cantPushRight = true;
            }
-           if(hit.collider.tag == "Player" || hit.collider.gameObject.layer == LayerMask.NameToLayer("Player"))
+           if(hit.collider.CompareTag(Tags.Player) || hit.collider.gameObject.layer == LayerMask.NameToLayer("Player"))
            {
                if(cantPushLeft && !walkingOnTop)
                {
@@ -234,11 +234,11 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
 
          foreach(RaycastHit2D hit in sideLeftHits)
         {
-           if(hit.collider.tag == "Floor" || (hit.collider.tag == "ObjMover" && hit.collider.gameObject.GetComponent<MouseDrag>().cantPushLeft))
+           if(hit.collider.CompareTag(Tags.Floor) || (hit.collider.CompareTag(Tags.ObjMover) && hit.collider.gameObject.GetComponent<MouseDrag>().cantPushLeft))
            {
                cantPushLeft = true;
            }
-           if(hit.collider.tag == "Player" || hit.collider.gameObject.layer == LayerMask.NameToLayer("Player"))
+           if(hit.collider.CompareTag(Tags.Player) || hit.collider.gameObject.layer == LayerMask.NameToLayer("Player"))
            { 
                if(cantPushRight && !walkingOnTop)
                {
@@ -333,7 +333,7 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
     }
     void OnMouseOver()
     {
-        if(gameObject.tag=="ObjMover")
+        if(gameObject.CompareTag(Tags.ObjMover))
         {
             mouseOver = true;
         }
@@ -345,11 +345,11 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
 
     void OnCollisionEnter2D (Collision2D col)
     {
-        if(col.gameObject.tag =="Player" && Mathf.Round(speedTowardsPlayer)>=deathSpeed)
+        if(col.gameObject.CompareTag(Tags.Player) && Mathf.Round(speedTowardsPlayer)>=deathSpeed)
         {
             playerScript.dying=true;
         }
-         if(col.gameObject.tag =="Player")
+         if(col.gameObject.CompareTag(Tags.Player))
         {
             levitable = false;
         }
@@ -357,7 +357,7 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
      void OnCollisionExit2D (Collision2D col)
     {
         
-        if(col.gameObject.tag =="Player")
+        if(col.gameObject.CompareTag(Tags.Player))
         {
             levitable = true;
         }
@@ -365,7 +365,7 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
 
      void OnTriggerEnter2D(Collider2D other)
     {
-         if(other.gameObject.tag =="Lava")
+         if(other.gameObject.CompareTag(Tags.Lava))
         {
             objRb2d.constraints= RigidbodyConstraints2D.None;
             objRb2d.velocity = Vector3.zero;
@@ -376,12 +376,12 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
 
      private bool isNotHittingObjOrPlayer(RaycastHit2D hit) 
     { 
-        return hit && hit.collider.tag != "ObjMover" && hit.collider.gameObject.layer != LayerMask.NameToLayer("ObjMover") && hit.collider.gameObject.layer != LayerMask.NameToLayer("Player"); 
+        return hit && !hit.collider.CompareTag(Tags.ObjMover) && hit.collider.gameObject.layer != LayerMask.NameToLayer("ObjMover") && hit.collider.gameObject.layer != LayerMask.NameToLayer("Player"); 
     }
 
      private bool isNotHittingFloor(RaycastHit2D hit) 
     { 
-        return hit && hit.collider.tag != "Floor" && hit.collider.gameObject.layer != LayerMask.NameToLayer("Floor"); 
+        return hit && !hit.collider.CompareTag(Tags.Floor) && hit.collider.gameObject.layer != LayerMask.NameToLayer("Floor"); 
     }
     private bool isHittingPlayer(RaycastHit2D hit) 
     { 
@@ -402,11 +402,11 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
     }
     private bool isnotHittingObjMoverWithcantPushRight(RaycastHit2D hit) 
     { 
-        return hit && hit.collider.tag == "ObjMover" && !hit.collider.gameObject.GetComponent<MouseDrag>().cantPushRight ; 
+        return hit && hit.collider.CompareTag(Tags.ObjMover) && !hit.collider.gameObject.GetComponent<MouseDrag>().cantPushRight ; 
     } 
     private bool isnotHittingObjMoverWithcantPushLeft(RaycastHit2D hit) 
     { 
-        return hit && hit.collider.tag == "ObjMover" && !hit.collider.gameObject.GetComponent<MouseDrag>().cantPushLeft ; 
+        return hit && hit.collider.CompareTag(Tags.ObjMover) && !hit.collider.gameObject.GetComponent<MouseDrag>().cantPushLeft ; 
     } 
 
      public void Rays()

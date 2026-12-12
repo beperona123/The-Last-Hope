@@ -44,7 +44,7 @@ public class PlantTerminal : MonoBehaviour {
 	}
 	void Update () 
 	{
-		audioSource.volume = PlayerPrefs.GetFloat("fXVolume", 1);
+		audioSource.volume = PlayerPrefs.GetFloat(PrefsKeys.EffectsVolume, 1);
 		if(FindObjectOfType<CharacterControl>().HasItem("Key"))
 		{
 			playerHasKey = true;
@@ -103,14 +103,14 @@ public class PlantTerminal : MonoBehaviour {
 	}
 	void OnTriggerEnter2D(Collider2D other)
 	{
-		 if(other.gameObject.tag =="Player")
+		 if(other.gameObject.CompareTag(Tags.Player))
         {
             isInsideTerminal = true;
         }
 	}
 	void OnTriggerExit2D(Collider2D other)
 	{
-		if (other.gameObject.tag =="Player")
+		if (other.gameObject.CompareTag(Tags.Player))
 		{
 			isInsideTerminal = false;
 			eIcon.SetActive(false);

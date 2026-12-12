@@ -22,7 +22,7 @@ public class MagmaRockTrigger : MonoBehaviour
 	}
 	void OnTriggerEnter2D (Collider2D other)
 	{
-		if(other.gameObject.tag == "Player" && !thrown)
+		if(other.gameObject.CompareTag(Tags.Player) && !thrown)
 		{
 			thrown = true;
 			StartCoroutine(ThrowRocks());

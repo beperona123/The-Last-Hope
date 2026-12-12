@@ -1,4 +1,4 @@
-﻿using System.Collections;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TheLastHope.Player;
@@ -6,75 +6,47 @@ using TheLastHope.Save;
 
 namespace TheLastHope.World
 {
-public class SceneChangerCheckpoint : MonoBehaviour 
-{
-	private Scene activeScene;
-	void Start()
-	{
-		activeScene = SceneManager.GetActiveScene();
-	}
-	void OnTriggerEnter2D(Collider2D other)
-	{
-		if(other.gameObject.tag == "Player")
-		{
-			if(activeScene.name == "Chapter 2 - Lava")
-			{
-				other.gameObject.GetComponent<CharacterControl>().lastCheckpoint = "Chapter 2 - Power Plant";
-				SaveSystem.SaveLastCheckpointData(other.gameObject.GetComponent<CharacterControl>());
-				SceneManager.LoadScene("Chapter 2 - Power Plant");
-			}
-			if(activeScene.name == "Fase1parte1")
-			{
-				other.gameObject.GetComponent<CharacterControl>().lastCheckpoint = "Fase1parte2";
-				SaveSystem.SaveLastCheckpointData(other.gameObject.GetComponent<CharacterControl>());
-				SceneManager.LoadScene("Fase1parte2");
-			}
-				if(activeScene.name == "Fase1parte2")
-			{
-				other.gameObject.GetComponent<CharacterControl>().lastCheckpoint = "Fase1parte3";
-				SaveSystem.SaveLastCheckpointData(other.gameObject.GetComponent<CharacterControl>());
-				SceneManager.LoadScene("Fase1parte3");
-			}
-				if(activeScene.name == "Fase1parte3")
-			{
-				other.gameObject.GetComponent<CharacterControl>().lastCheckpoint = "Fase1parte4";
-				SaveSystem.SaveLastCheckpointData(other.gameObject.GetComponent<CharacterControl>());
-				SceneManager.LoadScene("Fase1parte4");
-			}
-			if(activeScene.name == "Fase1parte4")
-			{
-				other.gameObject.GetComponent<CharacterControl>().lastCheckpoint = "Fase1final";
-				SaveSystem.SaveLastCheckpointData(other.gameObject.GetComponent<CharacterControl>());
-				SceneManager.LoadScene("Fase1final");
-			}
-				
-				if(activeScene.name == "Fase1final")
-			{
-				other.gameObject.GetComponent<CharacterControl>().lastCheckpoint = "Fase1final1";
-				SaveSystem.SaveLastCheckpointData(other.gameObject.GetComponent<CharacterControl>());
-				SceneManager.LoadScene("Fase1final1");
-			}
-				if(activeScene.name == "Fase1final1")
-			{
-				other.gameObject.GetComponent<CharacterControl>().lastCheckpoint = "Fase1final2";
-				SaveSystem.SaveLastCheckpointData(other.gameObject.GetComponent<CharacterControl>());
-				SceneManager.LoadScene("Fase1final2");
-			}
-				if(activeScene.name == "Fase1final2" && FindObjectOfType<CharacterControl>().HasItem("Time Capsule 1"))
-			{
-				other.gameObject.GetComponent<CharacterControl>().lastCheckpoint = "Chapter 2 - Lava";
-				SaveSystem.SaveLastCheckpointData(other.gameObject.GetComponent<CharacterControl>());
-				SceneManager.LoadScene("Chapter 2 - Lava");
-			}
-			if(activeScene.name == "FaseTutorial")
-			{
-				other.gameObject.GetComponent<CharacterControl>().lastCheckpoint = "Fase1parte1";
-				SaveSystem.SaveLastCheckpointData(other.gameObject.GetComponent<CharacterControl>());
-				SceneManager.LoadScene("Fase1parte1");
-			}
-		}
-		
-	}
+    public class SceneChangerCheckpoint : MonoBehaviour
+    {
+        private const string TimeCapsule = "Time Capsule 1";
 
-}
+        private static readonly Dictionary<string, string> NextScene = new Dictionary<string, string>
+        {
+            { Scenes.Tutorial, Scenes.Level1Part1 },
+            { Scenes.Level1Part1, Scenes.Level1Part2 },
+            { Scenes.Level1Part2, Scenes.Level1Part3 },
+            { Scenes.Level1Part3, Scenes.Level1Part4 },
+            { Scenes.Level1Part4, Scenes.Level1Final },
+            { Scenes.Level1Final, Scenes.Level1Final1 },
+            { Scenes.Level1Final1, Scenes.Level1Final2 },
+            { Scenes.Level1Final2, Scenes.Chapter2Lava },
+            { Scenes.Chapter2Lava, Scenes.Chapter2PowerPlant },
+        };
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (!other.CompareTag(Tags.Player))
+            {
+                return;
+            }
+
+            string current = SceneManager.GetActiveScene().name;
+            if (!NextScene.TryGetValue(current, out string next))
+            {
+                return;
+            }
+
+            CharacterControl player = other.GetComponent<CharacterControl>();
+
+            // Chapter 1 only ends once the player is carrying the time capsule.
+            if (current == Scenes.Level1Final2 && !player.HasItem(TimeCapsule))
+            {
+                return;
+            }
+
+            player.lastCheckpoint = next;
+            SaveSystem.SaveLastCheckpointData(player);
+            SceneManager.LoadScene(next);
+        }
+    }
 }

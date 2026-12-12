@@ -16,7 +16,7 @@ public class TextLanguageChanger : MonoBehaviour
 	void Start () 
 	{
 		text = GetComponent<Text>();
-		if(PlayerPrefs.GetString("language", "Portuguese") == "English")
+		if(PlayerPrefs.GetString(PrefsKeys.Language, Languages.Portuguese) == Languages.English)
 		{
 			text.text = englishText;
 		}
@@ -28,7 +28,7 @@ public class TextLanguageChanger : MonoBehaviour
 	
 	void Update () 
 	{
-		if(PlayerPrefs.GetString("language", "Portuguese") == "English")
+		if(PlayerPrefs.GetString(PrefsKeys.Language, Languages.Portuguese) == Languages.English)
 		{
 			text.text = englishText;
 		}

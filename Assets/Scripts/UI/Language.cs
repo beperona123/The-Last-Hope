@@ -10,12 +10,12 @@ public class Language : MonoBehaviour
 	public static void ChangeToEnglish ()
 	{
 		isEnglish = true;
-		PlayerPrefs.SetString("language", "English");
+		PlayerPrefs.SetString(PrefsKeys.Language, Languages.English);
 	}
 		public static void ChangeToPortuguese ()
 	{
 		isEnglish = false;
-		PlayerPrefs.SetString("language", "Portuguese");
+		PlayerPrefs.SetString(PrefsKeys.Language, Languages.Portuguese);
 	}
 }
 }

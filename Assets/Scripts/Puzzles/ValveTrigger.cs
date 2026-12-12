@@ -88,14 +88,14 @@ public class ValveTrigger : MonoBehaviour
 	}
 	void OnTriggerEnter2D(Collider2D other)
 	{
-	if (other.gameObject.tag =="Player" && !FindObjectOfType<ValveController>().valveComplete)
+	if (other.gameObject.CompareTag(Tags.Player) && !FindObjectOfType<ValveController>().valveComplete)
 		{
 			insideValveTrigger = true;
 		}
 	}
 	void OnTriggerExit2D(Collider2D other)
 	{
-		if (other.gameObject.tag =="Player")
+		if (other.gameObject.CompareTag(Tags.Player))
 		{
 			insideValveTrigger = false;
 			eIcon.SetActive(false);

@@ -74,7 +74,7 @@ public class LadderZone : MonoBehaviour
 
 	void OnTriggerEnter2D (Collider2D other)
 	{
-		if(other.gameObject.tag == "Player")
+		if(other.gameObject.CompareTag(Tags.Player))
 		{
 			onLadder = true;
 		}
@@ -89,7 +89,7 @@ public class LadderZone : MonoBehaviour
 	}
 	void OnTriggerExit2D (Collider2D other)
 	{
-		if(other.gameObject.tag == "Player")
+		if(other.gameObject.CompareTag(Tags.Player))
 		{
 			onLadder = false;
 			playerScript.isClimbingLadder = false;

@@ -98,7 +98,7 @@ public class CharacterControl : MonoBehaviour
         verticalBoxCastSize = new Vector2(verticalBoxThickness, playerCol.size.y);
         UpdateCharacterAnimClipTimes();
         deathScreen.SetActive(false);
-        if (activeScene.name == "Chapter 2 - Lava" || activeScene.name == "FaseTutorial" || activeScene.name ==  "Fase1parte1")
+        if (activeScene.name == Scenes.Chapter2Lava || activeScene.name == Scenes.Tutorial || activeScene.name == Scenes.Level1Part1)
         {
             lastCheckpoint = activeScene.name;
             SaveSystem.SaveLastCheckpointData(this);
@@ -232,7 +232,7 @@ public class CharacterControl : MonoBehaviour
             {
                 dying = true;
             }
-            if (hitDown.collider.tag == "Floor" || hitDown.collider.tag == "ObjMover")
+            if (hitDown.collider.CompareTag(Tags.Floor) || hitDown.collider.CompareTag(Tags.ObjMover))
             {
                 inFloor = true;
                 if(!talking)
@@ -245,7 +245,7 @@ public class CharacterControl : MonoBehaviour
                 canJump = true;
             }
             
-            if (hitDown.collider.tag == "Death")
+            if (hitDown.collider.CompareTag(Tags.Death))
             {
                 inFloor = false;
                 dying = true;
@@ -268,7 +268,7 @@ public class CharacterControl : MonoBehaviour
         if (hitRight && !hitLeft)
 
         { 
-           if ((hitRight.collider.tag == "ObjMover" && !hitRight.collider.GetComponent<MouseDrag>().cantPushRight && !hitRight.collider.GetComponent<MouseDrag>().walkingOnTop))
+           if ((hitRight.collider.CompareTag(Tags.ObjMover) && !hitRight.collider.GetComponent<MouseDrag>().cantPushRight && !hitRight.collider.GetComponent<MouseDrag>().walkingOnTop))
             {
                 speedAngleNormalizedSide = 0;
             }
@@ -293,7 +293,7 @@ public class CharacterControl : MonoBehaviour
             }
             else
             {
-                if(hitRight.collider.tag != "ObjMover")
+                if(!hitRight.collider.CompareTag(Tags.ObjMover))
                 {
                     canMoveRight = false;
                     canMoveLeft = true;
@@ -306,7 +306,7 @@ public class CharacterControl : MonoBehaviour
         if (hitLeft && !hitRight)
         {
             
-            if ((hitLeft.collider.tag == "ObjMover" && !hitLeft.collider.GetComponent<MouseDrag>().cantPushLeft && !hitLeft.collider.GetComponent<MouseDrag>().walkingOnTop))
+            if ((hitLeft.collider.CompareTag(Tags.ObjMover) && !hitLeft.collider.GetComponent<MouseDrag>().cantPushLeft && !hitLeft.collider.GetComponent<MouseDrag>().walkingOnTop))
             {
                 speedAngleNormalizedSide = 0;
                 
@@ -333,7 +333,7 @@ public class CharacterControl : MonoBehaviour
             }
             else
             {
-                if(hitLeft.collider.tag != "ObjMover")
+                if(!hitLeft.collider.CompareTag(Tags.ObjMover))
                 { 
                     canMoveRight = true;
                     canMoveLeft = false;
@@ -353,19 +353,19 @@ public class CharacterControl : MonoBehaviour
         if (hitRight && hitLeft)
         {
             
-            if (hitRight.collider.tag == "ObjMover" && hitLeft.collider.tag != "ObjMover")
+            if (hitRight.collider.CompareTag(Tags.ObjMover) && !hitLeft.collider.CompareTag(Tags.ObjMover))
             {
                 canMove = false;
                 canMoveRight = true;
                 canMoveLeft = false;
             }
-            if (hitRight.collider.tag != "ObjMover" && hitLeft.collider.tag == "ObjMover")
+            if (!hitRight.collider.CompareTag(Tags.ObjMover) && hitLeft.collider.CompareTag(Tags.ObjMover))
             {
                 canMove = false;
                 canMoveRight = false;
                 canMoveLeft = true;
             }
-            if (hitRight.collider.tag == "ObjMover" && hitLeft.collider.tag == "ObjMover")
+            if (hitRight.collider.CompareTag(Tags.ObjMover) && hitLeft.collider.CompareTag(Tags.ObjMover))
             {
                 canMove = true;
                 canMoveRight = false;
@@ -673,12 +673,12 @@ public class CharacterControl : MonoBehaviour
 
     public void OnCollisionEnter2D(Collision2D col)
     {
-        if (col.gameObject.tag == "ObjMover")
+        if (col.gameObject.CompareTag(Tags.ObjMover))
         {
             MouseDrag dragObjScript = col.collider.gameObject.GetComponent<MouseDrag>();
             dragObjScript.levitable = false;
         }
-        if (col.gameObject.tag == "Death" || col.gameObject.tag == "Lava"|| col.gameObject.layer == LayerMask.NameToLayer("Death"))
+        if (col.gameObject.CompareTag(Tags.Death) || col.gameObject.CompareTag(Tags.Lava)|| col.gameObject.layer == LayerMask.NameToLayer("Death"))
         {
            dying = true;
         }
@@ -686,7 +686,7 @@ public class CharacterControl : MonoBehaviour
 
     public void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.tag == "Lava")
+        if (other.gameObject.CompareTag(Tags.Lava))
         {
             dying = true;
         }
@@ -694,7 +694,7 @@ public class CharacterControl : MonoBehaviour
         {
             dying = true;
         }
-        if (other.gameObject.tag == "Death")
+        if (other.gameObject.CompareTag(Tags.Death))
         {
            dying = true;
         }
