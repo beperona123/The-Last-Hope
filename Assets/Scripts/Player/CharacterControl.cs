@@ -34,11 +34,11 @@ public class CharacterControl : MonoBehaviour
     private RaycastHit2D hitRight;
     [HideInInspector]
     public RaycastHit2D hitDown;
-    public float maxSpeed = 4f;
+    [SerializeField] private float maxSpeed = 4f;
     private float boxCastAngleL;
     private float boxCastAngleR;
     private float boxCastAngleD;
-    public float speedAngleNormalizedSide;
+    [SerializeField] private float speedAngleNormalizedSide;
     [HideInInspector]
     private float horizontalAxis;
     [HideInInspector]
@@ -47,17 +47,17 @@ public class CharacterControl : MonoBehaviour
     public float xHalfColSize;
     [HideInInspector]
     public float yHalfColSize;
-    public float fallDeathLimit = 10;
+    [SerializeField] private float fallDeathLimit = 10;
     private float deathAnimTime;
     public float maxSlopeAngle = 45;
-    public float verticalBoxThickness = 0.01f;
-    public float horizontalBoxThickness = 0.01f;
-    public float jumpForce = 350;
+    [SerializeField] private float verticalBoxThickness = 0.01f;
+    [SerializeField] private float horizontalBoxThickness = 0.01f;
+    [SerializeField] private float jumpForce = 350;
     [Tooltip("Extra distance below the feet that still counts as ground. Keeps the character grounded on ramp crests and downhill slopes.")]
-    public float groundCheckDistance = 0.12f;
+    [SerializeField] private float groundCheckDistance = 0.12f;
     private bool jumpStarted;
     private bool deathStarted;
-    public float climbMaxSpeed;
+    [SerializeField] private float climbMaxSpeed;
     private float climbVelocity;
     [HideInInspector]
     public bool isClimbingLadder;

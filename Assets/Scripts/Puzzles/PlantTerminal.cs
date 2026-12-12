@@ -7,17 +7,17 @@ namespace TheLastHope.Puzzles
 {
 public class PlantTerminal : MonoBehaviour {
 
-	public Dialogue dialogueWithoutKey;
-	public Dialogue dialogueWhenComplete;
-	public YesOrNoText yesOrNoText;
-	public Password password;
+	[SerializeField] private Dialogue dialogueWithoutKey;
+	[SerializeField] private Dialogue dialogueWhenComplete;
+	[SerializeField] private YesOrNoText yesOrNoText;
+	[SerializeField] private Password password;
 	private GameObject eIcon;
 	private Animator eIconAnim;
 	public Animator terminalAnim;
 	private AudioSource audioSource;
 	private bool isInsideTerminal;
 	private bool keyInTerminal;
-	public bool playerHasKey;
+	[SerializeField] private bool playerHasKey;
 	private CharacterControl player;
 	private YesOrNoManager yesOrNoManager;
 	private PasswordManager passwordManager;

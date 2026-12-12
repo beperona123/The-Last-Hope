@@ -10,9 +10,9 @@ public class ValveTrigger : MonoBehaviour
 	private Animator valveAnim;
 	private GameObject eIcon;
 	private Animator eIconAnim;
-	public YesOrNoText choiceIfRight;
-	public YesOrNoText choiceIfLeft;
-	public bool insideValveTrigger;
+	[SerializeField] private YesOrNoText choiceIfRight;
+	[SerializeField] private YesOrNoText choiceIfLeft;
+	[SerializeField] private bool insideValveTrigger;
 	private bool inRightChoice;
 	private PlantTerminal plantTerminal;
 	private YesOrNoManager yesOrNoManager;
