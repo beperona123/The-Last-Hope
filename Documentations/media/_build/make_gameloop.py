@@ -20,6 +20,8 @@ HERE = Path(__file__).resolve().parent
 MEDIA = HERE.parent
 ROOT = HERE.parents[2]
 SPRITE = ROOT / "Assets" / "Sprites" / "Cassius" / "Walk.png"
+WEAPON = ROOT / "Assets" / "Sprites" / "Cassius" / "Weapon.png"
+WEAPON_PIVOT_ROW = 5             # pivô do sprite: x=0 (borda esquerda) e y=0.7 da altura (16 px) = linha ~5 do topo
 
 # ---------------------------------------------------------------- geometria
 W, H = 1100, 760
@@ -238,8 +240,10 @@ def load_frames():
     return frames
 
 
-def frame_group(fid, w, h, img):
-    """<g> com a pose; origem nos pés, centro horizontal."""
+def frame_group(fid, w, h, img, ox=None, oy=None):
+    """<g> com o sprite; por padrão a origem fica nos pés, no centro horizontal (ox, oy = pixel da origem)."""
+    ox = w // 2 if ox is None else ox
+    oy = h if oy is None else oy
     by_color = {}
     for yy in range(h):
         xx = 0
@@ -252,10 +256,43 @@ def frame_group(fid, w, h, img):
             e = xx
             while e < w and img.getpixel((e, yy))[3] >= 128 and img.getpixel((e, yy))[:3] == (r, g, b):
                 e += 1
-            by_color.setdefault(col, []).append(f"M{xx - w // 2} {yy - h}h{e - xx}v1h-{e - xx}z")
+            by_color.setdefault(col, []).append(f"M{xx - ox} {yy - oy}h{e - xx}v1h-{e - xx}z")
             xx = e
     paths = "".join(f'<path fill="{c}" d="{"".join(d)}"/>' for c, d in by_color.items())
     return f'<g id="{fid}">{paths}</g>'
+
+
+def load_weapon():
+    """Braço com a arma gravitacional (Weapon.png). No jogo é um sprite separado, filho do Cassius,
+    com o pivô no ombro, que gira para o mouse. Aqui o pivô fica na origem do grupo."""
+    img = Image.open(WEAPON).convert("RGBA")
+    return frame_group("wp", img.width, img.height, img, ox=0, oy=WEAPON_PIVOT_ROW)
+
+
+# Ângulos da mira (graus; negativo = para cima) enquanto Cassius está parado em cada etapa.
+# Ao andar entre etapas a arma volta para a frente (0).
+AIM = {1: [-8], 2: [0, -6], 3: [-40, -24, -40], 4: [-18, 8], 5: [14], 6: [-6]}
+AIM_EASE = 0.4                    # s para a arma ir e voltar
+
+
+def aim_keys(dwell, T):
+    keys = [(0.0, 0.0)]
+    for i in sorted(dwell):
+        a, b = dwell[i]
+        angles = AIM[i]
+        span = max(b - a - AIM_EASE - 0.1, 0.1)
+        for j, ang in enumerate(angles):
+            keys.append((a + AIM_EASE + span * j / max(len(angles) - 1, 1), ang))
+        if b + AIM_EASE < T:
+            keys.append((b + AIM_EASE, 0.0))
+    keys.append((T, 0.0))
+    out = []
+    for t, ang in keys:
+        if out and t <= out[-1][0]:
+            t = out[-1][0] + 0.01
+        out.append((t, ang))
+    out[-1] = (T, 0.0)
+    return out
 
 
 # ---------------------------------------------------------------- linha do tempo
@@ -300,7 +337,7 @@ def discrete(attr, changes, T, extra=""):
 
 
 # ---------------------------------------------------------------- montagem
-def build(lang, theme, frames):
+def build(lang, theme, frames, weapon):
     c, tx = THEMES[theme], TEXT[lang]
     pts, path, kp, kt, dwell, arrive, T = timeline()
     out = [
@@ -309,7 +346,7 @@ def build(lang, theme, frames):
         f'<title id="ttl">{tx["title"]}</title><desc id="desc">{tx["desc"]}</desc>',
         "<style>.march{animation:march 1.2s linear infinite}@keyframes march{to{stroke-dashoffset:-12}}"
         "@media (prefers-reduced-motion:reduce){.march{animation:none}}</style>",
-        "<defs>" + "".join(frame_group(f"w{i}", *fr) for i, fr in enumerate(frames)) + "</defs>",
+        "<defs>" + "".join(frame_group(f"w{i}", *fr) for i, fr in enumerate(frames)) + weapon + "</defs>",
         f'<rect width="{W}" height="{H}" fill="{c["bg"]}"/>',
     ]
 
@@ -394,6 +431,13 @@ def build(lang, theme, frames):
                    f'dur="1s" repeatCount="indefinite" keyTimes="{kts}" values="{vals}"/></use>')
     out.append("</g></g>")
     out.append(f'<g display="inline">{discrete("display", still, T)}<use href="#w0"/></g>')
+    # braço com a arma: preso ao centro do corpo, gira para onde "o mouse" aponta em cada etapa
+    keys = aim_keys(dwell, T)
+    body_h = frames[0][1]
+    out.append(f'<g transform="translate(0 {-(body_h // 2)})"><g><animateTransform attributeName="transform" '
+               f'type="rotate" calcMode="linear" dur="{T:.2f}s" repeatCount="indefinite" '
+               f'keyTimes="{";".join(f"{t / T:.5f}" for t, _ in keys)}" '
+               f'values="{";".join(f"{a:g} 0 0" for _, a in keys)}"/><use href="#wp"/></g></g>')
     out.append("</g></g></g>")
     out.append("</svg>")
     return "\n".join(out)
@@ -401,10 +445,11 @@ def build(lang, theme, frames):
 
 def main():
     frames = load_frames()
+    weapon = load_weapon()
     for lang in TEXT:
         for theme in THEMES:
             p = MEDIA / f"gameloop-{lang}-{theme}.svg"
-            p.write_text(build(lang, theme, frames), encoding="utf-8")
+            p.write_text(build(lang, theme, frames, weapon), encoding="utf-8")
             print(p.relative_to(ROOT), p.stat().st_size, "bytes")
 
 

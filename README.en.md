@@ -12,7 +12,7 @@
 ![Genre](https://img.shields.io/badge/genre-2D%20platformer-c0607a?style=flat-square&labelColor=081014)
 ![Players](https://img.shields.io/badge/players-1-c0607a?style=flat-square&labelColor=081014)
 
-[**Download the game**](https://github.com/beperona123/The-Last-Hope/releases) · [Architecture](#architecture) · [Technical decisions](#technical-decisions) · [Documentation](#documentation)
+[**Download the game**](https://github.com/beperona123/The-Last-Hope/releases) · [Architecture](#architecture) · [Levitation](#physics-based-levitation) · [Improvements](#project-improvements) · [Documentation](#documentation)
 
 </div>
 
@@ -23,7 +23,8 @@
 - [Main systems](#main-systems)
 - [How to play](#how-to-play)
 - [Architecture](#architecture)
-- [Technical decisions](#technical-decisions)
+- [Physics-based levitation](#physics-based-levitation)
+- [Project improvements](#project-improvements)
 - [Open the project in Unity](#open-the-project-in-unity)
 - [Documentation](#documentation)
 - [License](#license)
@@ -57,8 +58,8 @@ It was the final project (TCC) of the Digital Games technology degree at Faculda
   - valves that open a path when turned in the right combination
   - a power plant terminal that unlocks jammed doors and metal boxes
 - **Dialogue:** typed text with the speaker's portrait, a queue of lines and text in both languages.
-- **Inventory and items:** item pickup, a description for each one and items that unlock doors and puzzles.
-- **Checkpoints and saved progress:** the game records the last area reached, and the Continue and Load buttons go back to it.
+- **Inventory and items:** item pickup with `E`, a description for each one and items that unlock doors and puzzles in the same area. The inventory is not saved: it starts empty in each area.
+- **Checkpoints and saved progress:** the game records only the name of the last area reached, and the Continue and Load buttons go back to it.
 - **Menus and language:** main menu, pause, language and volume options, credits and a how-to-play screen.
 - **Audio:** music that carries on between areas and adjustable volume.
 - **World hazards:** timed geysers, falling lava drops, rising lava and magma rocks thrown when the player passes a certain point.
@@ -81,7 +82,7 @@ Download the latest version from the [**Releases**](https://github.com/beperona1
 | Inventory | `I` |
 | Pause | `Esc` |
 
-Cassius faces the cursor, so aim with the mouse while you walk.
+Cassius's gravitational weapon turns toward the cursor, so aim with the mouse while you walk.
 
 ## Architecture
 
@@ -100,7 +101,7 @@ In each area, Cassius **explores** the scenery, **reads** the lines and descript
 
 </div>
 
-If Cassius dies (a long fall, lava or another deadly obstacle), a game over screen appears with the option to go back to the last saved checkpoint or to the main menu. The game only stores the name of the area, so the area is loaded again from the start.
+If Cassius dies (a long fall, lava or another deadly obstacle), a game over screen appears with the option to go back to the last saved checkpoint or to the main menu. The game only stores the name of the area, so the area is loaded again from the start, with the items back in the scenery and the inventory empty.
 
 ### How the systems talk to each other
 
@@ -128,15 +129,26 @@ flowchart LR
     Menus -->|"Continue"| Save
 ```
 
-## Technical decisions
+## Physics-based levitation
 
-- **Progress by area:** the game records the last area reached in a text file, and Continue and Load use that same record; an old save in an incompatible format is treated as "no save" instead of crashing the game.
-- **Puzzles wired in the editor:** buttons and triggers call their actions through events set up in Unity, so connecting a button to an action needs no code change.
-- **Physics-based levitation:** the object follows the mouse through its velocity instead of teleporting, so it keeps colliding with the scenery.
-- **Ramps without getting stuck:** Cassius follows the ground instead of delaying animations, which fixed the walk animation when leaving ramps.
-- **Routines guarded against repeats:** the death and video routines do not fire twice, and the inventory buttons are wired only once.
-- **Code by theme:** the scripts went from a single folder to folders and namespaces by domain, moved together with their `.meta` files, so no scene or prefab lost a reference.
-- **Engine upgrade with history:** the project went from Unity 2018.4.5f1 to 6000.7.0f1, and the original TCC state is still in the tag [`v1.0-tcc-2018.4.5f1`](https://github.com/beperona123/The-Last-Hope/tree/v1.0-tcc-2018.4.5f1).
+Levitation uses Unity physics instead of moving the object straight to the cursor:
+
+- **Velocity proportional to distance:** every frame the object gets a velocity equal to its distance to the cursor times 2. Far from the cursor it speeds up, close to it it slows down, so the movement is smooth, with no teleporting.
+- **Collision kept:** because the physics engine is what moves the object, it keeps colliding with the scenery and with other objects.
+- **Controlled rotation:** while levitating, the object does not spin on its own; it only rotates in 5° steps with the mouse wheel. On release, its velocity is zeroed and it goes back to normal physics.
+- **Smooth aim:** Cassius's gravitational weapon turns toward the cursor through interpolation instead of jumping from one position to another.
+- **Rules that protect the puzzles:** you can only levitate while Cassius is on solid ground and not in a dialogue. An object Cassius is standing on cannot be levitated (each object casts 50 short rays to see what is above and beside it). And a heavy, fast object that hits Cassius kills him; the speed limit depends on the object's mass.
+- **Visual feedback:** the levitating object turns bluish and the cursor disappears until you drop it.
+
+## Project improvements
+
+Changes made after the TCC, recorded in pull requests in the repository:
+
+- **Engine upgrade, with history:** the project went from Unity 2018.4.5f1 to 6000.7.0f1, and the original TCC state is still in the tag [`v1.0-tcc-2018.4.5f1`](https://github.com/beperona123/The-Last-Hope/tree/v1.0-tcc-2018.4.5f1).
+- **Code organized by theme:** the scripts went from a single folder to folders and namespaces by domain, moved together with their `.meta` files, so no scene or prefab lost a reference.
+- **Progress saved as JSON:** the old save was binary (`BinaryFormatter`); it is now a readable text file, and an old incompatible save is treated as "no save" instead of crashing the game.
+- **Stability fixes:** the death and video routines do not fire twice, the inventory buttons are wired only once, scenes and build settings point to the right screens and unused scripts were removed.
+- **Cleaner repository:** license added, editor folder out of version control, old sprites and debug logs removed.
 
 ## Open the project in Unity
 
