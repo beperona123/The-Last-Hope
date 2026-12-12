@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera os SVGs animados do game loop do The Last Hope (PT/EN, tema escuro/claro).
+"""Gera os SVGs animados do game loop do The Last Hope (PT/EN) sobre um fundo de espaço.
 
 Visual em pixel art: texto desenhado com uma fonte bitmap 5x7 (retângulos), chão e escadas
 em blocos e o próprio Cassius (sprite de Assets/Sprites/Cassius/Walk.png) andando pelo ciclo.
@@ -8,7 +8,7 @@ dentro de <img>.
 
 Uso (de qualquer pasta):
     python Documentations/media/_build/make_gameloop.py
-Requer Pillow. Saída: Documentations/media/gameloop-{pt,en}-{dark,light}.svg
+Requer Pillow. Saída: Documentations/media/gameloop-{pt,en}.svg
 """
 import random
 import re
@@ -41,12 +41,7 @@ THEMES = {
     "dark": dict(
         bg="#081014", title="#d6ae90", sub="#b9a89b", frame="#d6ae90", badge="#0d1a20",
         active="#c0607a", num="#d6ae90", num_on="#ffffff", box_fill="#14090f",
-        box_line="#c0607a", retry="#c0607a", stars=True,
-    ),
-    "light": dict(
-        bg="#efe2d3", title="#3a2024", sub="#5f4a47", frame="#7a4a3a", badge="#f8efe5",
-        active="#b8506c", num="#3a2024", num_on="#ffffff", box_fill="#f8e3e3",
-        box_line="#b8506c", retry="#a8405c", stars=False,
+        box_line="#c0607a", retry="#c0607a",
     ),
 }
 
@@ -224,6 +219,77 @@ def ladder(x, y0, y1):
     return f'<path fill="{LADDER}" d="{"".join(d)}"/>'
 
 
+
+# ---------------------------------------------------------------- fundo de espaço
+def _disc(cx, cy, r, cell, colors_fn):
+    """Disco em blocos de `cell` px; colors_fn(dx, dy, nx, ny) devolve a cor (ou None) de cada bloco."""
+    by_color = {}
+    n = int(r // cell) + 1
+    for gy in range(-n, n + 1):
+        for gx in range(-n, n + 1):
+            x, y = gx * cell, gy * cell
+            if (x + cell / 2) ** 2 + (y + cell / 2) ** 2 > r * r:
+                continue
+            col = colors_fn(gx, gy, x / r, y / r)
+            if col:
+                by_color.setdefault(col, []).append(f"M{cx + x} {cy + y}h{cell}v{cell}h-{cell}z")
+    return "".join(f'<path fill="{c}" d="{"".join(d)}"/>' for c, d in by_color.items())
+
+
+def space(keep_out):
+    """Fundo da arte de abertura: nebulosa pontilhada, lua escura, planeta rosa e estrelas piscando."""
+    rnd = random.Random(11)
+    out = [
+        # nebulosa: faixa diagonal em xadrez (pontilhado) com um núcleo mais sólido
+        '<defs><pattern id="dither" width="8" height="8" patternUnits="userSpaceOnUse">'
+        '<path fill="#2a2228" d="M0 0h4v4h-4zM4 4h4v4h-4z"/></pattern>'
+        '<pattern id="dither2" width="8" height="8" patternUnits="userSpaceOnUse">'
+        '<path fill="#3a2f36" d="M0 0h4v4h-4zM4 4h4v4h-4z"/></pattern></defs>',
+        '<path fill="url(#dither)" opacity=".55" d="M330 0H760L560 760H100Z"/>',
+        '<path fill="url(#dither2)" opacity=".55" d="M470 0H640L440 760H290Z"/>',
+        '<path fill="#1a1419" opacity=".5" d="M520 0H590L400 760H340Z"/>',
+    ]
+    # lua escura à esquerda (cortada pela borda), com crateras
+    def moon(gx, gy, nx, ny):
+        if (gx * 7 + gy * 13) % 11 == 0 or (gx + gy * 5) % 17 == 0:
+            return "#0b1519"
+        return "#14232a" if nx + ny < 0.2 else "#101d23"
+    out.append(_disc(18, 440, 96, 6, moon))
+    # planeta rosa (cores da arte de abertura), mais apagado para não competir com o texto
+    def planet(gx, gy, nx, ny):
+        shade = nx * -0.6 + ny * -0.8              # luz vinda do alto à esquerda
+        n = (gx * 31 + gy * 17 + (gx * gy) % 7) % 9
+        if n == 0:
+            return "#3a1a2a"
+        if n in (1, 2):
+            return "#a8506c" if shade > 0 else "#6a2f45"
+        return "#c0607a" if shade > 0.35 else ("#8a3f58" if shade > -0.2 else "#5a2a3c")
+    out.append(f'<g opacity=".55">{_disc(815, 450, 86, 6, planet)}</g>')
+    # estrelas: três grupos que piscam em ritmos diferentes
+    groups = {0: [], 1: [], 2: []}
+    colors = ["#d6ae90", "#c0607a", "#8a6a9a", "#d6ae90"]
+    tries = 0
+    count = 0
+    while count < 70 and tries < 4000:
+        tries += 1
+        sx, sy = rnd.randrange(8, W - 8, 4), rnd.randrange(8, H - 8, 4)
+        if any(a <= sx <= a + w and b <= sy <= b + h for a, b, w, h in keep_out):
+            continue
+        big = rnd.random() < 0.2
+        d = f"M{sx} {sy}h4v4h-4z"
+        if big:                                    # estrela em cruz
+            d = f"M{sx} {sy - 4}h4v4h4v4h-4v4h-4v-4h-4v-4h4z"
+        groups[count % 3].append((colors[rnd.randrange(len(colors))], d))
+        count += 1
+    for gi, items in groups.items():
+        by_color = {}
+        for col, d in items:
+            by_color.setdefault(col, []).append(d)
+        paths = "".join(f'<path fill="{c}" d="{"".join(d)}"/>' for c, d in by_color.items())
+        out.append(f'<g class="tw tw{gi}">{paths}</g>')
+    return "".join(out)
+
+
 # ---------------------------------------------------------------- sprite do Cassius
 def load_frames():
     """Lê os 12 quadros de caminhada (cortes definidos no .meta) e devolve retângulos por cor."""
@@ -345,20 +411,17 @@ def build(lang, theme, frames, weapon):
         f'role="img" aria-labelledby="ttl desc" shape-rendering="crispEdges">',
         f'<title id="ttl">{tx["title"]}</title><desc id="desc">{tx["desc"]}</desc>',
         "<style>.march{animation:march 1.2s linear infinite}@keyframes march{to{stroke-dashoffset:-12}}"
-        "@media (prefers-reduced-motion:reduce){.march{animation:none}}</style>",
+        ".tw{animation:tw 3.2s steps(1) infinite}.tw1{animation-duration:4.4s;animation-delay:-1.1s}"
+        ".tw2{animation-duration:5.6s;animation-delay:-2.7s}@keyframes tw{0%{opacity:1}50%{opacity:.25}75%{opacity:.7}}"
+        "@media (prefers-reduced-motion:reduce){.march,.tw{animation:none}}</style>",
         "<defs>" + "".join(frame_group(f"w{i}", *fr) for i, fr in enumerate(frames)) + weapon + "</defs>",
         f'<rect width="{W}" height="{H}" fill="{c["bg"]}"/>',
     ]
 
-    # estrelas (só no escuro), longe dos textos e do desenho
-    if c["stars"]:
-        keep_out = [(0, 0, W, 230), (0, 590, W, 170), (110, 250, 880, 340)]
-        rnd, stars = random.Random(7), []
-        while len(stars) < 30:
-            sx, sy = rnd.randrange(8, W - 8, 4), rnd.randrange(8, H - 8, 4)
-            if not any(a <= sx <= a + w and b <= sy <= b + h for a, b, w, h in keep_out):
-                stars.append(f"M{sx} {sy}h4v4h-4z")
-        out.append(f'<path fill="#d6ae90" opacity=".35" d="{"".join(stars)}"/>')
+    # fundo de espaço (estrelas fora de textos, caixa, escadas e planeta)
+    keep_out = [(100, 12, 900, 150), (100, 600, 900, 150), (385, 315, 330, 120), (250, 355, 140, 70),
+                (120, 270, 60, 330), (920, 270, 60, 330), (715, 345, 200, 200)]
+    out.append(space(keep_out))
 
     # escadas (atrás do chão) e chão
     out.append(ladder(LADDER_R, YT, YB))
@@ -448,7 +511,7 @@ def main():
     weapon = load_weapon()
     for lang in TEXT:
         for theme in THEMES:
-            p = MEDIA / f"gameloop-{lang}-{theme}.svg"
+            p = MEDIA / f"gameloop-{lang}.svg"
             p.write_text(build(lang, theme, frames, weapon), encoding="utf-8")
             print(p.relative_to(ROOT), p.stat().st_size, "bytes")
 

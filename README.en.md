@@ -94,10 +94,7 @@ In each area, Cassius **explores** the scenery, **reads** the lines and descript
 
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Documentations/media/gameloop-en-dark.svg">
-  <img src="Documentations/media/gameloop-en-light.svg" alt="Game loop: explore the area, read the scenery, levitate objects, solve puzzles, avoid hazards and move on to the next area. If Cassius dies, he goes back to the last checkpoint." width="100%">
-</picture>
+<img src="Documentations/media/gameloop-en.svg" alt="Game loop: explore the area, read the scenery, levitate objects, solve puzzles, avoid hazards and move on to the next area. If Cassius dies, he goes back to the last checkpoint." width="100%">
 
 </div>
 

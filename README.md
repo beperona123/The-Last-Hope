@@ -94,10 +94,7 @@ Em cada área, Cassius **explora** o cenário, **lê** as falas e descrições q
 
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Documentations/media/gameloop-pt-dark.svg">
-  <img src="Documentations/media/gameloop-pt-light.svg" alt="Ciclo do jogo: explorar a área, ler o cenário, levitar objetos, resolver quebra-cabeças, evitar perigos e avançar para a próxima área. Se Cassius morre, volta ao último checkpoint." width="100%">
-</picture>
+<img src="Documentations/media/gameloop-pt.svg" alt="Ciclo do jogo: explorar a área, ler o cenário, levitar objetos, resolver quebra-cabeças, evitar perigos e avançar para a próxima área. Se Cassius morre, volta ao último checkpoint." width="100%">
 
 </div>
 
