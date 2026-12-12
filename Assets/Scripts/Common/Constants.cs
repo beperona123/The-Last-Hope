@@ -1,4 +1,4 @@
-﻿namespace TheLastHope
+namespace TheLastHope
 {
     public static class Tags
     {
