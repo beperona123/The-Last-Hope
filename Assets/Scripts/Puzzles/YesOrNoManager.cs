@@ -50,7 +50,7 @@ public class YesOrNoManager : MonoBehaviour {
 		sentencesAfterYes.Clear();
 		sentencesAfterNo.Clear();
 		GameObject.Find("Player").GetComponent<CharacterControl>().talking = true;
-		if(PlayerPrefs.GetString("language", "Portuguese") == "Portuguese")
+		if(PlayerPrefs.GetString(PrefsKeys.Language, Languages.Portuguese) == Languages.Portuguese)
 		{
 			initialAfterYesCount = yesOrNo.portugueseSentencesAfterYes.Length;
 			initialAfterNoCount = yesOrNo.portugueseSentencesAfterNo.Length;

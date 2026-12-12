@@ -13,7 +13,7 @@ public class LavaClimb : MonoBehaviour
 	
 	void OnTriggerEnter2D (Collider2D other)
 	{
-		if (other.gameObject.tag == "Player")
+		if (other.gameObject.CompareTag(Tags.Player))
 		{
 			lavaClimbAnim.SetTrigger("lavaUp");
 		}

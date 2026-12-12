@@ -13,8 +13,8 @@ public class VolumeController : MonoBehaviour {
 	{
 		fX =this.gameObject.transform.GetChild(0).GetComponent<Slider>();
 		sT =this.gameObject.transform.GetChild(1).GetComponent<Slider>();
-		fX.value = PlayerPrefs.GetFloat("fXVolume", 1);
-		sT.value = PlayerPrefs.GetFloat("sTVolume", 1);
+		fX.value = PlayerPrefs.GetFloat(PrefsKeys.EffectsVolume, 1);
+		sT.value = PlayerPrefs.GetFloat(PrefsKeys.SoundtrackVolume, 1);
 	}
 	
 	public void OnEffectsVolumeChange()

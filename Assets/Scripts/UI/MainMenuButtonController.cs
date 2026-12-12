@@ -14,17 +14,17 @@ public class MainMenuButtonController : MonoBehaviour
 
     public void StartGame()
     {
-        SceneManager.LoadScene("FaseTutorial");
+        SceneManager.LoadScene(Scenes.Tutorial);
     }
 
     public void LoadLevel()
     {
-        SceneManager.LoadScene("Load");
+        SceneManager.LoadScene(Scenes.Load);
     }
 
     public void LoadConfigScreen()
     {
-        SceneManager.LoadScene("Opcoes");
+        SceneManager.LoadScene(Scenes.Options);
     }
 
     public void ExitGameWindow()

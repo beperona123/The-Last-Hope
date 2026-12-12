@@ -11,12 +11,12 @@ public class Volume : MonoBehaviour
 	public static void OnFXVolumeChange(float effectVolume)
 	{
 		fXVolume = effectVolume;
-		PlayerPrefs.SetFloat("fXVolume",fXVolume);
+		PlayerPrefs.SetFloat(PrefsKeys.EffectsVolume,fXVolume);
 	}
 	public static void OnSTVolumeChange(float SoundtrackVolume)
 	{
 		sTVolume = SoundtrackVolume;
-		PlayerPrefs.SetFloat("sTVolume",sTVolume);
+		PlayerPrefs.SetFloat(PrefsKeys.SoundtrackVolume,sTVolume);
 	}
 	
 }

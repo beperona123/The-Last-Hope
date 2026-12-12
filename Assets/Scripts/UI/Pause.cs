@@ -62,7 +62,7 @@ public class Pause : MonoBehaviour
 
     public void VoltarMenu()
     {
-        SceneManager.LoadScene("MainMenu");
+        SceneManager.LoadScene(Scenes.MainMenu);
     }
 }
 }
