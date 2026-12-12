@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using System.Linq;
 using TheLastHope.Items;
 using TheLastHope.Puzzles;
 using TheLastHope.Save;

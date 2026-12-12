@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using TheLastHope.Dialogues;
 using TheLastHope.Items;
