@@ -14,8 +14,12 @@ public class Inventory : MonoBehaviour
    private GameObject inventoryUI;
    private GameObject inGameUI;
 
+   private Pause pause;
+   private CharacterControl player;
    void Start()
    {
+       pause = FindAnyObjectByType<Pause>();
+       player = FindAnyObjectByType<CharacterControl>();
       inventoryUI = GameObject.Find("Inventory");
       inGameUI = GameObject.Find("In-Game");
       inventoryUI.SetActive(false);
@@ -25,7 +29,7 @@ public class Inventory : MonoBehaviour
 
    void Update()
    {
-      if(!FindObjectOfType<Pause>().gamePaused && Input.GetKeyDown(KeyCode.I) && !inventoryOpen && !FindObjectOfType<CharacterControl>().talking)
+      if(!pause.gamePaused && Input.GetKeyDown(KeyCode.I) && !inventoryOpen && !player.talking)
       {
          OpenInventory();
       }
@@ -67,14 +71,14 @@ public class Inventory : MonoBehaviour
       inGameUI.SetActive(false);
       RefreshSlots();
       inventoryOpen = true;
-      FindObjectOfType<CharacterControl>().talking = true;
+      player.talking = true;
    }
    public void CloseInventory()
    {
       inventoryUI.SetActive(false);
       inGameUI.SetActive(true);
       inventoryOpen = false;
-      FindObjectOfType<CharacterControl>().talking = false;
+      player.talking = false;
    }
    public void RemoveItem(string name)
    {

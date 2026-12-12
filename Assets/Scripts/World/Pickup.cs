@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using TheLastHope.Dialogues;
 using TheLastHope.Items;
 using TheLastHope.Player;
@@ -28,11 +28,11 @@ public class Pickup : MonoBehaviour
             if(Input.GetKeyDown(KeyCode.E))
             {
                 eIconAnim.SetTrigger("triggered");
-                FindObjectOfType<CharacterControl>().AddItem(this.gameObject.name);
+                FindAnyObjectByType<CharacterControl>().AddItem(this.gameObject.name);
                 GetItem();
                  if(this.gameObject.name == "Time Capsule 1")
                 {
-                    FindObjectOfType<DialogueManager>().StartDialogue(dialogue);
+                    FindAnyObjectByType<DialogueManager>().StartDialogue(dialogue);
                 }
             }
         }

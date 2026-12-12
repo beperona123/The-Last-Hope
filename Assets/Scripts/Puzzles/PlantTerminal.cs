@@ -18,8 +18,16 @@ public class PlantTerminal : MonoBehaviour {
 	private bool isInsideTerminal;
 	private bool keyInTerminal;
 	public bool playerHasKey;
+	private CharacterControl player;
+	private YesOrNoManager yesOrNoManager;
+	private PasswordManager passwordManager;
+	private DialogueManager dialogueManager;
 	void Start()
 	{
+		player = FindAnyObjectByType<CharacterControl>();
+		yesOrNoManager = FindAnyObjectByType<YesOrNoManager>();
+		passwordManager = FindAnyObjectByType<PasswordManager>();
+		dialogueManager = FindAnyObjectByType<DialogueManager>();
 		audioSource = GetComponent<AudioSource>();
 		eIcon = GameObject.Find("Player").transform.GetChild(1).gameObject;
 		terminalAnim = GetComponent<Animator>();
@@ -28,24 +36,24 @@ public class PlantTerminal : MonoBehaviour {
 	}
 	public void TriggerTerminalDialogueWithoutKey ()
 	{
-		FindObjectOfType<DialogueManager>().StartDialogue(dialogueWithoutKey);
+		dialogueManager.StartDialogue(dialogueWithoutKey);
 	}
 	public void TriggerTerminalDialogueWhenComplete ()
 	{
-		FindObjectOfType<DialogueManager>().StartDialogue(dialogueWhenComplete);
+		dialogueManager.StartDialogue(dialogueWhenComplete);
 	}
 	public void TriggerTerminalChoice()
 	{
-		FindObjectOfType<YesOrNoManager>().StartYesOrNo(yesOrNoText);
+		yesOrNoManager.StartYesOrNo(yesOrNoText);
 	}
 	public void TriggerTerminalPassword()
 	{
-		FindObjectOfType<PasswordManager>().StartPassword(password);
+		passwordManager.StartPassword(password);
 	}
 	void Update () 
 	{
 		audioSource.volume = PlayerPrefs.GetFloat(PrefsKeys.EffectsVolume, 1);
-		if(FindObjectOfType<CharacterControl>().HasItem("Key"))
+		if(player.HasItem("Key"))
 		{
 			playerHasKey = true;
 		}
@@ -56,9 +64,9 @@ public class PlantTerminal : MonoBehaviour {
 		if(isInsideTerminal)
 		{
 			eIcon.SetActive(true);
-			if(FindObjectOfType<YesOrNoManager>().isInYesOrNo && FindObjectOfType<YesOrNoManager>().yes == true && FindObjectOfType<YesOrNoManager>().no == false && playerHasKey && !keyInTerminal)
+			if(yesOrNoManager.isInYesOrNo && yesOrNoManager.yes == true && yesOrNoManager.no == false && playerHasKey && !keyInTerminal)
 			{
-				FindObjectOfType<CharacterControl>().RemoveItem("Key");
+				player.RemoveItem("Key");
 				terminalAnim.SetBool("keyInside",true);
 				terminalAnim.SetBool("passwordCorrect",false);
 				keyInTerminal = true;
@@ -66,14 +74,14 @@ public class PlantTerminal : MonoBehaviour {
 			}
 			else
 			{
-				if(FindObjectOfType<PasswordManager>().passwording && FindObjectOfType<PasswordManager>().rightPassword && keyInTerminal)
+				if(passwordManager.passwording && passwordManager.rightPassword && keyInTerminal)
 				{
 					terminalAnim.SetBool("passwordCorrect",true);
 					Destroy(GameObject.Find("Water"));
 					audioSource.Stop();
 				}
 			}
-			if(Input.GetKeyDown(KeyCode.E) && !FindObjectOfType<CharacterControl>().talking)
+			if(Input.GetKeyDown(KeyCode.E) && !player.talking)
 			{
 				eIconAnim.SetTrigger("triggered");
 				if(!playerHasKey && !keyInTerminal)

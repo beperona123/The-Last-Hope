@@ -6,11 +6,6 @@ namespace TheLastHope.UI
 {
 public class MainMenuButtonController : MonoBehaviour
 {
-    private GameObject _startButtonObj;
-    private GameObject _continueButtonObj;
-    private GameObject _optionsButtonObj;
-    private GameObject _loadButtonObj;
-    private GameObject _quitButtonObj;
 
     public void StartGame()
     {

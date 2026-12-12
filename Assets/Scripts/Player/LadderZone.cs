@@ -13,7 +13,7 @@ public class LadderZone : MonoBehaviour
 	public bool onLadder;
 	void Start () 
 	{
-		playerScript = FindObjectOfType<CharacterControl>();
+		playerScript = FindAnyObjectByType<CharacterControl>();
 		if(this.transform.GetChild(0).GetComponent<BoxCollider2D>() != null)
 		{
 			topBoxCol = this.transform.GetChild(0).GetComponent<BoxCollider2D>();

@@ -12,8 +12,12 @@ public class Pause : MonoBehaviour
     private GameObject pauseMenuUI;
     private GameObject inGameUI;
 
+    private Inventory inventory;
+    private CharacterControl player;
     void Start()
     {
+        inventory = FindAnyObjectByType<Inventory>();
+        player = FindAnyObjectByType<CharacterControl>();
         pauseMenuUI = GameObject.Find("PauseMenu");
         inGameUI = GameObject.Find("In-Game");
         pauseMenuUI.SetActive(false);
@@ -33,7 +37,7 @@ public class Pause : MonoBehaviour
             }
             else
             {
-                if(!FindObjectOfType<Inventory>().inventoryOpen)
+                if(!inventory.inventoryOpen)
                 {
                     Paused();
                 }
@@ -47,7 +51,7 @@ public class Pause : MonoBehaviour
         pauseMenuUI.SetActive(false);
         inGameUI.SetActive(true);
         gamePaused = false;
-        FindObjectOfType<CharacterControl>().talking = false;
+        player.talking = false;
         
     }
 
@@ -56,7 +60,7 @@ public class Pause : MonoBehaviour
         pauseMenuUI.SetActive(true);
         inGameUI.SetActive(false);
         gamePaused = true;
-        FindObjectOfType<CharacterControl>().talking = true;
+        player.talking = true;
         
     }
 
