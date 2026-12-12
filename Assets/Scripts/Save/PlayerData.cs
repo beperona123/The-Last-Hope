@@ -1,18 +1,18 @@
-﻿using System.Collections;
+using System.Collections;
 using UnityEngine;
 using TheLastHope.Player;
 
 namespace TheLastHope.Save
 {
-[System.Serializable]
+    [System.Serializable]
 
-public class PlayerData
-{
-	public string lastCheckpoint;
-	public PlayerData(CharacterControl characterControl)
-	{
-		lastCheckpoint = characterControl.lastCheckpoint;
-	}
-	
-}
+    public class PlayerData
+    {
+        public string lastCheckpoint;
+        public PlayerData(CharacterControl characterControl)
+        {
+            lastCheckpoint = characterControl.lastCheckpoint;
+        }
+
+    }
 }

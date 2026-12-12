@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TheLastHope.Items;
@@ -6,67 +6,67 @@ using TheLastHope.Player;
 
 namespace TheLastHope.UI
 {
-public class Pause : MonoBehaviour
-{
-    public  bool gamePaused = false;
-    private GameObject pauseMenuUI;
-    private GameObject inGameUI;
-
-    private Inventory inventory;
-    private CharacterControl player;
-    void Start()
+    public class Pause : MonoBehaviour
     {
-        inventory = FindAnyObjectByType<Inventory>();
-        player = FindAnyObjectByType<CharacterControl>();
-        pauseMenuUI = GameObject.Find("PauseMenu");
-        inGameUI = GameObject.Find("In-Game");
-        pauseMenuUI.SetActive(false);
-        inGameUI.SetActive(true);
-        gamePaused = false;
+        public bool gamePaused = false;
+        private GameObject pauseMenuUI;
+        private GameObject inGameUI;
 
-    }
-    
-    
-    void Update()
-    {
-        if(Input.GetKeyDown(KeyCode.Escape))
+        private Inventory inventory;
+        private CharacterControl player;
+        void Start()
         {
-            if(gamePaused)
+            inventory = FindAnyObjectByType<Inventory>();
+            player = FindAnyObjectByType<CharacterControl>();
+            pauseMenuUI = GameObject.Find("PauseMenu");
+            inGameUI = GameObject.Find("In-Game");
+            pauseMenuUI.SetActive(false);
+            inGameUI.SetActive(true);
+            gamePaused = false;
+
+        }
+
+
+        void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.Escape))
             {
-                Resume();
-            }
-            else
-            {
-                if(!inventory.inventoryOpen)
+                if (gamePaused)
                 {
-                    Paused();
+                    Resume();
                 }
-                
+                else
+                {
+                    if (!inventory.inventoryOpen)
+                    {
+                        Paused();
+                    }
+
+                }
             }
         }
-    }
 
-    public void Resume()
-    {
-        pauseMenuUI.SetActive(false);
-        inGameUI.SetActive(true);
-        gamePaused = false;
-        player.talking = false;
-        
-    }
+        public void Resume()
+        {
+            pauseMenuUI.SetActive(false);
+            inGameUI.SetActive(true);
+            gamePaused = false;
+            player.talking = false;
 
-    public void Paused()
-    {
-        pauseMenuUI.SetActive(true);
-        inGameUI.SetActive(false);
-        gamePaused = true;
-        player.talking = true;
-        
-    }
+        }
 
-    public void VoltarMenu()
-    {
-        SceneManager.LoadScene(Scenes.MainMenu);
+        public void Paused()
+        {
+            pauseMenuUI.SetActive(true);
+            inGameUI.SetActive(false);
+            gamePaused = true;
+            player.talking = true;
+
+        }
+
+        public void VoltarMenu()
+        {
+            SceneManager.LoadScene(Scenes.MainMenu);
+        }
     }
-}
 }

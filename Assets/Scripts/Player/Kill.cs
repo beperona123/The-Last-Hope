@@ -1,18 +1,18 @@
-﻿using System.Collections;
+using System.Collections;
 using UnityEngine;
 
 namespace TheLastHope.Player
 {
-public class Kill : MonoBehaviour
-{
-
-    void OnCollisionEnter2D(Collision2D col)
+    public class Kill : MonoBehaviour
     {
-        
-        if (col.transform.CompareTag(Tags.ObjMover))
+
+        void OnCollisionEnter2D(Collision2D col)
         {
-            Destroy(col.gameObject);
+
+            if (col.transform.CompareTag(Tags.ObjMover))
+            {
+                Destroy(col.gameObject);
+            }
         }
     }
-}
 }
