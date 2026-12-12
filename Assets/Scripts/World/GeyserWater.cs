@@ -6,7 +6,6 @@ namespace TheLastHope.World
 public class GeyserWater : MonoBehaviour 
 {
 
-	// Use this for initialization
 	private SpriteRenderer geyserSprite;
 	private Animator geyserAnim;
 	private BoxCollider2D geyserBoxCol;
@@ -27,7 +26,6 @@ public class GeyserWater : MonoBehaviour
 		geyserColTop.enabled = false;
 	}
 	
-	// Update is called once per frame
 	void Update ()
 	{	
 		this.transform.GetChild(1).position = new Vector2(this.transform.position.x,this.transform.position.y + geyserBoxCol.size.y + 0.15f);

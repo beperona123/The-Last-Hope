@@ -78,7 +78,6 @@ public class CharacterControl : MonoBehaviour
     private List<string> itemDeInventario = new List<string>();
 
 
-    // Use this for initialization
     void Start()
     {
         deathScreen = GameObject.Find("GameOver");
@@ -471,7 +470,7 @@ public class CharacterControl : MonoBehaviour
 
     }
 
-    public void Movement()  //Cuida da movimentação de andar do personagem.
+    public void Movement()
     {
         if(isClimbingLadder)
         {
