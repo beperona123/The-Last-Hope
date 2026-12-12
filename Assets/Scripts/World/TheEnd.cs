@@ -34,10 +34,10 @@ public class TheEnd : MonoBehaviour {
 	}
 	public IEnumerator TriggerVideo()
 	{
-		Level1Theme theme = FindAnyObjectByType<Level1Theme>();
+		MusicTheme theme = FindAnyObjectByType<MusicTheme>();
 		if (theme != null)
 		{
-			theme.audioSource.Stop();
+			theme.Stop();
 		}
 		FindAnyObjectByType<CharacterControl>().talking = true;
 		videoAnim.SetBool("videoUp", true);
