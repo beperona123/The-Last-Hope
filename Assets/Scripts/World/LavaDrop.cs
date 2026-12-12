@@ -22,7 +22,6 @@ public class LavaDrop : MonoBehaviour {
 		dropSprite.enabled = false;
 	}
 	
-	// Update is called once per frame
 	void Update () 
 	{
 		UpdateDropAnimClipTimes();

@@ -6,7 +6,7 @@ using TheLastHope.Player;
 namespace TheLastHope.Puzzles
 {
 [RequireComponent(typeof(Rigidbody2D))]
-public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
+public class MouseDrag : MonoBehaviour
 {
     private Vector3 finalPos;
     private Vector3 directionToFinalPos;

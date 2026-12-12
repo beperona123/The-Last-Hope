@@ -27,7 +27,6 @@ public class ValveController : MonoBehaviour {
 
 	}
 	
-	// Update is called once per frame
 	void Update () 
 	{
 		if(valve1Anim.GetBool("leftTurn") && valve2Anim.GetBool("leftTurn") && valve3Anim.GetBool("rightTurn") && valve4Anim.GetBool("leftTurn") && valve5Anim.GetBool("rightTurn") && valve6Anim.GetBool("leftTurn"))
