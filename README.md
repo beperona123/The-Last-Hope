@@ -12,7 +12,7 @@
 ![Gênero](https://img.shields.io/badge/g%C3%AAnero-plataforma%202D-c0607a?style=flat-square&labelColor=081014)
 ![Jogadores](https://img.shields.io/badge/jogadores-1-c0607a?style=flat-square&labelColor=081014)
 
-[**Baixar o jogo**](https://github.com/beperona123/The-Last-Hope/releases) · [Arquitetura](#arquitetura) · [Decisões técnicas](#decisões-técnicas) · [Documentação](#documentação)
+[**Baixar o jogo**](https://github.com/beperona123/The-Last-Hope/releases) · [Arquitetura](#arquitetura) · [Levitação](#levitação-por-física) · [Melhorias](#melhorias-do-projeto) · [Documentação](#documentação)
 
 </div>
 
@@ -23,7 +23,8 @@
 - [Principais sistemas](#principais-sistemas)
 - [Como jogar](#como-jogar)
 - [Arquitetura](#arquitetura)
-- [Decisões técnicas](#decisões-técnicas)
+- [Levitação por física](#levitação-por-física)
+- [Melhorias do projeto](#melhorias-do-projeto)
 - [Abrir o projeto na Unity](#abrir-o-projeto-na-unity)
 - [Documentação](#documentação)
 - [Licença](#licença)
@@ -57,8 +58,8 @@ Foi o trabalho de conclusão de curso (TCC) de Tecnologia em Jogos Digitais na F
   - válvulas que abrem passagem quando giradas na combinação certa
   - terminal da usina que destrava portas emperradas e caixas de metal
 - **Diálogos:** texto digitado com retrato de quem fala, fila de falas e textos nos dois idiomas.
-- **Inventário e itens:** coleta de itens, descrição de cada um e itens que liberam portas e quebra-cabeças.
-- **Checkpoints e progresso salvo:** o jogo grava a última área alcançada e os botões Continuar e Carregar voltam a ela.
+- **Inventário e itens:** coleta de itens com `E`, descrição de cada um e itens que liberam portas e quebra-cabeças da mesma área. O inventário não é salvo: começa vazio em cada área.
+- **Checkpoints e progresso salvo:** o jogo grava só o nome da última área alcançada, e os botões Continuar e Carregar voltam a ela.
 - **Menus e idioma:** menu principal, pausa, opções de idioma e volume, créditos e tela de como jogar.
 - **Áudio:** música que continua entre as áreas e volume ajustável.
 - **Perigos do cenário:** gêiseres temporizados, gotas de lava, lava que sobe e rochas de magma lançadas quando o jogador passa por um ponto.
@@ -81,7 +82,7 @@ Baixe a versão mais recente na página de [**Releases**](https://github.com/bep
 | Inventário | `I` |
 | Pausa | `Esc` |
 
-Cassius olha na direção do cursor, então mire com o mouse enquanto anda.
+A arma gravitacional de Cassius gira para o cursor, então mire com o mouse enquanto anda.
 
 ## Arquitetura
 
@@ -100,7 +101,7 @@ Em cada área, Cassius **explora** o cenário, **lê** as falas e descrições q
 
 </div>
 
-Se Cassius morre (queda de grande altura, lava ou outro obstáculo mortal), aparece a tela de fim de jogo, com a opção de voltar ao último checkpoint salvo ou ao menu principal. O jogo guarda só o nome da área, então a área volta a ser carregada do começo.
+Se Cassius morre (queda de grande altura, lava ou outro obstáculo mortal), aparece a tela de fim de jogo, com a opção de voltar ao último checkpoint salvo ou ao menu principal. O jogo guarda só o nome da área, então a área volta a ser carregada do começo, com os itens de volta no cenário e o inventário vazio.
 
 ### Como os sistemas conversam
 
@@ -128,15 +129,26 @@ flowchart LR
     Menus -->|"Continuar"| Save
 ```
 
-## Decisões técnicas
+## Levitação por física
 
-- **Progresso por área:** o jogo grava a última área alcançada em um arquivo de texto, e Continuar e Carregar usam esse mesmo registro; um save antigo em formato incompatível é tratado como "sem save" em vez de travar o jogo.
-- **Quebra-cabeças ligados no editor:** botões e gatilhos chamam as ações por eventos configurados na Unity, então conectar um botão a uma ação não exige mexer no código.
-- **Levitação por física:** o objeto segue o mouse pela sua velocidade, não por teletransporte, e por isso continua colidindo com o cenário.
-- **Rampas sem travar:** Cassius acompanha o chão em vez de atrasar as animações, o que corrigiu o andar ao sair de rampas.
-- **Rotinas protegidas contra repetição:** as rotinas de morte e de vídeo não disparam duas vezes e os botões do inventário são ligados uma única vez.
-- **Código por tema:** os scripts passaram de uma pasta única para pastas e namespaces por domínio, movidos junto com seus arquivos `.meta`, então nenhuma cena ou prefab perdeu referência.
-- **Atualização de engine com histórico:** o projeto foi da Unity 2018.4.5f1 para a 6000.7.0f1, e o estado original do TCC continua na tag [`v1.0-tcc-2018.4.5f1`](https://github.com/beperona123/The-Last-Hope/tree/v1.0-tcc-2018.4.5f1).
+A levitação usa a física da Unity em vez de mover o objeto direto para o cursor:
+
+- **Velocidade proporcional à distância:** a cada quadro o objeto recebe uma velocidade igual à distância até o cursor vezes 2. Longe do cursor ele acelera, perto dele desacelera, e o movimento fica suave, sem teleporte.
+- **Colisão preservada:** como quem move o objeto é o motor de física, ele continua batendo no cenário e em outros objetos.
+- **Rotação sob controle:** enquanto levita, o objeto não gira sozinho; só gira em passos de 5° pela roda do mouse. Ao soltar, a velocidade é zerada e ele volta a obedecer à física normal.
+- **Mira suave:** a arma gravitacional de Cassius gira até o cursor por interpolação, em vez de saltar de uma posição para outra.
+- **Regras para não quebrar os quebra-cabeças:** só se levita com Cassius em chão firme e fora de diálogos. Um objeto em que Cassius está em pé não pode ser levitado (cada objeto lança 50 raios curtos para saber o que há em cima e nos lados). E um objeto pesado e rápido que atinge Cassius o mata; o limite de velocidade depende da massa do objeto.
+- **Feedback visual:** o objeto levitando fica azulado e o cursor some até soltá-lo.
+
+## Melhorias do projeto
+
+Mudanças feitas depois do TCC, registradas em pull requests no repositório:
+
+- **Atualização da engine, com histórico:** o projeto foi da Unity 2018.4.5f1 para a 6000.7.0f1, e o estado original do TCC continua na tag [`v1.0-tcc-2018.4.5f1`](https://github.com/beperona123/The-Last-Hope/tree/v1.0-tcc-2018.4.5f1).
+- **Código organizado por tema:** os scripts passaram de uma pasta única para pastas e namespaces por domínio, movidos junto com seus arquivos `.meta`, então nenhuma cena ou prefab perdeu referência.
+- **Progresso salvo em JSON:** o save antigo era binário (`BinaryFormatter`); agora é um arquivo de texto legível, e um save antigo incompatível é tratado como "sem save" em vez de travar o jogo.
+- **Correções de estabilidade:** as rotinas de morte e de vídeo não disparam duas vezes, os botões do inventário são ligados uma única vez, as cenas e as configurações de build apontam para as telas corretas e scripts sem uso foram removidos.
+- **Repositório limpo:** licença adicionada, pasta do editor fora do versionamento, sprites antigos e logs de depuração removidos.
 
 ## Abrir o projeto na Unity
 
