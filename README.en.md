@@ -2,133 +2,168 @@
 
 ![The Last Hope](Documentations/media/banner.png)
 
-**A 2D pixel-art platformer: a scientist, an extinct planet and telekinesis puzzles.**
+**A 2D pixel-art platformer: a scientist, an extinct planet and levitation puzzles.**
 
 [Português](README.md) | **English**
 
 ![Unity](https://img.shields.io/badge/Unity-6000.7.0f1-d6ae90?style=flat-square&logo=unity&logoColor=d6ae90&labelColor=081014)
 ![C#](https://img.shields.io/badge/C%23-language-d6ae90?style=flat-square&logo=csharp&logoColor=d6ae90&labelColor=081014)
-![Genre](https://img.shields.io/badge/genre-2D%20platformer-c0607a?style=flat-square&labelColor=081014)
 ![Platform](https://img.shields.io/badge/platform-Windows-d6ae90?style=flat-square&labelColor=081014)
-![Team](https://img.shields.io/badge/team-4%20people-c0607a?style=flat-square&labelColor=081014)
+![Genre](https://img.shields.io/badge/genre-2D%20platformer-c0607a?style=flat-square&labelColor=081014)
+![Players](https://img.shields.io/badge/players-1-c0607a?style=flat-square&labelColor=081014)
 
-[**Download the game**](https://github.com/beperona123/The-Last-Hope/releases) · [Documentation](#documentation) · [Open in Unity](#open-the-project-in-unity)
+[**Download the game**](https://github.com/beperona123/The-Last-Hope/releases) · [Architecture](#architecture) · [Technical decisions](#technical-decisions) · [Documentation](#documentation)
 
 </div>
 
 ## Table of contents
 
 - [About the game](#about-the-game)
-- [Demo](#demo)
+- [Gallery](#gallery)
 - [Main systems](#main-systems)
 - [How to play](#how-to-play)
-- [Architecture and technical decisions](#architecture-and-technical-decisions)
+- [Architecture](#architecture)
+- [Technical decisions](#technical-decisions)
 - [Open the project in Unity](#open-the-project-in-unity)
 - [Documentation](#documentation)
+- [License](#license)
 - [Team and credits](#team-and-credits)
 
 ## About the game
 
-**The Last Hope** is a 2D platform game for PC made with Unity and C#. You play Cassius, a scientist from another planet who explores Domum, a post-apocalyptic world whose inhabitants were wiped out, to find out what happened. Along the way he faces puzzles, traps and natural disasters.
+**The Last Hope** is a single-player 2D platformer made with Unity and C#, available in **Portuguese and English**. You play Cassius, a scientist from another planet who explores Domum, a post-apocalyptic world whose inhabitants were wiped out, to find out what happened. Along the way he faces puzzles, traps and natural disasters.
 
-The game links the reckless exploitation of natural resources to the environmental disasters that destroyed the planet, and highlights the importance of conservation and sustainable use of nature. It is available in **Portuguese and English**.
+The game links the reckless exploitation of natural resources to the environmental disasters that destroyed the planet, and highlights the importance of conservation and sustainable use of nature.
 
-It was the final project (TCC) of the Digital Games technology degree at Faculdade Impacta de Tecnologia (2019), developed by a team of four.
+It was the final project (TCC) of the Digital Games technology degree at Faculdade Impacta de Tecnologia (2019), developed by a team of four. After the TCC, I upgraded the project from Unity 2018.4.5f1 to **Unity 6000.7.0f1** and reorganized the code. The original TCC build is still available in the [`v1.0.0-alpha` release](https://github.com/beperona123/The-Last-Hope/releases).
 
-**Status:** finished project. After the TCC it was upgraded from Unity 2018.4.5f1 to **Unity 6000.7.0f1** and had its code reorganized (see [Architecture](#architecture-and-technical-decisions)). The original TCC build is in the [`v1.0.0-alpha` release](https://github.com/beperona123/The-Last-Hope/releases).
+## Gallery
 
-## Demo
+<div align="center">
 
-![Gameplay: Cassius walks, jumps and levitates a log with the mouse](Documentations/media/gameplay-levitacao.gif)
+<img src="Documentations/media/gameplay-levitacao.gif" width="100%" alt="Cassius walks, jumps and moves a log with levitation">
 
-*Cassius walking, jumping and moving a log with levitation (mouse to grab, mouse wheel to rotate).*
+<img src="Documentations/media/01-menu-principal.png" width="49%" alt="Main menu"> <img src="Documentations/media/02-tutorial.png" width="49%" alt="Tutorial level">
+<img src="Documentations/media/03-capitulo2-lava.png" width="49%" alt="Chapter 2, lava area"> <img src="Documentations/media/04-capitulo2-usina.png" width="49%" alt="Chapter 2, inside the power plant">
 
-| Main menu | Tutorial |
-| :---: | :---: |
-| ![Main menu](Documentations/media/01-menu-principal.png) | ![Tutorial level](Documentations/media/02-tutorial.png) |
-| **Chapter 2: Lava** | **Chapter 2: Power Plant** |
-| ![Lava chapter](Documentations/media/03-capitulo2-lava.png) | ![Power plant chapter](Documentations/media/04-capitulo2-usina.png) |
+</div>
 
 ## Main systems
 
-- **Character movement:** walk, jump and ladder climbing with ground and wall detection via `Physics2D.BoxCast`, slope-aware speed (`maxSlopeAngle`) and fall-death handling (`CharacterControl`).
-- **Telekinetic levitation:** the player grabs objects with the mouse and moves and rotates them (mouse wheel) to solve puzzles; the object follows the cursor through `Rigidbody2D` velocity (`MouseDrag`).
-- **Puzzles:** password terminals, yes/no prompts, valves, plant doors, jammed doors, towers and movable metal boxes (`Puzzles`).
-- **Dialogue:** typed text with speaker portrait, a queue of sentences and PT/EN text (`DialogueManager`, `Dialogue`).
-- **Inventory and items:** pickups, item descriptions and item checks that gate puzzles (`Inventory`, `Pickup`).
-- **Checkpoints and save/load:** the last checkpoint is written to disk and restored by the Continue/Load buttons (`SaveSystem`, `PlayerData`, `CheckpointLoader`).
-- **UI and localization:** main menu, pause, options (language and volume), credits and "how to play" screens, with text swapped by language (`Language`, `TextLanguageChanger`).
-- **Audio:** per-chapter themes and a volume controller (`Level1Theme`, `MainTheme`, `VolumeController`).
-- **World hazards:** timed geysers, falling lava drops, rising lava and magma rocks thrown when the player crosses a trigger (`GeyserWater`, `LavaDrop`, `LavaClimb`, `MagmaRockTrigger`).
+- **Character movement:** walking, jumping and climbing ladders, with smooth ramps and death from a long fall.
+- **Levitation:** the player grabs objects in the scenery with the mouse, then moves and rotates them to solve puzzles.
+- **Puzzles:** the scenery asks for levitation, items and small challenges.
+  - password terminals and yes or no questions
+  - valves that open a path when turned in the right combination
+  - a power plant terminal that unlocks jammed doors and metal boxes
+- **Dialogue:** typed text with the speaker's portrait, a queue of lines and text in both languages.
+- **Inventory and items:** item pickup, a description for each one and items that unlock doors and puzzles.
+- **Checkpoints and saved progress:** the game records the last area reached, and the Continue and Load buttons go back to it.
+- **Menus and language:** main menu, pause, language and volume options, credits and a how-to-play screen.
+- **Audio:** music that carries on between areas and adjustable volume.
+- **World hazards:** timed geysers, falling lava drops, rising lava and magma rocks thrown when the player passes a certain point.
 
 ## How to play
 
-Download the latest build from the [**Releases**](https://github.com/beperona123/The-Last-Hope/releases) page and follow `HowToInstall.txt`. Requires Windows.
-
-### Controls
+Download the latest version from the [**Releases**](https://github.com/beperona123/The-Last-Hope/releases) page and follow `HowToInstall.txt`. Requires Windows.
 
 | Action | Input |
 | --- | --- |
-| Move | `A` / `D` or `←` / `→` arrows |
-| Climb ladder | `W` / `S` or `↑` / `↓` arrows |
+| Move | `A` / `D` or arrow keys `←` / `→` |
+| Grab or let go of a ladder | `E`, next to the ladder |
+| Climb up or down a ladder | `W` / `S` or arrow keys `↑` / `↓` |
 | Jump | `Space` |
-| Interact / pick up / read | `E` |
+| Interact, pick up or read | `E` |
 | Advance dialogue | `Space` or `Enter` |
 | Grab and move an object (levitation) | Left mouse button, then move the mouse |
-| Rotate the levitated object | Mouse wheel |
-| Release the object | Left mouse button again |
+| Rotate the levitating object | Mouse wheel |
+| Drop the object | Left mouse button again |
 | Inventory | `I` |
 | Pause | `Esc` |
 
-Cassius always faces the mouse cursor, so aim with the mouse while you walk.
+Cassius faces the cursor, so aim with the mouse while you walk.
 
-## Architecture and technical decisions
+## Architecture
 
-All gameplay code lives in `Assets/Scripts/`, split by domain into folders and C# namespaces (`TheLastHope.<Domain>`):
+Unity splits the game into scenes: each area is a scene with its own objects and C# scripts, organized in folders by theme (character, puzzles, dialogue, items, world, interface, audio and saved progress). The scripts mostly find each other through events wired in the editor.
 
-| Folder / namespace | Responsibility | Examples |
-| --- | --- | --- |
-| `Player` | Character control, camera, ladders, kill zones | `CharacterControl`, `CameraFollow`, `LadderZone`, `Kill` |
-| `Puzzles` | Interactive puzzles and movable objects | `MouseDrag`, `PasswordManager`, `ValveController`, `YesOrNoManager` |
-| `Dialogues` | Dialogue data, triggers and presentation | `DialogueManager`, `DialogueTrigger`, `Dialogue` |
-| `Items` | Inventory and item descriptions | `Inventory`, `ItemDescription` |
-| `World` | Environment, hazards, scene changes, chapters | `GeyserWater`, `LavaClimb`, `Pickup`, `SceneChange`, `TheEnd` |
-| `UI` | Menus, pause, language, options | `MainMenuButtonController`, `Pause`, `Language`, `Configurar` |
-| `Audio` | Music and volume | `MainTheme`, `Level1Theme`, `VolumeController` |
-| `Save` | Persistence | `SaveSystem`, `PlayerData` |
+### Game loop
 
-`Assets/` also holds the scenes (`Scenes/`: menus, tutorial, chapter 1 parts, chapter 2 with lava and power plant, credits), animations and animator controllers, prefabs, sprites, music and videos. Scripts find each other mostly through `FindObjectOfType`, and the scenes wire UI buttons to public methods through `UnityEvent`s.
+In each area, Cassius **explores** the scenery, **reads** the lines and descriptions that tell what happened, **levitates** objects, **solves puzzles** and **avoids hazards**, until he gets what he is after and enters the next area, which records the progress.
 
-**Post-TCC improvements:**
+<div align="center">
 
-- **Unity 6000.7.0f1:** the project was delivered on Unity `2018.4.5f1` and later upgraded (obsolete packages removed, compilation errors fixed, all 18 scenes re-checked). The original TCC state is preserved in the tag [`v1.0-tcc-2018.4.5f1`](https://github.com/beperona123/The-Last-Hope/tree/v1.0-tcc-2018.4.5f1).
-- **Code organization:** the scripts started flat in one folder; they now live in domain folders with `TheLastHope.*` namespaces. Files were moved together with their `.meta` files, so no GUID changed and no scene or prefab lost a script reference.
-- **Large assets:** audio, images and videos are tracked with Git LFS (see `.gitattributes`).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Documentations/media/gameloop-en-dark.svg">
+  <img src="Documentations/media/gameloop-en-light.svg" alt="Game loop: explore the area, read the scenery, levitate objects, solve puzzles, avoid hazards and move on to the next area. If Cassius dies, he goes back to the last checkpoint." width="100%">
+</picture>
+
+</div>
+
+If Cassius dies (a long fall, lava or another deadly obstacle), a game over screen appears with the option to go back to the last saved checkpoint or to the main menu. The game only stores the name of the area, so the area is loaded again from the start.
+
+### How the systems talk to each other
+
+```mermaid
+flowchart LR
+    Jogador["Keyboard and mouse"]
+    Cenario["Scenery"]
+    Menus["Menus"]
+    subgraph NUCLEO["Cassius and the world"]
+        Movimento["Movement"]
+        Levitacao["Levitation"]
+        Puzzles["Puzzles"]
+        Inventario["Inventory"]
+        Dialogos["Dialogue"]
+    end
+    Save["Saved progress"]
+    Jogador -->|"walk and jump"| Movimento
+    Jogador -->|"grab and rotate"| Levitacao
+    Levitacao -->|"moves objects"| Puzzles
+    Puzzles -->|"ask for items"| Inventario
+    Cenario -->|"hazards"| Movimento
+    Cenario -->|"triggers"| Dialogos
+    Cenario -->|"items"| Inventario
+    Cenario -->|"checkpoint"| Save
+    Menus -->|"Continue"| Save
+```
+
+## Technical decisions
+
+- **Progress by area:** the game records the last area reached in a text file, and Continue and Load use that same record; an old save in an incompatible format is treated as "no save" instead of crashing the game.
+- **Puzzles wired in the editor:** buttons and triggers call their actions through events set up in Unity, so connecting a button to an action needs no code change.
+- **Physics-based levitation:** the object follows the mouse through its velocity instead of teleporting, so it keeps colliding with the scenery.
+- **Ramps without getting stuck:** Cassius follows the ground instead of delaying animations, which fixed the walk animation when leaving ramps.
+- **Routines guarded against repeats:** the death and video routines do not fire twice, and the inventory buttons are wired only once.
+- **Code by theme:** the scripts went from a single folder to folders and namespaces by domain, moved together with their `.meta` files, so no scene or prefab lost a reference.
+- **Engine upgrade with history:** the project went from Unity 2018.4.5f1 to 6000.7.0f1, and the original TCC state is still in the tag [`v1.0-tcc-2018.4.5f1`](https://github.com/beperona123/The-Last-Hope/tree/v1.0-tcc-2018.4.5f1).
 
 ## Open the project in Unity
 
-1. Install [Git LFS](https://git-lfs.com/) and run `git lfs install` once.
+1. Install [Git LFS](https://git-lfs.com/) and run `git lfs install` once; audio, images and videos are stored with it.
 2. Clone the repository: `git clone https://github.com/beperona123/The-Last-Hope.git`
-3. Install **Unity `6000.7.0f1`** from Unity Hub and add the project folder.
-4. Open the scene `Assets/Scenes/MainMenu.unity` (or `FaseTutorial.unity` to start straight at the tutorial) and press **Play**.
+3. Install **Unity `6000.7.0f1`** through Unity Hub and add the project folder.
+4. Open the scene `Assets/Scenes/MainMenu.unity` (or `FaseTutorial.unity` to go straight to the tutorial) and press **Play**.
 
 ## Documentation
 
-The documents are in `Documentations/`, written in Brazilian Portuguese. They also list the tools used in the project.
+The documents are in `Documentations/`, in Portuguese, and were written during the TCC; they describe the original plan, so the current game may differ in some details.
 
 | Document | Description |
 | --- | --- |
-| [GDD.pdf](Documentations/GDD.pdf) | Game Design Document: concept, mechanics, story, characters, levels and overall design. |
-| [Test Plan](<Documentations/Plano de Teste - The Last Hope - Bernardo Gara Perona.pdf>) | Testing procedures, strategies and expected outcomes. |
-| [QGM Metrics](<Documentations/Métricas de The Last Hope a partir da técnica QGM.pdf>) | Testing metrics defined with the QGM technique, used to assess performance, stability and user experience. |
+| [GDD.pdf](Documentations/GDD.pdf) | Game design document: concept, mechanics, story, characters, levels and references. |
+| [Test plan](<Documentations/Plano de Teste - The Last Hope - Bernardo Gara Perona.pdf>) | How the game was tested and what was expected from each test. |
+| [QGM metrics](<Documentations/Métricas de The Last Hope a partir da técnica QGM.pdf>) | Test metrics defined with the QGM technique, used to evaluate performance, stability and user experience. |
+
+## License
+
+This repository is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0). The full text is in [LICENSE.txt](LICENSE.txt).
 
 ## Team and credits
 
 | Member | Contribution |
 | --- | --- |
-| **Bernardo Gara Perona** ([@beperona123](https://github.com/beperona123)) | Scripts (C#), dialogues, level design and Unity implementation. Author of all documents in `Documentations/`. |
+| **Bernardo Gara Perona** ([@beperona123](https://github.com/beperona123)) | Scripts (C#), dialogue, level design and Unity implementation. Author of all documents in `Documentations/`. |
 | **Alex Ferreira Macedo** | 2D art and part of the script. |
 | **Lucas de Oliveira Fernandes** | 2D art and part of the script. |
 | **Ehlmer Gustavo Correa Moraes da Silva** | Sound design and music. |
-
-<!-- TODO(Bernardo): add a "License" section once the LICENSE file is defined (subissue #2). -->
