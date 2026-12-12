@@ -34,7 +34,7 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
     private List<RaycastHit2D> otherUpHits = new List<RaycastHit2D>();
     private List<RaycastHit2D> sideRightHits = new List<RaycastHit2D>();
     private List<RaycastHit2D> sideLeftHits = new List<RaycastHit2D>();
-    public int numberOfRays = 50;
+    [SerializeField] private int numberOfRays = 50;
     private float xHorizontalDistanceOffset;
     private float yHorizontalDistanceOffset;
     private float xVerticalDistanceOffset;
@@ -45,7 +45,7 @@ public class MouseDrag : MonoBehaviour //Requer Colisor e RigidBody 2D
     private float yHalfColSize;
     private float diameter;
     private float speedTowardsPlayer;
-    public float rayLength = 0.07f;
+    [SerializeField] private float rayLength = 0.07f;
     [HideInInspector]
     public bool isBeingLevitaded;
     [HideInInspector]

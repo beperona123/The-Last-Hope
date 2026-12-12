@@ -10,13 +10,13 @@ namespace TheLastHope.World
 {
 public class TheEnd : MonoBehaviour {
 
-	public Dialogue dialogueBefore;
+	[SerializeField] private Dialogue dialogueBefore;
 	private GameObject eIcon;
 	private Animator videoAnim;
 	private VideoPlayer endVideo;
 	private GameObject videoCanvas;
 	private Animator eIconAnim;
-	public bool videoPlayed;
+	[SerializeField] private bool videoPlayed;
 	private bool isInside;
 	private bool isInFirst;
 	private bool videoStarted;
