@@ -38,7 +38,7 @@ namespace TheLastHope.World
 
             CharacterControl player = other.GetComponent<CharacterControl>();
 
-            // Chapter 1 only ends once the player is carrying the time capsule.
+            // Trava o fim do Capítulo 1 até o jogador carregar a cápsula do tempo
             if (current == Scenes.Level1Final2 && !player.HasItem(TimeCapsule))
             {
                 return;

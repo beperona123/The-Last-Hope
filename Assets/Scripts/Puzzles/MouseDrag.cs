@@ -5,6 +5,7 @@ using TheLastHope.Player;
 
 namespace TheLastHope.Puzzles
 {
+    // Controla levitação e rotação de objetos de puzzle, checando empilhamento, empurrão e impacto fatal por raycasts
     [RequireComponent(typeof(Rigidbody2D))]
     public class MouseDrag : MonoBehaviour
     {
@@ -264,7 +265,7 @@ namespace TheLastHope.Puzzles
             }
         }
 
-        // An object resting on this one is levitable only if the one underneath is.
+        // Propaga levitable de cima para baixo quando há objetos empilhados
         private void UpdateLevitableFromObjectsAbove(List<RaycastHit2D> hitsAbove)
         {
             foreach (RaycastHit2D hit in hitsAbove)

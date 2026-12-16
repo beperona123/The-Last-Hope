@@ -9,6 +9,8 @@ using TheLastHope.Save;
 
 namespace TheLastHope.Player
 {
+    // Controla movimento 2D com detecção de rampas por boxcast, escada, morte por queda e trava de ação em diálogo
+    // Grava checkpoint automático ao entrar nas cenas de início de capítulo
     public class CharacterControl : MonoBehaviour
     {
         public string lastCheckpoint;
@@ -82,6 +84,7 @@ namespace TheLastHope.Player
         {
             deathScreen = GameObject.Find("GameOver");
             isClimbingLadder = false;
+            // Depende do filho de índice 1 no prefab ser o ícone de interação
             eIcon = this.transform.GetChild(1).gameObject;
             eIcon.SetActive(false);
             dying = false;
@@ -569,12 +572,12 @@ namespace TheLastHope.Player
                                 float groundAngle = hitDown ? Vector2.Angle(hitDown.normal, Vector2.up) : 0f;
                                 if (hitDown && !jumpStarted && horizontalAxis != 0 && groundAngle > 1f && groundAngle <= maxSlopeAngle)
                                 {
-                                    // Follow the ground (ramp crest / downhill) instead of free-falling off it.
+                                    // Alinha a velocidade à normal da rampa para seguir o chão sem cair no ar
                                     speedDirection = new Vector2(horizontalAxis, -hitDown.normal.x / hitDown.normal.y * horizontalAxis).normalized * maxSpeed;
                                 }
                                 else if (hitDown && !jumpStarted && speedDirection.y > 0f)
                                 {
-                                    // Flat ground reached (ramp crest): drop leftover upward slope velocity so the character is not launched.
+                                    // Zera velocidade vertical residual no topo da rampa para evitar lançar o personagem
                                     speedDirection.y = 0f;
                                 }
                                 playerRb2d.linearVelocity = speedDirection;
