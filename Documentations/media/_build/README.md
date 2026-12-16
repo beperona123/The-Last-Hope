@@ -1,15 +1,18 @@
-# Como regenerar o game loop animado
+# Como regenerar os diagramas animados
 
-`make_gameloop.py` gera os dois SVGs do game loop (`gameloop-pt.svg` e `gameloop-en.svg`) em `Documentations/media/`.
+Os scripts desta pasta geram os SVGs animados em pixel art (PT e EN) usados no `README.md` e no `README.en.md`, salvos em `Documentations/media/`:
+
+- `make_gameloop.py` → `gameloop-pt.svg` e `gameloop-en.svg` (requer Pillow)
+- `make_systems.py` → `systems-pt.svg` e `systems-en.svg` (apenas biblioteca padrão do Python)
 
 ```
 pip install pillow
 python Documentations/media/_build/make_gameloop.py
+python Documentations/media/_build/make_systems.py
 ```
 
-- O texto é desenhado com uma fonte bitmap 5x7 definida no próprio script, em retângulos, para o SVG não depender de fontes externas.
+- O texto é desenhado com uma fonte bitmap 5x7 definida nos scripts, em retângulos, para os SVGs não dependerem de fontes externas.
 - O fundo de espaço (nebulosa pontilhada, lua, planeta rosa e estrelas que piscam) é desenhado pela função `space()`, na paleta da arte de abertura.
-- O Cassius vem de `Assets/Sprites/Cassius/Walk.png` (os 12 quadros de caminhada, cortados pelo `.meta`).
-- O braço com a arma vem de `Assets/Sprites/Cassius/Weapon.png`. No jogo é um sprite separado, filho do Cassius, com o pivô no ombro, que gira para o mouse (`WeaponRotate.cs`). No loop ele gira conforme os ângulos de `AIM` no gerador.
-- Para mudar etapas, textos ou cores, edite `TEXT`, `THEMES` (cores), `NODE_X`, `YT` e `YB` no topo do script. Cada linha de texto cabe em cerca de 23 caracteres.
-- Os SVGs usam só CSS e SMIL (sem scripts), então o GitHub os anima dentro de `<img>`.
+- No game loop, o Cassius vem de `Assets/Sprites/Cassius/Walk.png` (os 12 quadros de caminhada, cortados pelo `.meta`) e o braço com a arma vem de `Assets/Sprites/Cassius/Weapon.png` (`WeaponRotate.cs`), girando conforme os ângulos de `AIM`.
+- Para mudar etapas, rótulos ou cores, edite `TEXT`, `THEMES`/`C` e as coordenadas no topo de cada script.
+- Todos os SVGs usam só CSS e SMIL (sem scripts), então o GitHub os anima dentro de `<img>`.

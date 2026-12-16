@@ -102,29 +102,11 @@ Se Cassius morre (queda de grande altura, lava ou outro obstáculo mortal), apar
 
 ### Como os sistemas conversam
 
-```mermaid
-flowchart LR
-    Jogador["Teclado e mouse"]
-    Cenario["Cenário"]
-    Menus["Menus"]
-    subgraph NUCLEO["Cassius e o mundo"]
-        Movimento["Movimento"]
-        Levitacao["Levitação"]
-        Puzzles["Quebra-cabeças"]
-        Inventario["Inventário"]
-        Dialogos["Diálogos"]
-    end
-    Save["Progresso salvo"]
-    Jogador -->|"andar e pular"| Movimento
-    Jogador -->|"pegar e girar"| Levitacao
-    Levitacao -->|"move objetos"| Puzzles
-    Puzzles -->|"pedem itens"| Inventario
-    Cenario -->|"perigos"| Movimento
-    Cenario -->|"gatilhos"| Dialogos
-    Cenario -->|"itens"| Inventario
-    Cenario -->|"checkpoint"| Save
-    Menus -->|"Continuar"| Save
-```
+<div align="center">
+
+<img src="Documentations/media/systems-pt.svg" alt="Arquitetura de sistemas: Jogador (teclado e mouse), Cenário (perigos e gatilhos) e Menus alimentam o núcleo da cena (Levitação, Movimento, Diálogos, Quebra-cabeças e Inventário), que persiste progresso em Save JSON e preferências de idioma e volume." width="100%">
+
+</div>
 
 ## Levitação por física
 
