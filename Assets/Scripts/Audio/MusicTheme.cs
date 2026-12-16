@@ -2,8 +2,7 @@ using UnityEngine;
 
 namespace TheLastHope.Audio
 {
-    // One soundtrack object per scene, tagged "Music". It survives scene loads so the
-    // track does not restart, and it replaces any other theme that was playing.
+    // Mantém a mesma trilha entre cenas sem reiniciar e destrói trilhas diferentes de cenas anteriores
     public class MusicTheme : MonoBehaviour
     {
         private AudioSource audioSource;
@@ -21,7 +20,6 @@ namespace TheLastHope.Audio
 
                 if (music.name == name)
                 {
-                    // The same theme is already playing from the previous scene.
                     Destroy(gameObject);
                     return;
                 }

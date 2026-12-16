@@ -35,13 +35,11 @@ namespace TheLastHope.Save
             }
         }
 
-        // True when there is no valid save, so the Continue button must be disabled.
         public static bool CheckContinueDisabled()
         {
             return ReadSave() == null;
         }
 
-        // Returns the saved data, or null when there is none.
         public static PlayerData CheckChaptersDisabled()
         {
             return ReadSave();
@@ -65,7 +63,7 @@ namespace TheLastHope.Save
             }
             catch (System.ArgumentException)
             {
-                // Old BinaryFormatter saves are not valid JSON; treat them as "no save".
+                // Trata saves antigos em BinaryFormatter (JSON inválido) como ausência de save
                 return null;
             }
         }
