@@ -53,7 +53,7 @@ Foi o trabalho de conclusão de curso (TCC) de Tecnologia em Jogos Digitais na F
 
 - **Movimento do personagem:** andar, pular e subir escadas, com rampas suaves e morte por queda de grande altura.
 - **Levitação:** o jogador pega objetos do cenário com o mouse e os move e gira para resolver quebra-cabeças.
-- **Quebra-cabeças:** o cenário pede a ajuda da levitação, de itens e de pequenos desafios.
+- **Quebra-cabeças:** combinam levitação, itens e mecanismos do cenário.
   - terminais de senha e perguntas de sim ou não
   - válvulas que abrem passagem quando giradas na combinação certa
   - terminal da usina que destrava portas emperradas e caixas de metal
@@ -66,7 +66,7 @@ Foi o trabalho de conclusão de curso (TCC) de Tecnologia em Jogos Digitais na F
 
 ## Como jogar
 
-Baixe a versão mais recente na página de [**Releases**](https://github.com/beperona123/The-Last-Hope/releases) e siga o `HowToInstall.txt`. Requer Windows.
+A build original do TCC (Unity 2018.4.5f1, para Windows) está disponível em [**Releases**](https://github.com/beperona123/The-Last-Hope/releases); siga o `HowToInstall.txt` para instalar. As melhorias e correções pós-TCC estão no código-fonte deste repositório (Unity `6000.7.0f1`), que pode ser executado direto pelo editor conforme [Abrir o projeto na Unity](#abrir-o-projeto-na-unity).
 
 | Ação | Entrada |
 | --- | --- |
@@ -86,7 +86,7 @@ A arma gravitacional de Cassius gira para o cursor, então mire com o mouse enqu
 
 ## Arquitetura
 
-A Unity divide o jogo em cenas: cada área é uma cena com seus objetos e scripts em C#, organizados em pastas por tema (personagem, quebra-cabeças, diálogos, itens, mundo, interface, áudio e progresso salvo). Os scripts se encontram principalmente por eventos ligados no editor.
+A Unity divide o jogo em cenas: cada área é uma cena com seus objetos e scripts em C#, organizados em pastas por tema (personagem, quebra-cabeças, diálogos, itens, mundo, interface, áudio e progresso salvo). Os componentes se comunicam por referências configuradas no editor, busca de objetos na cena e persistência local de progresso e preferências.
 
 ### Game loop
 
@@ -134,7 +134,7 @@ A levitação usa a física da Unity em vez de mover o objeto direto para o curs
 - **Colisão preservada:** como quem move o objeto é o motor de física, ele continua batendo no cenário e em outros objetos.
 - **Rotação sob controle:** enquanto levita, o objeto não gira sozinho; só gira em passos de 5° pela roda do mouse. Ao soltar, a velocidade é zerada e ele volta a obedecer à física normal.
 - **Mira suave:** a arma gravitacional de Cassius gira até o cursor por interpolação, em vez de saltar de uma posição para outra.
-- **Regras para não quebrar os quebra-cabeças:** só se levita com Cassius em chão firme e fora de diálogos. Um objeto em que Cassius está em pé não pode ser levitado (cada objeto lança 50 raios curtos para saber o que há em cima e nos lados). E um objeto pesado e rápido que atinge Cassius o mata; o limite de velocidade depende da massa do objeto.
+- **Regras para não quebrar os quebra-cabeças:** só se levita com Cassius em chão firme e fora de diálogos. Um objeto em que Cassius está em pé não pode ser levitado (cada objeto lança raios curtos acima e nas laterais para checar o que está apoiado nele). E um objeto pesado e rápido que atinge Cassius o mata; o limite de velocidade depende da massa do objeto.
 - **Feedback visual:** o objeto levitando fica azulado e o cursor some até soltá-lo.
 
 ## Melhorias do projeto
@@ -175,7 +175,7 @@ Este repositório está sob a licença Creative Commons Atribuição-NãoComerci
 
 | Integrante | Contribuição |
 | --- | --- |
-| **Bernardo Gara Perona** ([@beperona123](https://github.com/beperona123)) | Scripts (C#), diálogos, level design e implementação na Unity. Autor de todos os documentos em `Documentations/`. |
+| **Bernardo Gará Perona** ([@beperona123](https://github.com/beperona123)) | Scripts (C#), diálogos, level design e implementação na Unity. Autor de todos os documentos em `Documentations/`. |
 | **Alex Ferreira Macedo** | Arte 2D e parte do roteiro. |
 | **Lucas de Oliveira Fernandes** | Arte 2D e parte do roteiro. |
 | **Ehlmer Gustavo Correa Moraes da Silva** | Design de som e música. |

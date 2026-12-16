@@ -78,12 +78,12 @@ flowchart LR
     C2P -->|"TheEnd"| Menu["MainMenu"]
 ```
 
-- **Avanço e checkpoint:** ao encostar no gatilho `SceneChangerCheckpoint`, o jogo grava o nome da próxima cena em `playerCheckpoints.save` via `SaveSystem.SaveLastCheckpointData` e carrega a cena seguinte.
+- **Avanço e checkpoint:** ao encostar no gatilho `SceneChangerCheckpoint`, o jogo grava o nome da próxima cena em `playerCheckpoints.save` via `SaveSystem.SaveLastCheckpointData` e carrega a cena seguinte. Além disso, `CharacterControl.Start()` grava checkpoint automaticamente ao entrar em `FaseTutorial`, `Fase1parte1` e `Chapter 2 - Lava`.
 - **Trava do Capítulo 1:** em `Fase1final2`, a transição para `Chapter 2 - Lava` exige que o jogador tenha o item `Time Capsule 1` no inventário (`CharacterControl.HasItem`).
 - **Morte e recarga:** ao morrer (queda, lava, perigos ou impacto pesado), o jogador retorna ao menu ou recarrega a última cena salva (`CheckpointLoader`). Como apenas o nome da cena é persistido, a área reinicia do início com inventário vazio.
 
 ## Contratos e acoplamentos importantes
 
 - **Constantes centrais (`Assets/Scripts/Common/Constants.cs`):** tags (`Player`, `ObjMover`, `Floor`, `Lava`, `Death`, `Text Item`, `Music`), nomes de cenas (`Scenes`), chaves de `PlayerPrefs` (`language`, `sTVolume`, `fXVolume`) e strings de idioma (`Portuguese`, `English`).
-- **Acoplamentos por nome/hierarquia na cena:** `DialogueManager` busca `Box`, `ID`, `Dialogue Box` e `Player` por nome; `Inventory` busca `Inventory` e `In-Game`; `ValveController` destrói `Broken Plant Wall` por nome; `CharacterControl` depende do filho de índice `1` para a arma gravitacional. Alterar nomes ou ordem de filhos nos prefabs/cenas quebra essas referências.
+- **Acoplamentos por nome/hierarquia na cena:** `DialogueManager` busca `Box`, `ID`, `Dialogue Box` e `Player` por nome; `Inventory` busca `Inventory` e `In-Game`; `Pause` busca `PauseMenu` e `In-Game`; `CharacterControl` busca `GameOver` e depende do filho de índice `1` do `Player` ser o ícone de interação (`eIcon`, também acessado por `LadderZone`, `DialogueTrigger`, `Pickup`, `PlantDoor`, `PlantTerminal`, `ValveTrigger` e `TheEnd`); `Pickup` busca `Game Manager`; `JammedDoor` e `MetalBoxActive` buscam `Plant Terminal`; `PlantTerminal` destrói `Water`; `ValveController` busca `Steam Pipe` e destrói `Broken Plant Wall`; `TheEnd` busca `Video UI`. Alterar nomes ou ordem de filhos nos prefabs/cenas quebra essas referências.
 - **Preservação de `.meta`:** todos os scripts e prefabs em `Assets/` dependem dos GUIDs nos arquivos `.meta` para manter referências intactas nas cenas.
