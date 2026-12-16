@@ -36,7 +36,7 @@
 
 The game links the reckless exploitation of natural resources to the environmental disasters that destroyed the planet, and highlights the importance of conservation and sustainable use of nature.
 
-It was the final project (TCC) of the Digital Games technology degree at Faculdade Impacta de Tecnologia (2019), developed by a team of four. After the TCC, I upgraded the project from Unity 2018.4.5f1 to **Unity 6000.7.0f1** and reorganized the code. The original TCC build is still available in the [`v1.0.0-alpha` release](https://github.com/beperona123/The-Last-Hope/releases).
+It was the final project (TCC) of the Digital Games technology degree at Faculdade Impacta de Tecnologia (2019), developed by a team of four. After graduation, I upgraded the project from Unity 2018.4.5f1 to **Unity 6000.7.0f1** and reorganized the code. The original college build is still available in the [`v1.0.0-alpha` release](https://github.com/beperona123/The-Last-Hope/releases).
 
 ## Gallery
 
@@ -53,7 +53,7 @@ It was the final project (TCC) of the Digital Games technology degree at Faculda
 
 - **Character movement:** walking, jumping and climbing ladders, with smooth ramps and death from a long fall.
 - **Levitation:** the player grabs objects in the scenery with the mouse, then moves and rotates them to solve puzzles.
-- **Puzzles:** the scenery asks for levitation, items and small challenges.
+- **Puzzles:** combine levitation, items and environmental mechanisms.
   - password terminals and yes or no questions
   - valves that open a path when turned in the right combination
   - a power plant terminal that unlocks jammed doors and metal boxes
@@ -66,7 +66,7 @@ It was the final project (TCC) of the Digital Games technology degree at Faculda
 
 ## How to play
 
-Download the latest version from the [**Releases**](https://github.com/beperona123/The-Last-Hope/releases) page and follow `HowToInstall.txt`. Requires Windows.
+The original college build (Unity 2018.4.5f1, Windows) is available under [**Releases**](https://github.com/beperona123/The-Last-Hope/releases); follow `HowToInstall.txt` to install it. Post-graduation fixes and upgrades live in this repository's source (Unity `6000.7.0f1`) and can be run directly in the editor via [Open the project in Unity](#open-the-project-in-unity).
 
 | Action | Input |
 | --- | --- |
@@ -86,7 +86,7 @@ Cassius's gravitational weapon turns toward the cursor, so aim with the mouse wh
 
 ## Architecture
 
-Unity splits the game into scenes: each area is a scene with its own objects and C# scripts, organized in folders by theme (character, puzzles, dialogue, items, world, interface, audio and saved progress). The scripts mostly find each other through events wired in the editor.
+Unity splits the game into scenes: each area is a scene with its own objects and C# scripts, organized in folders by theme (character, puzzles, dialogue, items, world, interface, audio and saved progress). Components communicate through Inspector references, scene lookups and local persistence for progress and settings.
 
 ### Game loop
 
@@ -118,7 +118,7 @@ flowchart LR
     Jogador -->|"walk and jump"| Movimento
     Jogador -->|"grab and rotate"| Levitacao
     Levitacao -->|"moves objects"| Puzzles
-    Puzzles -->|"ask for items"| Inventario
+    Puzzles -->|"require items"| Inventario
     Cenario -->|"hazards"| Movimento
     Cenario -->|"triggers"| Dialogos
     Cenario -->|"items"| Inventario
@@ -134,14 +134,14 @@ Levitation uses Unity physics instead of moving the object straight to the curso
 - **Collision kept:** because the physics engine is what moves the object, it keeps colliding with the scenery and with other objects.
 - **Controlled rotation:** while levitating, the object does not spin on its own; it only rotates in 5° steps with the mouse wheel. On release, its velocity is zeroed and it goes back to normal physics.
 - **Smooth aim:** Cassius's gravitational weapon turns toward the cursor through interpolation instead of jumping from one position to another.
-- **Rules that protect the puzzles:** you can only levitate while Cassius is on solid ground and not in a dialogue. An object Cassius is standing on cannot be levitated (each object casts 50 short rays to see what is above and beside it). And a heavy, fast object that hits Cassius kills him; the speed limit depends on the object's mass.
+- **Rules that protect the puzzles:** you can only levitate while Cassius is on solid ground and not in a dialogue. An object Cassius is standing on cannot be levitated (each object casts short rays above and to the sides to check what is resting on it). And a heavy, fast object that hits Cassius kills him; the speed limit depends on the object's mass.
 - **Visual feedback:** the levitating object turns bluish and the cursor disappears until you drop it.
 
 ## Project improvements
 
-Changes made after the TCC, recorded in pull requests in the repository:
+Changes made after the college project, recorded in pull requests in the repository:
 
-- **Engine upgrade, with history:** the project went from Unity 2018.4.5f1 to 6000.7.0f1, and the original TCC state is still in the tag [`v1.0-tcc-2018.4.5f1`](https://github.com/beperona123/The-Last-Hope/tree/v1.0-tcc-2018.4.5f1).
+- **Engine upgrade, with history:** the project went from Unity 2018.4.5f1 to 6000.7.0f1, and the original college state is still in the tag [`v1.0-tcc-2018.4.5f1`](https://github.com/beperona123/The-Last-Hope/tree/v1.0-tcc-2018.4.5f1).
 - **Code organized by theme:** the scripts went from a single folder to folders and namespaces by domain, moved together with their `.meta` files, so no scene or prefab lost a reference.
 - **Progress saved as JSON:** the old save was binary (`BinaryFormatter`); it is now a readable text file, and an old incompatible save is treated as "no save" instead of crashing the game.
 - **Stability fixes:** the death and video routines do not fire twice, the inventory buttons are wired only once, scenes and build settings point to the right screens and unused scripts were removed.
@@ -175,7 +175,7 @@ This repository is licensed under Creative Commons Attribution-NonCommercial-Sha
 
 | Member | Contribution |
 | --- | --- |
-| **Bernardo Gara Perona** ([@beperona123](https://github.com/beperona123)) | Scripts (C#), dialogue, level design and Unity implementation. Author of all documents in `Documentations/`. |
+| **Bernardo Gará Perona** ([@beperona123](https://github.com/beperona123)) | Scripts (C#), dialogue, level design and Unity implementation. Author of all documents in `Documentations/`. |
 | **Alex Ferreira Macedo** | 2D art and part of the script. |
 | **Lucas de Oliveira Fernandes** | 2D art and part of the script. |
 | **Ehlmer Gustavo Correa Moraes da Silva** | Sound design and music. |

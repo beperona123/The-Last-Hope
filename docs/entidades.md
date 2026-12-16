@@ -9,11 +9,11 @@ Inventário consolidado dos elementos interativos, quebra-cabeças e perigos de 
 | **Objeto levitável** | `MouseDrag.cs` | Objeto com tag `ObjMover` movido e girado por física via mouse; bloqueia levitação se o jogador estiver apoiado nele ou em objetos acima |
 | **Terminal de senha** | `PasswordManager.cs`, `Password.cs` | Conduz sequência bilíngue (*antes → entrada de senha → resposta certa ou errada*) e expõe `rightPassword` para destravar mecanismos |
 | **Terminal de escolha (Sim/Não)** | `YesOrNoManager.cs`, `YesOrNoText.cs` | Exibe falas bilíngues com decisão binária (`yes` / `no`) usada por terminais e válvulas |
-| **Terminal da usina** | `PlantTerminal.cs`, `PlantTrigger.cs` | Coordena interação no interior da usina: diálogo sem chave, escolha, senha e estado concluído que libera portas e caixas metálicas |
-| **Porta da usina / emperrada** | `PlantDoor.cs`, `JammedDoor.cs` | Controla animação e liberação de passagem conforme gatilho do jogador ou estado do quebra-cabeça |
-| **Caixa metálica ativa** | `MetalBoxActive.cs` | Ativa/libera a caixa metálica usada nos puzzles da usina |
-| **Sistema de válvulas** | `ValveController.cs`, `ValveTrigger.cs` | Permite girar válvulas para esquerda ou direita via escolha; quando a combinação correta é atingida (`valveComplete`), destrói `Broken Plant Wall` |
-| **Gatilho da torre** | `TowerTrigger.cs` | Zona de gatilho que detecta o jogador (`Tags.Player` ou layer `Player`) para interações da torre |
+| **Terminal da usina** | `PlantTerminal.cs` | Coordena interação no interior da usina: diálogo sem chave, escolha que consome `Key`, entrada de senha que define `passwordCorrect` e destrói `Water`, além de diálogo de estado concluído |
+| **Porta da usina / emperrada** | `PlantDoor.cs`, `JammedDoor.cs` | Controla animação de abrir/fechar (`doorOpen`) com `E`; `JammedDoor` mantém a porta travada com diálogo até `Plant Terminal` marcar `passwordCorrect` |
+| **Caixa metálica ativa** | `MetalBoxActive.cs` | Aplica a tag `ObjMover` (tornando a caixa levitável) quando `Plant Terminal` marca `passwordCorrect` |
+| **Sistema de válvulas** | `ValveController.cs`, `ValveTrigger.cs` | Permite girar 6 válvulas para esquerda ou direita via escolha (liberado após `passwordCorrect`); na combinação certa (`valveComplete`), aciona `Steam Pipe` por 5 s e destrói `Broken Plant Wall` |
+| **Gatilhos de fachada (usina / torre)** | `PlantTrigger.cs`, `TowerTrigger.cs` | Alternam o parâmetro `visible` do `Animator` (`false` ao entrar, `true` ao sair) quando o jogador cruza a área interna da usina ou da torre |
 
 ## Perigos do cenário
 
@@ -29,7 +29,7 @@ Inventário consolidado dos elementos interativos, quebra-cabeças e perigos de 
 
 | Elemento | Script (`Assets/Scripts/World/`) | Comportamento verificado no código |
 |---|---|---|
-| **Item coletável** | `Pickup.cs` | Exibe diálogo ao interagir e adiciona o item ao `Inventory`, destruindo o objeto no cenário |
+| **Item coletável** | `Pickup.cs` | Ao pressionar `E`, registra o item em `CharacterControl.AddItem`, adiciona o botão ao `Inventory`, destrói o objeto no cenário e (para `Time Capsule 1`) dispara diálogo |
 | **Gatilho de destruição única** | `ObjectDestroy.cs` | Destrói a si mesmo quando o jogador entra no trigger (`Tags.Player`) |
 | **Checkpoint de troca de cena** | `SceneChangerCheckpoint.cs` | Salva a próxima cena em `SaveSystem` e carrega a fase seguinte (exige `Time Capsule 1` no fim do Capítulo 1) |
 | **Cena final** | `TheEnd.cs` | Dispara diálogo final, reproduz o vídeo de encerramento respeitando `PrefsKeys.SoundtrackVolume` e retorna ao `MainMenu` |

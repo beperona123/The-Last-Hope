@@ -8,7 +8,7 @@ Detalhamento técnico dos subsistemas centrais em `Assets/Scripts/`. Para visão
 
 - **Movimento e rampas (`CharacterControl`):** controla deslocamento horizontal, pulo, detecção de chão, subida/descida em rampas (até `maxSlopeAngle = 45°`), checagem de altura de queda fatal e estados de bloqueio (`talking`, `isClimbingLadder`).
 - **Escadas (`LadderZone`):** detecta entrada/saída do jogador na zona de escada (`Tags.Player`) e coordena o engate/desengate com `E` e movimentação vertical com `W`/`S`.
-- **Mira da arma (`WeaponRotate`):** rotaciona suavemente o sprite filho da arma gravitacional em direção ao cursor do mouse e executa *boxcast* (`WeaponBoxcast`) ignorando `Tags.ObjMover` para evitar atravessamento com cenário.
+- **Mira da arma (`WeaponRotate`):** rotaciona suavemente o sprite filho da arma gravitacional em direção ao cursor (enquanto o jogador não está morrendo nem bloqueado por `talking`) e executa *boxcast* (`WeaponBoxcast`) nas camadas `Floor` e `ObjMover`, restringindo o movimento horizontal do jogador (`canMove`, `canMoveLeft`, `canMoveRight`) quando a arma encosta em paredes ou rampas íngremes que não sejam `Tags.ObjMover`.
 - **Câmera (`CameraFollow`):** acompanha o jogador restringindo a posição aos limites configurados por cena (`minX`, `maxX`, `minY`, `maxY`).
 
 ## 2. Levitação por física
@@ -32,7 +32,7 @@ Detalhamento técnico dos subsistemas centrais em `Assets/Scripts/`. Para visão
 
 **Arquivos:** `Assets/Scripts/Dialogues/DialogueManager.cs`, `DialogueTrigger.cs`, `Dialogue.cs`, `Assets/Scripts/UI/Language.cs`, `LanguageVerifier.cs`, `TextLanguageChanger.cs`
 
-- **Fila de falas (`DialogueManager`):** enfileira `names` e falas no idioma ativo (`PlayerPrefs` chave `language`, padrão `Portuguese`), trava o movimento do jogador (`CharacterControl.talking = true`), atualiza o retrato (`Cassius` / `Manibus` ou caixa de texto genérica) e digita caractere por caractere com `delay = 0.2f`.
+- **Fila de falas (`DialogueManager`):** enfileira `names` e falas no idioma ativo (`PlayerPrefs` chave `language`, padrão `Portuguese`), trava o movimento do jogador (`CharacterControl.talking = true`), atualiza o retrato (`Cassius` / `Manibus` ou caixa de texto genérica) e digita caractere por caractere respeitando `delay` (padrão `0.2f` no script, serializado como `0.05` nas cenas).
 - **Avanço:** `Space`, `Enter` ou `KeypadEnter` chamam `DisplayNextSentence()` enquanto a caixa está aberta (`animator.GetBool("isOpen")`).
 - **Idioma persistido:** `Language` salva `Portuguese` ou `English` em `PlayerPrefs` (`PrefsKeys.Language`). `LanguageVerifier` e `TextLanguageChanger` sincronizam elementos de UI com a preferência salva.
 
@@ -41,13 +41,13 @@ Detalhamento técnico dos subsistemas centrais em `Assets/Scripts/`. Para visão
 **Arquivos:** `Assets/Scripts/Items/Inventory.cs`, `ItemDescription.cs`, `Assets/Scripts/World/Pickup.cs`, `DropItem.cs`
 
 - **Ciclo de vida:** o inventário não é persistido entre cenas nem no arquivo de save; cada área começa com os slots limpos.
-- **Coleta e uso:** `Pickup` detecta o jogador, exibe o diálogo associado e instancia o botão do item (`itemButton`) no primeiro slot livre do `Inventory`. Abrir/fechar com `I` alterna `Inventory` / `In-Game` e trava o personagem (`player.talking`).
+- **Coleta e uso:** `Pickup` detecta o jogador, registra o item em `CharacterControl.AddItem`, instancia o botão do item (`itemButton`) no primeiro slot livre do `Inventory` e, especificamente para `Time Capsule 1`, dispara o diálogo associado. Abrir/fechar com `I` alterna `Inventory` / `In-Game` e trava o personagem (`player.talking`).
 - **Remoção:** `Inventory.RemoveItem(name)` localiza e destrói o filho `<name> Inventory(Clone)` quando um puzzle consome o item; `DropItem.Drop()` limpa itens descartados.
 
 ## 6. Áudio e interface de pausa
 
 **Arquivos:** `Assets/Scripts/Audio/MusicTheme.cs`, `Volume.cs`, `VolumeController.cs`, `Assets/Scripts/UI/Pause.cs`
 
-- **Trilha contínua (`MusicTheme`):** usa `DontDestroyOnLoad` para manter a música tocando entre cenas; se a nova cena possuir outro `MusicTheme` com clipe diferente, substitui o anterior. Atualiza o volume em `Update()` a partir de `PlayerPrefs` (`sTVolume`).
+- **Trilha contínua (`MusicTheme`):** usa `DontDestroyOnLoad` para manter a música tocando entre cenas; ao encontrar outro objeto com `Tags.Music`, mantém o atual se tiver o mesmo `name` do GameObject (destruindo a cópia nova) ou substitui o anterior caso o `name` seja diferente. Atualiza o volume em `Update()` a partir de `PlayerPrefs` (`sTVolume`).
 - **Controles de volume (`Volume`, `VolumeController`):** sincronizam sliders da tela de configurações com `PlayerPrefs` (`sTVolume` para trilha sonora, `fXVolume` para efeitos).
-- **Pausa (`Pause`):** controla o menu de pausa (`Esc`), `Time.timeScale` e retorno ao `MainMenu`.
+- **Pausa (`Pause`):** controla o menu de pausa (`Esc`, ignorado enquanto o inventário está aberto), alternando `PauseMenu` / `In-Game`, travando o jogador via `player.talking` (sem alterar `Time.timeScale`) e permitindo retornar ao `MainMenu`.
