@@ -102,29 +102,11 @@ If Cassius dies (a long fall, lava or another deadly obstacle), a game over scre
 
 ### How the systems talk to each other
 
-```mermaid
-flowchart LR
-    Jogador["Keyboard and mouse"]
-    Cenario["Scenery"]
-    Menus["Menus"]
-    subgraph NUCLEO["Cassius and the world"]
-        Movimento["Movement"]
-        Levitacao["Levitation"]
-        Puzzles["Puzzles"]
-        Inventario["Inventory"]
-        Dialogos["Dialogue"]
-    end
-    Save["Saved progress"]
-    Jogador -->|"walk and jump"| Movimento
-    Jogador -->|"grab and rotate"| Levitacao
-    Levitacao -->|"moves objects"| Puzzles
-    Puzzles -->|"require items"| Inventario
-    Cenario -->|"hazards"| Movimento
-    Cenario -->|"triggers"| Dialogos
-    Cenario -->|"items"| Inventario
-    Cenario -->|"checkpoint"| Save
-    Menus -->|"Continue"| Save
-```
+<div align="center">
+
+<img src="Documentations/media/systems-en.svg" alt="Systems architecture: Player (keyboard and mouse), World (hazards and triggers) and Menus feed the scene core (Levitation, Movement, Dialogue, Puzzles and Inventory), which persists progress in JSON Save and language/audio Preferences." width="100%">
+
+</div>
 
 ## Physics-based levitation
 
