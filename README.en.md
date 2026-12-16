@@ -156,13 +156,16 @@ Changes made after the TCC, recorded in pull requests in the repository:
 
 ## Documentation
 
-The documents are in `Documentations/`, in Portuguese, and were written during the TCC; they describe the original plan, so the current game may differ in some details.
+Up-to-date technical documentation of the codebase is in `docs/` (in Portuguese), and the original college project documents are in `Documentations/` (also in Portuguese; they reflect the original plan).
 
 | Document | Description |
 | --- | --- |
-| [GDD.pdf](Documentations/GDD.pdf) | Game design document: concept, mechanics, story, characters, levels and references. |
-| [Test plan](<Documentations/Plano de Teste - The Last Hope - Bernardo Gara Perona.pdf>) | How the game was tested and what was expected from each test. |
-| [QGM metrics](<Documentations/Métricas de The Last Hope a partir da técnica QGM.pdf>) | Test metrics defined with the QGM technique, used to evaluate performance, stability and user experience. |
+| [Architecture](docs/arquitetura.md) | Module overview, scene progression, game loop and Unity scene couplings (in Portuguese). |
+| [Core systems](docs/sistemas.md) | Movement, physics levitation, JSON save, dialogue, inventory, audio and pause (in Portuguese). |
+| [Entities and hazards](docs/entidades.md) | Puzzles, terminals, valves, level hazards and progression triggers (in Portuguese). |
+| [GDD.pdf](Documentations/GDD.pdf) | College game design document: concept, mechanics, story, characters, levels and references. |
+| [Test plan](<Documentations/Plano de Teste - The Last Hope - Bernardo Gara Perona.pdf>) | How the game was tested during the college project and expected results. |
+| [QGM metrics](<Documentations/Métricas de The Last Hope a partir da técnica QGM.pdf>) | Test metrics defined with the QGM technique during the college project. |
 
 ## License
 

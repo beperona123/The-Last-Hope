@@ -156,13 +156,16 @@ Mudanças feitas depois do TCC, registradas em pull requests no repositório:
 
 ## Documentação
 
-Os documentos estão em `Documentations/`, em português, e foram escritos durante o TCC; eles descrevem o planejamento original, então o jogo atual pode diferir em alguns detalhes.
+A documentação técnica atualizada do código está em `docs/`, e os documentos históricos escritos durante o TCC (que descrevem o planejamento original) estão em `Documentations/`.
 
 | Documento | Descrição |
 | --- | --- |
-| [GDD.pdf](Documentations/GDD.pdf) | Documento de design do jogo: conceito, mecânicas, história, personagens, fases e referências. |
-| [Plano de Teste](<Documentations/Plano de Teste - The Last Hope - Bernardo Gara Perona.pdf>) | Como o jogo foi testado e o que se esperava de cada teste. |
-| [Métricas QGM](<Documentations/Métricas de The Last Hope a partir da técnica QGM.pdf>) | Métricas de teste definidas com a técnica QGM, usadas para avaliar desempenho, estabilidade e experiência do usuário. |
+| [Arquitetura](docs/arquitetura.md) | Visão geral dos módulos, fluxo de cenas, game loop e acoplamentos do projeto na Unity. |
+| [Sistemas Core](docs/sistemas.md) | Movimento, levitação por física, save em JSON, diálogos, inventário, áudio e pausa. |
+| [Entidades e perigos](docs/entidades.md) | Quebra-cabeças, terminais, válvulas, perigos do cenário e gatilhos de progressão. |
+| [GDD.pdf](Documentations/GDD.pdf) | Documento de design do TCC: conceito, mecânicas, história, personagens, fases e referências. |
+| [Plano de Teste](<Documentations/Plano de Teste - The Last Hope - Bernardo Gara Perona.pdf>) | Como o jogo foi testado no TCC e o que se esperava de cada teste. |
+| [Métricas QGM](<Documentations/Métricas de The Last Hope a partir da técnica QGM.pdf>) | Métricas de teste definidas com a técnica QGM no TCC. |
 
 ## Licença
 
